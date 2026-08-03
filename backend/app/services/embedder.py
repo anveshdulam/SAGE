@@ -4,13 +4,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# We need to fall back to looking up the .env from the root if not present here
-api_key = os.environ.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY")
-
-gemini_client = genai.Client(api_key=api_key) if api_key else None
+from app.services.gemini_manager import gemini_manager
 
 async def get_embeddings(texts: list[str]) -> list[list[float]]:
-    if not texts or not gemini_client:
+    if not texts or not gemini_manager.get_client():
         return []
     
     import asyncio
@@ -22,8 +19,9 @@ async def get_embeddings(texts: list[str]) -> list[list[float]]:
         max_retries = 5
         base_delay = 2
         for attempt in range(max_retries):
+            client = gemini_manager.get_client()
             try:
-                response = gemini_client.models.embed_content(
+                response = client.models.embed_content(
                     model="gemini-embedding-2",
                     contents=text,
                     config=genai.types.EmbedContentConfig(
@@ -36,9 +34,16 @@ async def get_embeddings(texts: list[str]) -> list[list[float]]:
                 error_msg = str(e)
                 if "429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg or "quota" in error_msg.lower():
                     if attempt < max_retries - 1:
+                        # Attempt to rotate the key immediately
+                        did_rotate = gemini_manager.rotate_key()
+                        
+                        if did_rotate:
+                            # If we successfully rotated, retry instantly with the new key without sleeping
+                            continue
+                            
+                        # If rotation isn't possible, fall back to exponential backoff
                         sleep_time = base_delay * (2 ** attempt)
                         print(f"Rate limited (chunk {i+1}/{len(texts)}). Retrying in {sleep_time}s...")
-                        # In asyncio context we shouldn't block the event loop, but get_embeddings is async
                         await asyncio.sleep(sleep_time)
                     else:
                         print(f"Failed to embed chunk after {max_retries} attempts: {e}")

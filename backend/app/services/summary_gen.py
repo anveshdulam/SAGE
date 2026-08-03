@@ -3,11 +3,11 @@ import os
 from .retriever import retrieve_context, retrieve_all_context
 from ..prompts.summary_prompt import build_summary_prompt
 
-api_key = os.environ.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY")
-gemini_client = genai.Client(api_key=api_key) if api_key else None
+from app.services.gemini_manager import gemini_manager
 
 async def generate_summary(notebook_id: str, complexity: str) -> str:
-    if not gemini_client:
+    client = gemini_manager.get_client()
+    if not client:
         return "Gemini API key is missing. Cannot generate summary."
 
     # Retrieve all chunks to get a comprehensive summary
@@ -18,11 +18,18 @@ async def generate_summary(notebook_id: str, complexity: str) -> str:
 
     prompt = build_summary_prompt(complexity, chunks)
     
-    try:
-        response = await gemini_client.aio.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=prompt,
-        )
-        return response.text
-    except Exception as e:
-        return f"Error generating summary: {str(e)}"
+    max_retries = 2
+    for attempt in range(max_retries):
+        client = gemini_manager.get_client()
+        try:
+            response = await client.aio.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=prompt,
+            )
+            return response.text
+        except Exception as e:
+            error_msg = str(e)
+            if ("429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg) and attempt < max_retries - 1:
+                if gemini_manager.rotate_key():
+                    continue
+            return f"Error generating summary: {str(e)}"

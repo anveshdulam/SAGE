@@ -12,9 +12,8 @@ from google.genai import types
 load_dotenv()
 
 router = APIRouter()
-api_key = os.environ.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY")
-gemini_client = genai.Client(api_key=api_key) if api_key else None
-gemini_client_v1alpha = genai.Client(api_key=api_key, http_options={'api_version': 'v1alpha'}) if api_key else None
+deepgram_api_key = os.environ.get("DEEPGRAM_API_KEY")
+from app.services.gemini_manager import gemini_manager
 deepgram_api_key = os.environ.get("DEEPGRAM_API_KEY")
 
 def pcm_to_wav(pcm_data, sample_rate=24000, num_channels=1, sample_width=2):
@@ -41,7 +40,7 @@ def pcm_to_wav(pcm_data, sample_rate=24000, num_channels=1, sample_width=2):
 async def audio_tutor(notebook_id: str, audio: UploadFile = File(...), is_quiz: bool = Form(False)):
     if not deepgram_api_key:
         raise HTTPException(status_code=500, detail="Deepgram API key not configured")
-    if not gemini_client or not gemini_client_v1alpha:
+    if not gemini_manager.get_client():
         raise HTTPException(status_code=500, detail="Gemini API key not configured")
 
     try:
@@ -102,12 +101,22 @@ async def audio_tutor(notebook_id: str, audio: UploadFile = File(...), is_quiz: 
             prompt = build_audio_tutor_prompt(context_text, user_transcript)
         
         # Always use TTS for audio tutor
-        ai_response = await gemini_client.aio.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=prompt
-        )
-
-        text_response = ai_response.text
+        max_retries = 2
+        for attempt in range(max_retries):
+            client = gemini_manager.get_client()
+            try:
+                ai_response = await client.aio.models.generate_content(
+                    model="gemini-3.1-flash-lite",
+                    contents=prompt
+                )
+                text_response = ai_response.text
+                break
+            except Exception as e:
+                error_msg = str(e)
+                if ("429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg) and attempt < max_retries - 1:
+                    if gemini_manager.rotate_key():
+                        continue
+                raise
         audio_base64 = None
 
         # Generate TTS using Deepgram Aura

@@ -3,7 +3,7 @@ import json
 import re
 from google import genai
 
-gemini_client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+from app.services.gemini_manager import gemini_manager
 
 async def extract_syllabus_modules(chunks: list[dict], filename: str = "document.pdf") -> dict:
     """
@@ -62,24 +62,34 @@ Document Content Samples:
 {combined_samples}
 """
 
-    try:
-        response = await gemini_client.aio.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=prompt,
-        )
-        text = response.text.strip()
-        if text.startswith("```json"):
-            text = text[7:]
-        if text.startswith("```"):
-            text = text[3:]
-        if text.endswith("```"):
-            text = text[:-3]
+    max_retries = 2
+    for attempt in range(max_retries):
+        client = gemini_manager.get_client()
+        if not client:
+            return generate_heuristic_syllabus(chunks, filename, max_page)
         
-        parsed = json.loads(text.strip())
-        return parsed
-    except Exception as e:
-        print(f"Error extracting syllabus via LLM: {e}, using heuristic fallback")
-        return generate_heuristic_syllabus(chunks, filename, max_page)
+        try:
+            response = await client.aio.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=prompt,
+            )
+            text = response.text.strip()
+            if text.startswith("```json"):
+                text = text[7:]
+            if text.startswith("```"):
+                text = text[3:]
+            if text.endswith("```"):
+                text = text[:-3]
+            
+            parsed = json.loads(text.strip())
+            return parsed
+        except Exception as e:
+            error_msg = str(e)
+            if ("429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg) and attempt < max_retries - 1:
+                if gemini_manager.rotate_key():
+                    continue
+            print(f"Error extracting syllabus via LLM: {e}, using heuristic fallback")
+            return generate_heuristic_syllabus(chunks, filename, max_page)
 
 
 def generate_heuristic_syllabus(chunks: list[dict], filename: str, total_pages: int) -> dict:

@@ -3,8 +3,7 @@ from google import genai
 from google.genai import types
 from ..prompts.mindmap_prompt import build_mindmap_prompt, build_node_details_prompt
 
-# Assuming GEMINI_API_KEY is available in the environment from main.py loading .env
-gemini_client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+from app.services.gemini_manager import gemini_manager
 
 async def generate_mindmap(chunks: list[str]) -> str:
     """
@@ -14,23 +13,30 @@ async def generate_mindmap(chunks: list[str]) -> str:
     context_text = "\n\n---\n\n".join(chunks)
     prompt = build_mindmap_prompt(context_text)
     
-    try:
-        response = await gemini_client.aio.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=prompt,
-        )
-        text = response.text
-        # Clean up any potential markdown formatting the LLM might still stubbornly include
-        if text.startswith("```json"):
-            text = text[7:]
-        if text.startswith("```"):
-            text = text[3:]
-        if text.endswith("```"):
-            text = text[:-3]
-        return text.strip()
-    except Exception as e:
-        print(f"Mindmap generation error: {e}")
-        raise
+    max_retries = 2
+    for attempt in range(max_retries):
+        client = gemini_manager.get_client()
+        try:
+            response = await client.aio.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=prompt,
+            )
+            text = response.text
+            # Clean up any potential markdown formatting the LLM might still stubbornly include
+            if text.startswith("```json"):
+                text = text[7:]
+            if text.startswith("```"):
+                text = text[3:]
+            if text.endswith("```"):
+                text = text[:-3]
+            return text.strip()
+        except Exception as e:
+            error_msg = str(e)
+            if ("429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg) and attempt < max_retries - 1:
+                if gemini_manager.rotate_key():
+                    continue
+            print(f"Mindmap generation error: {e}")
+            raise
 
 async def generate_node_details(chunks: list[str], node_label: str) -> str:
     """
@@ -39,12 +45,19 @@ async def generate_node_details(chunks: list[str], node_label: str) -> str:
     context_text = "\n\n---\n\n".join(chunks)
     prompt = build_node_details_prompt(context_text, node_label)
 
-    try:
-        response = await gemini_client.aio.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=prompt,
-        )
-        return response.text
-    except Exception as e:
-        print(f"Node details generation error: {e}")
-        raise
+    max_retries = 2
+    for attempt in range(max_retries):
+        client = gemini_manager.get_client()
+        try:
+            response = await client.aio.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=prompt,
+            )
+            return response.text
+        except Exception as e:
+            error_msg = str(e)
+            if ("429" in error_msg or "RESOURCE_EXHAUSTED" in error_msg) and attempt < max_retries - 1:
+                if gemini_manager.rotate_key():
+                    continue
+            print(f"Node details generation error: {e}")
+            raise
