@@ -109,7 +109,7 @@ Start the backend server:
 ```bash
 uvicorn app.main:app --reload
 ```
-The API will run at `http://127.0.0.1:8000`.
+The API will run at `LINK WILL BE ADDED SOON`.
 
 ### 3. Setup the React Frontend
 Open a new terminal window:
