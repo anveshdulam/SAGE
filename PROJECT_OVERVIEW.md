@@ -63,12 +63,14 @@ flowchart TD
     end
 
     UI -->|HTTPS / WSS| SecMiddleware
-    SecMiddleware --> LPDoS --> Replay --> SSTI --> BackendServices
+    SecMiddleware --> LPDoS
+    LPDoS --> Replay
+    Replay --> SSTI
+    SSTI --> BackendServices
     BackendServices --> AIEngines
     BackendServices --> DataStorage
-    AIEngines --> BackendServices
-    DataStorage --> BackendServices
-    BackendServices --> SecretLeak --> UI
+    BackendServices --> SecretLeak
+    SecretLeak --> UI
 ```
 
 ---
