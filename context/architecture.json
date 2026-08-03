@@ -1,0 +1,39 @@
+{
+  "project": "SAGE (Scholar AI Game & Engine)",
+  "version": "2.4.0",
+  "tech_stack": {
+    "frontend": "React 18, Vite, Vanilla CSS Design System + Tailwind utilities, Framer Motion, ReactFlow (@xyflow/react), KaTeX, React-PDF",
+    "backend": "FastAPI (Python 3.11+), Uvicorn, Google Gemini 1.5 via google-genai SDK, Supabase (PostgreSQL + pgvector), WebSockets, Deepgram Nova-2, Edge-TTS, pdfplumber",
+    "dev_servers": {
+      "frontend": "http://localhost:5173",
+      "backend": "http://localhost:8000"
+    }
+  },
+  "frontend_directory": {
+    "src/App.jsx": "Root routing and providers",
+    "src/index.css": "Design tokens, theme variables, glassmorphic card utilities",
+    "src/pages/Landing.jsx": "Hero, interactive aurora canvas, feature showcases",
+    "src/pages/Dashboard.jsx": "Notebooks grid, quick upload, user level, streak summary",
+    "src/pages/Notebook.jsx": "Document viewer, Socratic Chat, Syllabus Heatmap, Summary, Quiz, MindMap, Audio Room, Notes Editor",
+    "src/pages/Arena.jsx": "Real-time 1v1 PvP & Level-Scaled AI duel arena",
+    "src/pages/Progress.jsx": "Retention rates, study heatmaps, performance graphs",
+    "src/pages/Profile.jsx": "User XP, badges, match history",
+    "src/components/MindMap/MindMapCanvas.jsx": "ReactFlow graph with 3x PNG export and 3-Tier Node Inspector",
+    "src/components/Syllabus/ChapterMasteryHeatmap.jsx": "Visual chapter-by-chapter mastery cards and flashcard drills"
+  },
+  "backend_directory": {
+    "app/main.py": "FastAPI app, middleware, CORS, router registrations",
+    "app/routers/upload.py": "File ingestion (PDF, MD, TXT), storage, semantic chunking, pgvector embedding",
+    "app/routers/syllabus.py": "Multi-page syllabus decomposition",
+    "app/routers/mindmap.py": "Mindmap generation and 3-tier deep node details",
+    "app/routers/chat.py": "RAG chat stream (SSE) with Socratic tutor mode",
+    "app/routers/quiz.py": "Active recall quiz generation and scoring",
+    "app/routers/arena.py": "WebSocket 1v1 matchmaking and match resolution",
+    "app/routers/progress.py": "Learning analytics endpoints",
+    "app/services/parser.py": "High-throughput parser (pdfplumber + pypdf + markdown/txt)",
+    "app/services/chunker.py": "Semantic paragraph-boundary chunker",
+    "app/services/syllabus_extractor.py": "Hierarchical module extractor",
+    "app/services/embedder.py": "Gemini 768-dim embeddings",
+    "app/services/retriever.py": "Supabase pgvector cosine search"
+  }
+}

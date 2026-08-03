@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pdfplumber
+openai
+supabase
+python-dotenv
+python-multipart
+google-genai
+websockets
+edge-tts

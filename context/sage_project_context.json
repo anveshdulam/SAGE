@@ -1,0 +1,242 @@
+{
+  "project_name": "SAGE",
+  "full_name": "Scholar AI Game & Engine",
+  "version": "2.4.0",
+  "status": "Production-Ready MVP / Advanced Gamified Learning OS",
+  "core_purpose": "Transform dense academic documents (PDFs, Markdown, Text, Audio) into interactive, multimodal learning environments featuring hierarchical knowledge mind maps, 3-tier deep concept breakdowns, Socratic Feynman AI tutoring, chapter-by-chapter mastery tracking, and real-time level-scaled competitive PvP/AI quiz duels.",
+  
+  "tech_stack": {
+    "frontend": {
+      "framework": "React 18 (Vite)",
+      "styling": "Vanilla CSS Design System with CSS Tokens (index.css) & TailwindCSS utilities",
+      "routing": "React Router v6",
+      "state_management": "React Context (AuthContext, ThemeContext, ActiveWorkspace)",
+      "motion_and_animations": "Framer Motion, Canvas-based Interactive Aurora & Starfield backgrounds",
+      "mindmap_visualization": "ReactFlow (@xyflow/react) with custom nodes, dagre hierarchical layout, and html-to-image 3x export",
+      "math_rendering": "KaTeX, ReactMarkdown, remark-gfm, remark-math, rehype-katex",
+      "document_viewing": "React-PDF (PDF.js worker), Markdown/Text live viewers",
+      "icons_and_ui": "Lucide React, React Hot Toast"
+    },
+    "backend": {
+      "framework": "FastAPI (Python 3.11+)",
+      "server": "Uvicorn (ASGI)",
+      "ai_llm_models": "Google Gemini 1.5 Flash / Flash-Lite / Pro via google-genai SDK",
+      "vector_database": "Supabase PostgreSQL with pgvector extension (Cosine Distance semantic search)",
+      "database_client": "Supabase Python Client (supabase-py)",
+      "realtime_networking": "WebSockets (FastAPI WebSocket ConnectionManager with pairing queues & 6-char room codes)",
+      "audio_and_stt": "Deepgram Nova-2 SDK, Edge-TTS for realistic zero-cost neural audio synthesis",
+      "document_parsing": "pdfplumber (layout & table extraction), pypdf fallback, UTF-8/Latin-1 text parsers",
+      "middleware": "Custom SecurityMiddleware (Prompt injection defense, payload sizing, CORS, rate limits)"
+    }
+  },
+
+  "environment_variables": {
+    "backend": [
+      {"name": "GEMINI_API_KEY", "required": true, "purpose": "Google Gemini API key for embeddings, chat, mindmap, syllabus, and quiz generation"},
+      {"name": "SUPABASE_URL", "required": true, "purpose": "Supabase project URL"},
+      {"name": "SUPABASE_KEY", "required": true, "purpose": "Supabase anon/public API key"},
+      {"name": "SUPABASE_SERVICE_ROLE_KEY", "required": true, "purpose": "Supabase service role secret for administrative queries & bypass RLS"},
+      {"name": "DEEPGRAM_API_KEY", "required": false, "purpose": "Deepgram speech-to-text API key for live audio study rooms"}
+    ],
+    "frontend": [
+      {"name": "VITE_SUPABASE_URL", "required": true, "purpose": "Supabase URL for client-side Auth"},
+      {"name": "VITE_SUPABASE_ANON_KEY", "required": true, "purpose": "Supabase Anon Key for client-side Auth"}
+    ]
+  },
+
+  "database_schema": {
+    "tables": {
+      "profiles": {
+        "columns": ["id (UUID, PK, FK to auth.users)", "email (text)", "username (text)", "display_name (text)", "avatar_url (text)", "level (int, default 1)", "xp (int, default 0)", "streak (int, default 0)", "elo (int, default 1000)", "created_at (timestamp)"]
+      },
+      "notebooks": {
+        "columns": ["id (UUID, PK)", "user_id (UUID, FK profiles)", "title (text)", "description (text)", "created_at (timestamp)", "updated_at (timestamp)"]
+      },
+      "sources": {
+        "columns": ["id (UUID, PK)", "notebook_id (UUID, FK notebooks)", "filename (text)", "file_path (text)", "created_at (timestamp)"]
+      },
+      "chunks": {
+        "columns": ["id (UUID, PK)", "source_id (UUID, FK sources)", "content (text)", "page_number (int)", "embedding (vector 768)"]
+      },
+      "chat_history": {
+        "columns": ["id (UUID, PK)", "notebook_id (UUID, FK notebooks)", "role (text: 'user' | 'assistant')", "content (text)", "citations (jsonb)", "created_at (timestamp)"]
+      },
+      "quizzes": {
+        "columns": ["id (UUID, PK)", "notebook_id (UUID, FK notebooks)", "topic_tag (text)", "cognitive_level (text)", "difficulty (text)", "question_text (text)", "options (jsonb)", "correct_answer (text)", "explanation (text)", "distractor_rationale (text)", "hints (jsonb)"]
+      },
+      "quiz_attempts": {
+        "columns": ["id (UUID, PK)", "user_id (UUID)", "quiz_id (UUID)", "selected_answer (text)", "is_correct (bool)", "confidence (text)", "response_time_ms (int)", "created_at (timestamp)"]
+      },
+      "study_sessions": {
+        "columns": ["id (UUID, PK)", "user_id (UUID)", "notebook_id (UUID)", "duration_seconds (int)", "cards_reviewed (int)", "xp_earned (int)", "created_at (timestamp)"]
+      },
+      "arena_matches": {
+        "columns": ["id (UUID, PK)", "room_id (text)", "player1_id (UUID)", "player2_id (UUID)", "winner_id (UUID)", "p1_score (int)", "p2_score (int)", "match_type (text: 'ai' | 'pvp')", "created_at (timestamp)"]
+      },
+      "user_stats": {
+        "columns": ["user_id (UUID, PK)", "matches_played (int)", "matches_won (int)", "win_streak (int)", "highest_streak (int)", "total_xp (int)", "current_level (int)"]
+      }
+    },
+    "rpc_functions": [
+      {"name": "match_chunks", "params": ["query_embedding vector(768)", "match_threshold float", "match_count int", "p_notebook_id uuid"], "returns": "table of chunks with similarity score"}
+    ]
+  },
+
+  "api_architecture": {
+    "base_url": "http://localhost:8000",
+    "routers": {
+      "auth": {
+        "prefix": "/auth",
+        "endpoints": [
+          {"method": "POST", "path": "/auth/signup", "description": "User registration with email/password and Supabase profile creation"},
+          {"method": "POST", "path": "/auth/login", "description": "User authentication, returns JWT access token"},
+          {"method": "GET", "path": "/auth/me", "description": "Fetch current authenticated user profile and stats"}
+        ]
+      },
+      "notebooks": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "GET", "path": "/api/notebooks", "description": "List all notebooks for user"},
+          {"method": "POST", "path": "/api/notebooks", "description": "Create a new study notebook"},
+          {"method": "GET", "path": "/api/notebooks/{id}", "description": "Fetch single notebook details with source files"},
+          {"method": "DELETE", "path": "/api/notebooks/{id}", "description": "Delete notebook and cascaded vectors/sources"}
+        ]
+      },
+      "upload": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "POST", "path": "/api/notebooks/{id}/upload", "description": "Upload PDF, Markdown (.md), or Text (.txt). Extracts layout tables, generates semantic chunks, computes 768-dim embeddings, stores in pgvector, and saves raw file in Supabase Storage or local fallback"}
+        ]
+      },
+      "syllabus": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "GET", "path": "/api/notebooks/{id}/syllabus", "description": "Decomposes 20+ MB / 50+ page documents into structured Learning Modules with page spans, difficulty levels, estimated times, formulas, and learning objectives"}
+        ]
+      },
+      "mindmap": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "POST", "path": "/api/notebooks/{id}/mindmap", "description": "Generates hierarchical mind map JSON (nodes + edges) from all notebook context"},
+          {"method": "GET", "path": "/api/notebooks/{id}/mindmap/node-details?label={label}", "description": "Generates 3-Tier Deep Concept breakdown (1. Intuition, 2. Academic Rigor with KaTeX, 3. Exam Traps, 4. Page Citations)"},
+          {"method": "GET", "path": "/api/notebooks/{id}/mindmap/node/{node_label:path}", "description": "Path parameter fallback supporting special characters and slashes"}
+        ]
+      },
+      "chat": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "POST", "path": "/api/notebooks/{id}/chat", "description": "RAG chat streaming via Server-Sent Events (SSE). Supports Socratic Feynman Tutor Mode, KaTeX equations, and exact [Source: file, Page X] citations"}
+        ]
+      },
+      "summary": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "POST", "path": "/api/notebooks/{id}/summary", "description": "Generates structured high-yield summaries tailored by complexity (High School, College, Post-Grad)"}
+        ]
+      },
+      "quiz": {
+        "prefix": "/api/notebooks",
+        "endpoints": [
+          {"method": "POST", "path": "/api/notebooks/{id}/quiz/generate", "description": "Generates multiple-choice active recall questions with cognitive diversity (Recall, Application, Analysis) and tier-based hints"},
+          {"method": "POST", "path": "/api/notebooks/{id}/quiz/submit", "description": "Evaluates user submissions, updates SM-2 mastery and user XP"}
+        ]
+      },
+      "arena": {
+        "prefix": "/api/arena",
+        "endpoints": [
+          {"method": "WS", "path": "/api/arena/ws/{client_id}", "description": "Real-time WebSocket connection for 1v1 matchmaking queues, room codes, live HP damage synchronization, and combat state"},
+          {"method": "POST", "path": "/api/arena/resolve", "description": "Resolves match outcome, updates user level, XP bar, win streaks, and global leaderboards"},
+          {"method": "GET", "path": "/api/arena/leaderboard", "description": "Fetches real world rankings based on authentic user matches and stats"}
+        ]
+      },
+      "progress": {
+        "prefix": "/api/progress",
+        "endpoints": [
+          {"method": "GET", "path": "/api/progress/analytics", "description": "Fetches learning analytics, retention rate, daily study streaks, and activity charts"}
+        ]
+      }
+    }
+  },
+
+  "core_subsystems_and_features": {
+    "1_full_knowledge_mastery_engine": {
+      "description": "Handles large 20+ MB / 50-200 page documents with zero knowledge loss.",
+      "components": {
+        "high_throughput_parser": "Preserves table structures, LaTeX formulas, and extracts chapter/section markers.",
+        "semantic_chunker": "Paragraph-boundary splitting with overlap buffers to prevent breaking mathematical formulas.",
+        "syllabus_extractor": "Decomposes document into structured modules with exact page spans and learning objectives.",
+        "chapter_mastery_heatmap": "Visual UI showing 0%-100% recall per chapter with direct one-click active recall drills."
+      }
+    },
+    "2_knowledge_mindmap_and_3tier_inspector": {
+      "description": "Visual knowledge graph rendered on ReactFlow with Dagre layout.",
+      "features": [
+        "Hierarchical color coding: Root (#6366F1), Main branches (#A855F7), Sub-concepts (#9CA3AF)",
+        "3-Tier Deep Concept Inspector: 1. Core Intuition & Mental Model, 2. Academic & Mathematical Rigor (KaTeX), 3. Exam Traps & Edge Cases, 4. Source Evidence",
+        "High-DPI Retina PNG Export: 3x resolution with automatic tight bounding-box framing (no black letterboxing or clipped nodes)"
+      ]
+    },
+    "3_level_scaled_instant_ai_duel": {
+      "description": "Dynamic AI matchmaking in Arena calibrated to user progression.",
+      "ai_difficulty_scaling": [
+        {"tier": "Level 1+", "name": "Alex (Peer Student) 🎒", "accuracy": "50%", "delay_seconds": "5.0s - 8.5s", "behavior": "Human reading speed, deliberates and hesitates, realistic peer baseline"},
+        {"tier": "Level 3+", "name": "Elena (Honors Scholar) 📚", "accuracy": "66%", "delay_seconds": "3.8s - 6.8s", "behavior": "Diligent student, faster recall"},
+        {"tier": "Level 7+", "name": "Dr. Turing AI 🧙‍♂️", "accuracy": "78%", "delay_seconds": "2.8s - 5.0s", "behavior": "Research fellow speed and depth"},
+        {"tier": "Level 12+", "name": "Neural Oracle Cortex ⚡", "accuracy": "88%", "delay_seconds": "1.8s - 3.6s", "behavior": "Neural master precision"},
+        {"tier": "Level 20+", "name": "SAGE Singularity (Apex) 👑", "accuracy": "96%", "delay_seconds": "1.2s - 2.4s", "behavior": "Apex singularity instant speed"}
+      ]
+    },
+    "4_socratic_feynman_ai_tutor": {
+      "description": "Interactive chat mode guiding students through multi-step reasoning without giving raw answers directly, reinforcing deep conceptual retention."
+    },
+    "5_spaced_repetition_and_quiz_engine": {
+      "description": "SM-2 algorithmic review scheduler tracking confidence scores and diagnostic feedback."
+    }
+  },
+
+  "key_bugs_resolved_and_architectural_learnings": [
+    {"issue": "MindMap Node 404 on Special Characters", "fix": "FastAPI split path parameters on slashes; resolved by adding :path router capture and query parameter fallback /node-details?label=..."},
+    {"issue": "MindMap PNG Export Clipped Nodes & Letterboxing", "fix": "Replaced simple viewport screenshot with getNodesBounds calculation, 3x pixel ratio, and dynamic aspect-ratio canvas framing"},
+    {"issue": "Instant AI Duel Robotic Unfair Speeds", "fix": "Implemented generateAdaptiveBotForLevel linear interpolation with realistic human reading delays (5.0s–8.5s) at Level 1"},
+    {"issue": "Markdown File Ingestion Failure", "fix": "Updated upload router and parser to support .md and .txt with multi-encoding fallback (UTF-8 / Latin-1)"},
+    {"issue": "Leaderboard Fake Data Concern", "fix": "Purged synthetic mock data to ensure all leaderboards and analytics display authentic user match records"}
+  ],
+
+  "frontend_directory_map": {
+    "src/App.jsx": "Main application root with route declarations and global providers",
+    "src/index.css": "Design system core: CSS custom properties, dark/light theme tokens, frosted-card utilities",
+    "src/pages/Landing.jsx": "Interactive marketing homepage with animated aurora background, feature highlights, and live demo hooks",
+    "src/pages/Dashboard.jsx": "Main user hub: Recent notebooks, quick upload modal, overall level/XP summary, daily streak",
+    "src/pages/Notebook.jsx": "Core study workspace: PDF/Markdown viewer, Socratic Chat, Syllabus Heatmap, Summary, Quiz, MindMap, Audio Room, Notes Editor",
+    "src/pages/Arena.jsx": "Gamified 1v1 PvP & Level-Scaled AI battleground with real-time health bars, timer, streak multiplier, combat feedback",
+    "src/pages/Progress.jsx": "Analytics dashboard: Retention heatmap, study time charts, mastery metrics",
+    "src/pages/Profile.jsx": "User profile: Level badges, XP progress bar, match history, account settings",
+    "src/components/MindMap/MindMapCanvas.jsx": "ReactFlow interactive knowledge graph with 3x PNG export and 3-Tier Deep Node Inspector",
+    "src/components/Syllabus/ChapterMasteryHeatmap.jsx": "Comprehensive chapter-by-chapter mastery breakdown with progress bars and flashcard drill triggers",
+    "src/components/Audio/AudioRoom.jsx": "Collaborative audio voice room with live transcription"
+  },
+
+  "backend_directory_map": {
+    "app/main.py": "FastAPI entry point, middleware registrations, CORS setup, and router mounts",
+    "app/routers/upload.py": "Multi-format file upload, storage dispatch, semantic chunking, and pgvector embedding",
+    "app/routers/syllabus.py": "Syllabus decomposition endpoint for multi-page documents",
+    "app/routers/mindmap.py": "Mindmap generation and 3-tier node inspection endpoints",
+    "app/routers/chat.py": "RAG chat streaming with Socratic mode support",
+    "app/routers/quiz.py": "Active recall quiz generation and submission evaluation",
+    "app/routers/arena.py": "WebSocket connection manager for real-time 1v1 rooms and match resolution",
+    "app/routers/progress.py": "User study analytics and retention progress endpoints",
+    "app/services/parser.py": "High-throughput document parser (pdfplumber + pypdf + markdown/txt)",
+    "app/services/chunker.py": "Semantic paragraph-boundary chunker with heading preservation",
+    "app/services/syllabus_extractor.py": "LLM and heuristic document syllabus module extractor",
+    "app/services/embedder.py": "Google Gemini text embedding service (768 dimensions)",
+    "app/services/retriever.py": "pgvector cosine distance retriever for context assembly"
+  },
+
+  "commands_to_run": {
+    "install_frontend": "cd frontend && npm install",
+    "run_frontend": "cd frontend && npm run dev (runs on http://localhost:5173)",
+    "build_frontend": "cd frontend && npm run build",
+    "install_backend": "cd backend && pip install -r requirements.txt",
+    "run_backend": "cd backend && uvicorn app.main:app --reload (runs on http://localhost:8000)"
+  }
+}
