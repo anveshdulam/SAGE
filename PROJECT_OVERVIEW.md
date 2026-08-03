@@ -11,10 +11,9 @@ By ingesting raw academic course materials—dense textbook chapters, lecture sl
 1. **RAG-Grounded Contextual Chat** with verifiable, page-level citation anchors.
 2. **Interactive Neural Knowledge Graphs & Mind Maps** for conceptual spatial navigation.
 3. **Multi-Speaker Audio Podcasts & Socratic Dialogues** powered by neural TTS.
-4. **Kinetic Typography Educational Videos** synthesized dynamically with JSON scripts and Edge TTS.
-5. **Adaptive Active Recall & Spaced Repetition (SRS)** built on the SuperMemo (SM-2) algorithm.
-6. **Real-Time 1v1 Multiplayer Scholar Battles** in a competitive gamified Arena.
-7. **100% Real Database Analytics & Progress Tracking** featuring dynamic XP curves, continuous study streaks, dynamic milestone badges, and an authentic 168-day academic engagement heatmap.
+4. **Adaptive Active Recall & Spaced Repetition (SRS)** built on the SuperMemo (SM-2) algorithm.
+5. **Real-Time 1v1 Multiplayer Scholar Battles** in a competitive gamified Arena.
+6. **100% Real Database Analytics & Progress Tracking** featuring dynamic XP curves, continuous study streaks, dynamic milestone badges, and an authentic 168-day academic engagement heatmap.
 
 ---
 
@@ -45,7 +44,6 @@ flowchart TD
         QuizRouter["/api/notebooks/quiz - Adaptive Assessment Engine"]
         MindmapRouter["/api/notebooks/mindmap - Entity Relationship Graph"]
         AudioRouter["/api/notebooks/audio - Socratic Podcast Generator"]
-        VideoRouter["/api/notebooks/video - Kinetic Video Generator"]
         ProgressRouter["/api/progress - 100% Real Analytics & Heatmap"]
         ArenaRouter["/api/arena - Multiplayer Matchmaking & Leaderboard"]
     end
@@ -115,11 +113,7 @@ flowchart TD
 - **Multi-Speaker Dialogue Engine**: Translates complex lecture notes into an engaging conversational script between two AI personas (*The Socratic Inquirer* and *The Expert Scholar*).
 - **Neural Voice Synthesis**: Streams studio-grade audio via Deepgram TTS with natural inflections, pauses, and cadence.
 
-### 4.5 Kinetic Typography Video Engine
-- **Dynamic Script Generation**: Automatically translates document chunks into a highly engaging "YouTube Style" educational video script mapping visual text, emojis, and narration.
-- **Synchronized Subtitles & Edge TTS**: Renders frame-by-frame kinetic text animations synced with Edge TTS audio generation for an immersive multimedia learning experience.
-
-### 4.6 Active Recall & Spaced Repetition (SRS) Gym
+### 4.5 Active Recall & Spaced Repetition (SRS) Gym
 - **SuperMemo-2 (SM-2) Implementation**: Calculates dynamic retention decay intervals:
   $$\text{Interval}(n) = \text{Interval}(n-1) \times \text{Ease Factor}$$
 - **Syllabus Flashcards**: Automatically extracts real flashcards directly from user course materials.
