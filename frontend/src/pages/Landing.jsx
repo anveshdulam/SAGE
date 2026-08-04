@@ -246,7 +246,7 @@ const ScrollStep = ({ children, index, setActiveStep, isActive }) => {
   }, [inView, index, setActiveStep]);
 
   return (
-    <motion.div ref={ref} animate={{ opacity: isActive ? 1 : 0.15, y: isActive ? 0 : 20 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="flex flex-col justify-center min-h-[50vh]">
+    <motion.div ref={ref} animate={{ opacity: isActive ? 1 : 0.15, y: isActive ? 0 : 20 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="flex flex-col justify-center min-h-[40vh]">
       {children}
     </motion.div>
   );
@@ -262,9 +262,9 @@ const StickyScrollSection = () => {
   ];
 
   return (
-    <section className="py-32 px-6 max-w-7xl mx-auto relative border-t border-white/5">
+    <section className="py-24 px-6 max-w-7xl mx-auto relative border-t border-white/5">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-        <div className="flex flex-col gap-[30vh] pb-[20vh]">
+        <div className="flex flex-col gap-32 pb-32">
           {steps.map((step) => (
             <ScrollStep key={step.id} index={step.id} setActiveStep={setActiveStep} isActive={activeStep === step.id}>
               <div onClick={() => setActiveStep(step.id)} className="cursor-pointer">
@@ -274,7 +274,7 @@ const StickyScrollSection = () => {
             </ScrollStep>
           ))}
         </div>
-        <div className="hidden lg:block sticky top-32 h-[600px] w-full perspective-[1000px]">
+        <div className="hidden lg:block sticky top-32 h-[600px] w-full" style={{ perspective: 1000 }}>
           <StickyInteractiveBox activeStep={activeStep} setActiveStep={setActiveStep} />
         </div>
       </div>
@@ -303,14 +303,25 @@ export default function Landing() {
   // Parallax elements
   const { scrollYProgress } = useScroll();
   const yHero = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   useEffect(() => { document.documentElement.setAttribute('data-theme', 'dark'); }, []);
 
   const handleStartStudying = () => { navigate(isSignedIn ? '/dashboard' : '/sign-up'); };
 
   return (
-    <div className="min-h-screen bg-[#030303] text-white overflow-x-hidden font-sans selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-[#030303] text-white overflow-x-hidden font-sans selection:bg-white selection:text-black relative">
       
+      {/* Subtle Parallax Background */}
+      <motion.div 
+        className="absolute inset-0 pointer-events-none z-0 opacity-20"
+        style={{ y: bgY }}
+      >
+        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-primary/20 blur-[150px] rounded-full mix-blend-screen" />
+        <div className="absolute top-[30%] right-1/4 w-[600px] h-[600px] bg-indigo-500/10 blur-[120px] rounded-full mix-blend-screen" />
+        <div className="absolute bottom-[20%] left-1/3 w-[900px] h-[900px] bg-cyan-500/10 blur-[150px] rounded-full mix-blend-screen" />
+      </motion.div>
+
       {/* Navbar (Premium Minimal) */}
       <motion.nav initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 py-6 bg-[#030303]/80 backdrop-blur-2xl border-b border-white/5">
         <div className="flex items-center gap-3">
