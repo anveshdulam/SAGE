@@ -83,7 +83,9 @@ flowchart TD
 | **Styling & Design** | **Tailwind CSS v4 + Vanilla CSS Variables** | Curated HSL color system, seamless Dark/Light mode tokens, modern glassmorphism, responsive grid layouts. |
 | **Animation & Micro-interactions** | **Framer Motion** | Physics-based fluid transitions, dynamic tilt showcases, expandable cards, interactive combat animations, and kinetic video rendering. |
 | **Markdown & Math Rendering** | **React Markdown / KaTeX / remark-gfm** | Native rendering of complex LaTeX equations, scientific notation, tables, and lists across all AI responses and flashcards. |
-| **Diagrams & Flowcharts** | **Mermaid.js / React Flow** | Dynamic generation and rendering of concept trees, mind maps, and workflow diagrams. |
+| **Diagrams & Flowcharts** | **Mermaid.js / React Flow** | Dynamic generation and rendering of concept trees, mind maps, and workflow diagrams with robust error boundaries and invisible character sanitization. |
+| **PDF Export Engine** | **html2canvas / jsPDF** | Client-side, high-resolution rendering of complex DOM elements (including interactive graphs and images) into downloadable study guides. |
+| **Dynamic Image Generation** | **Pollinations AI** | On-the-fly generation of educational diagrams and visual metaphors embedded directly into AI markdown responses. |
 | **Identity, Auth & Multi-Tenancy** | **Clerk** | Multi-factor authentication, secure JWT management, and deterministic UUID5 user generation for strict multi-tenant data isolation. |
 | **Backend Core** | **Python 3.11 + FastAPI** | Native asynchronous concurrency (`async`/`await`), automatic OpenAPI/Swagger documentation, ultra-low latency response times. |
 | **Database & Vector Store** | **Supabase (PostgreSQL + `pgvector`)** | Relational data persistence combined with high-speed vector embeddings and Cosine Similarity Indexing (`ivfflat`). |
@@ -107,9 +109,10 @@ flowchart TD
 - **Mathematical & Code Precision**: Built-in support for LaTeX formulas ($E = mc^2$, calculus, matrix math) and highlighted code snippets.
 
 ### 4.3 Neural Mind Maps & Interactive Knowledge Graphs
-- Automatically parses document concepts into structured Node-Edge hierarchies.
+- Automatically parses exhaustive document concepts into structured Node-Edge hierarchies, guaranteeing complete coverage of the syllabus.
 - Visualizes prerequisite concept trees, parent-child relationships, and inter-topic dependencies.
 - Fully interactive canvas with panning, zooming, node expansion, and search highlighting.
+- **Mobile-Responsive Architecture**: Features a responsive sidebar drawer on mobile devices and a side-by-side split view on desktops.
 
 ### 4.4 Socratic AI Podcast & Audio Studio
 - **Multi-Speaker Dialogue Engine**: Translates complex lecture notes into an engaging conversational script between two AI personas (*The Socratic Inquirer* and *The Expert Scholar*).
@@ -277,7 +280,7 @@ CREATE TABLE gamification_stats (
 - `POST /api/notebooks/{id}/chat`: RAG streaming chat endpoint returning answers with page citations.
 
 ### Study & Learning Tools
-- `POST /api/notebooks/{id}/summary`: Generates structured executive summary briefs.
+- `POST /api/notebooks/{id}/summary`: Generates structured executive summary briefs driven by Custom User Requirements, featuring dynamically injected Pollinations images and Mermaid graphs, with client-side 1-click PDF Export.
 - `POST /api/notebooks/{id}/quiz`: Synthesizes adaptive multiple-choice quizzes across 4 difficulty levels.
 - `POST /api/notebooks/{id}/mindmap`: Extracts knowledge graph entities and relationship nodes for visual canvas rendering.
 - `POST /api/notebooks/{id}/audio`: Synthesizes multi-speaker Socratic dialogue audio podcast scripts.
@@ -301,9 +304,12 @@ CREATE TABLE gamification_stats (
 | **Kinetic Video & Audio Podcasts** | ✅ Real-time Synthesis | ✅ Pre-generated Audio | ❌ No | ❌ No |
 | **SuperMemo (SM-2) Spaced Repetition** | ✅ Automated from Uploads | ❌ No | ⚠️ Basic Flashcards | ✅ Manual Setup Only |
 | **Real-Time 1v1 PvP Quiz Duels** | ✅ Live Multiplayer Arena | ❌ No | ⚠️ Match Mode Only | ❌ No |
+| **Client-Side PDF Exports** | ✅ High-Res DOM Snapshot | ❌ No | ❌ No | ❌ No |
+| **Dynamic Generative Images** | ✅ Pollinations AI injected | ❌ No | ❌ No | ❌ No |
 | **Global Real-Time Leaderboards** | ✅ Real Database Ranks | ❌ No | ❌ No | ❌ No |
 | **24-Week Engagement Heatmap** | ✅ Live Real Calendar | ❌ No | ❌ No | ⚠️ Plugin Required |
 | **Multi-Tenant Data Isolation**| ✅ Strict RLS & Auth Mapping | ✅ Account Based | ✅ Account Based | ✅ Account Based |
+| **Mobile-Responsive Architecture**| ✅ Unified Cross-Device UX | ⚠️ Desktop Optimized | ✅ Yes | ✅ Yes |
 | **Modern Dark/Light Glassmorphism** | ✅ Custom HSL Design System | ⚠️ Minimalist | ⚠️ Standard | ❌ Outdated UI |
 
 ---
