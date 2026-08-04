@@ -24,7 +24,8 @@ export default {
           full: 'hsl(var(--hp-full))',
           mid: 'hsl(var(--hp-mid))',
           low: 'hsl(var(--hp-low))',
-        }
+        },
+        border: 'var(--border)'
       },
       fontFamily: {
         display: ['Space Grotesk', 'sans-serif'],

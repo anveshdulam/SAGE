@@ -29,6 +29,7 @@ export default function Dashboard() {
   const [showOnboarding, setShowOnboarding] = useState(false)
   const [showConfirmAll, setShowConfirmAll] = useState(false)
   const [showWorkout, setShowWorkout] = useState(false)
+  const [notebookToDelete, setNotebookToDelete] = useState(null)
 
   useEffect(() => {
     const hasSeenOnboarding = localStorage.getItem('sage_onboarding_complete');
@@ -79,18 +80,24 @@ export default function Dashboard() {
     fetchProgress()
   }, [user])
 
-  const handleDelete = async (e, id) => {
+  const confirmDeleteNotebook = (e, notebook) => {
     e.preventDefault()
     e.stopPropagation()
-    if (!window.confirm("Are you sure you want to delete this notebook? All notes and chat history will be lost.")) return
+    setNotebookToDelete(notebook)
+  }
+
+  const executeDeleteNotebook = async () => {
+    if (!notebookToDelete) return;
     
     try {
-      await fetch(`/api/notebooks/${id}?clerk_id=${user.id}`, { method: 'DELETE' })
+      await fetch(`/api/notebooks/${notebookToDelete.id}?clerk_id=${user.id}`, { method: 'DELETE' })
       fetchNotebooks()
       toast.success('Notebook deleted.')
     } catch (err) {
       console.error("Failed to delete notebook", err)
       toast.error('Failed to delete notebook.')
+    } finally {
+      setNotebookToDelete(null)
     }
   }
 
@@ -193,6 +200,36 @@ export default function Dashboard() {
                 className="px-5 py-2 rounded-xl text-sm font-bold bg-hp-low hover:bg-red-600 text-white transition-colors cursor-pointer shadow-lg shadow-hp-low/20"
               >
                 Yes, Delete All
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Delete Single Notebook Confirmation Modal */}
+      {notebookToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="frosted-card max-w-md w-full p-6 rounded-2xl border border-hp-low/30 shadow-2xl"
+          >
+            <h3 className="text-xl font-bold font-display text-hp-low mb-2">Delete Notebook?</h3>
+            <p className="text-text-muted text-sm mb-6">
+              Are you sure you want to delete <strong className="text-text-primary">"{notebookToDelete.title}"</strong>? All notes and chat history will be lost.
+            </p>
+            <div className="flex gap-3 justify-end">
+              <button 
+                onClick={() => setNotebookToDelete(null)} 
+                className="px-4 py-2 rounded-xl text-sm font-medium text-text-muted hover:bg-surface transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={executeDeleteNotebook} 
+                className="px-5 py-2 rounded-xl text-sm font-bold bg-hp-low hover:bg-red-600 text-white transition-colors cursor-pointer shadow-lg shadow-hp-low/20"
+              >
+                Delete
               </button>
             </div>
           </motion.div>
@@ -345,7 +382,7 @@ export default function Dashboard() {
                         <Pencil size={14} />
                       </button>
                       <button 
-                        onClick={(e) => handleDelete(e, nb.id)} 
+                        onClick={(e) => confirmDeleteNotebook(e, nb)} 
                         className="p-1.5 rounded-lg text-text-muted hover:bg-surface hover:text-hp-low transition-colors cursor-pointer" 
                         title="Delete"
                       >

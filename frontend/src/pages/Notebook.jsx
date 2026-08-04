@@ -418,7 +418,7 @@ export default function Notebook() {
   };
 
   return (
-    <div className="flex h-full w-full relative overflow-hidden bg-slate-950 font-sans">
+    <div className="flex h-full w-full relative overflow-hidden bg-background font-sans">
       
       {/* Collapsible Document Context Panel */}
       <AnimatePresence>
@@ -428,11 +428,11 @@ export default function Notebook() {
             animate={{ width: 380, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="h-full border-r border-slate-800 bg-slate-900/50 flex-col shrink-0 overflow-hidden relative hidden md:flex"
+            className="h-full border-r border-border bg-surface/50 flex-col shrink-0 overflow-hidden relative hidden md:flex"
           >
             {/* Context Panel Header */}
-            <div className="p-4 flex justify-between items-center border-b border-slate-800">
-              <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+            <div className="p-4 flex justify-between items-center border-b border-border">
+              <h3 className="text-sm font-semibold text-text-primary flex items-center gap-2">
                 <FileText size={16} className="text-indigo-400" /> 
                 {selectedSource?.filename ? (
                   <span className="truncate max-w-[180px]">{selectedSource.filename}</span>
@@ -442,7 +442,7 @@ export default function Notebook() {
               </h3>
               <button 
                 onClick={() => setIsContextCollapsed(true)}
-                className="text-slate-400 hover:text-white transition-colors"
+                className="text-text-muted hover:text-white transition-colors"
                 aria-label="Collapse document viewer panel"
               >
                 <PanelLeftClose size={18} />
@@ -450,13 +450,13 @@ export default function Notebook() {
             </div>
 
             {/* Document Viewer Content */}
-            <div className="flex-1 overflow-y-auto bg-slate-900">
+            <div className="flex-1 overflow-y-auto bg-surface">
               {pdfLoading ? (
                 <div className="flex flex-col h-full p-4">
                   <Skeleton type="block" className="flex-1 min-h-[400px]" />
                 </div>
               ) : sourceTextContent ? (
-                <div className="p-5 prose prose-invert max-w-none text-xs leading-relaxed text-slate-300 select-text">
+                <div className="p-5 prose prose-invert max-w-none text-xs leading-relaxed text-text-primary select-text">
                   <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
                     {sourceTextContent}
                   </ReactMarkdown>
@@ -481,30 +481,30 @@ export default function Notebook() {
                 </Document>
               ) : (
                 <div className="flex flex-col items-center justify-center h-full p-6 text-center">
-                  <BookOpen size={48} className="text-slate-700 mb-4" />
-                  <p className="text-sm text-slate-500">No document uploaded yet. Upload a PDF or Markdown note to view it here alongside your tools.</p>
+                  <BookOpen size={48} className="text-text-muted mb-4" />
+                  <p className="text-sm text-text-muted">No document uploaded yet. Upload a PDF or Markdown note to view it here alongside your tools.</p>
                 </div>
               )}
             </div>
 
             {/* Page Navigation (only when PDF is loaded) */}
             {pdfUrl && numPages && (
-              <div className="p-3 border-t border-slate-800 flex items-center justify-between bg-slate-900/80">
+              <div className="p-3 border-t border-border flex items-center justify-between bg-surface/80">
                 <button
                   onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                   disabled={currentPage <= 1}
-                  className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-lg bg-surface text-text-primary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   aria-label="Previous page"
                 >
                   <ChevronLeft size={16} />
                 </button>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-text-muted font-mono">
                   Page {currentPage} / {numPages}
                 </span>
                 <button
                   onClick={() => setCurrentPage(p => Math.min(numPages, p + 1))}
                   disabled={currentPage >= numPages}
-                  className="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  className="p-1.5 rounded-lg bg-surface text-text-primary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   aria-label="Next page"
                 >
                   <ChevronRight size={16} />
@@ -514,15 +514,15 @@ export default function Notebook() {
 
             {/* Source File List */}
             {pdfSources.length > 0 && (
-              <div className="p-3 border-t border-slate-800 bg-slate-900/60">
-                <p className="text-xs text-slate-500 uppercase font-semibold mb-2">Sources</p>
+              <div className="p-3 border-t border-border bg-surface/60">
+                <p className="text-xs text-text-muted uppercase font-semibold mb-2">Sources</p>
                 <div className="flex flex-col gap-1">
                   {pdfSources.filter(s => s.filename !== 'Study Notes').map(src => (
                     <button
                       key={src.id}
                       onClick={() => loadSourceContent(src)}
                       className={`flex items-center gap-2 text-xs py-1 px-2 rounded-lg transition-colors text-left w-full cursor-pointer ${
-                        selectedSource?.id === src.id ? 'bg-indigo-500/20 text-indigo-300 font-medium' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                        selectedSource?.id === src.id ? 'bg-indigo-500/20 text-indigo-300 font-medium' : 'text-text-muted hover:text-slate-200 hover:bg-surface/50'
                       }`}
                     >
                       <FileText size={12} className="text-indigo-400 shrink-0" />
@@ -537,7 +537,7 @@ export default function Notebook() {
       </AnimatePresence>
 
       {/* Main Arena */}
-      <div className="flex-1 relative flex flex-col h-full min-w-0 bg-slate-950">
+      <div className="flex-1 relative flex flex-col h-full min-w-0 bg-background">
         
         {/* Toggle Context Button (when collapsed) — desktop only */}
         <AnimatePresence>
@@ -547,7 +547,7 @@ export default function Notebook() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
               onClick={() => setIsContextCollapsed(false)}
-              className="absolute top-4 left-4 z-40 p-2 bg-slate-800/80 backdrop-blur-md rounded-lg text-slate-300 hover:text-white border border-slate-700/50 shadow-lg transition-colors hidden md:flex"
+              className="absolute top-4 left-4 z-40 p-2 bg-surface/80 backdrop-blur-md rounded-lg text-text-primary hover:text-white border border-border/50 shadow-lg transition-colors hidden md:flex"
               aria-label="Open document context panel"
             >
               <PanelLeftOpen size={20} />
@@ -620,7 +620,7 @@ export default function Notebook() {
                   {messages.length > 0 && (
                     <button 
                       onClick={clearChat} 
-                      className="text-slate-500 hover:text-red-400 transition-colors flex items-center gap-1 text-xs"
+                      className="text-text-muted hover:text-red-400 transition-colors flex items-center gap-1 text-xs"
                       aria-label="Clear chat history"
                     >
                       <Trash2 size={14} /> Clear
@@ -681,10 +681,10 @@ export default function Notebook() {
                 {summary && !isGeneratingSummary && (
                   <div className="tool-card animate-fade-in mt-4 relative group">
                     <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button onClick={handleCopySummary} className="p-2 bg-slate-800/80 hover:bg-indigo-500/20 text-slate-300 hover:text-indigo-400 rounded-lg transition-colors border border-slate-700/50 hover:border-indigo-500/50 backdrop-blur-sm" aria-label="Copy to clipboard">
+                      <button onClick={handleCopySummary} className="p-2 bg-surface/80 hover:bg-indigo-500/20 text-text-primary hover:text-indigo-400 rounded-lg transition-colors border border-border/50 hover:border-indigo-500/50 backdrop-blur-sm" aria-label="Copy to clipboard">
                         <Copy size={16} />
                       </button>
-                      <button onClick={handleDownloadSummary} className="p-2 bg-slate-800/80 hover:bg-emerald-500/20 text-slate-300 hover:text-emerald-400 rounded-lg transition-colors border border-slate-700/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Download as Markdown">
+                      <button onClick={handleDownloadSummary} className="p-2 bg-surface/80 hover:bg-emerald-500/20 text-text-primary hover:text-emerald-400 rounded-lg transition-colors border border-border/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Download as Markdown">
                         <Download size={16} />
                       </button>
                     </div>
@@ -879,7 +879,7 @@ export default function Notebook() {
                 theme={theme}
               />
               {isGeneratingMindmap && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm">
+                <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface/50 backdrop-blur-sm">
                   <div className="w-[400px] h-[300px]">
                     <Skeleton type="block" />
                   </div>
@@ -922,14 +922,14 @@ export default function Notebook() {
 
       {/* Floating Pill Dock */}
       <div className="absolute bottom-4 md:bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)]">
-        <div className="flex items-center gap-1 p-1.5 md:p-2 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 shadow-2xl overflow-x-auto" role="tablist" aria-label="Notebook tools">
+        <div className="flex items-center gap-1 p-1.5 md:p-2 rounded-2xl bg-surface/90 backdrop-blur-xl border border-border/50 shadow-2xl overflow-x-auto" role="tablist" aria-label="Notebook tools">
           {tabs.map(tab => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-xl transition-colors duration-200 group shrink-0 ${isActive ? 'text-indigo-400' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'}`}
+                className={`relative flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-xl transition-colors duration-200 group shrink-0 ${isActive ? 'text-indigo-400' : 'text-text-muted hover:text-slate-200 hover:bg-surface'}`}
                 role="tab"
                 aria-selected={isActive}
                 aria-label={tab.label}
@@ -944,7 +944,7 @@ export default function Notebook() {
                 <tab.icon size={20} className="relative z-10 md:w-[22px] md:h-[22px]" />
                 
                 {/* Tooltip for hover — hidden on mobile */}
-                <div className="absolute -top-10 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 bg-slate-800 text-white text-xs font-semibold px-2 py-1 rounded shadow-lg whitespace-nowrap pointer-events-none hidden md:block">
+                <div className="absolute -top-10 scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-200 bg-surface text-white text-xs font-semibold px-2 py-1 rounded shadow-lg whitespace-nowrap pointer-events-none hidden md:block">
                   {tab.label}
                 </div>
               </button>
