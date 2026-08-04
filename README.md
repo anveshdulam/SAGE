@@ -132,4 +132,4 @@ npm run dev
 Open your browser and navigate to `Will be add soon `. Sign in via Clerk to access your Dashboard, upload your first document, and start learning!
 
 ---
-*Built with modern AI tools to transform passive reading into active, competitive, and interactive learning.*
+
