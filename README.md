@@ -111,7 +111,7 @@ Start the backend server:
 ```bash
 uvicorn app.main:app --reload
 ```
-The API will run at `LINK WILL BE ADD SOON`.
+The API will run at `http://localhost:5173` if you run in local.
 
 ### 3. Setup the React Frontend
 Open a new terminal window:
@@ -129,7 +129,7 @@ npm run dev
 ```
 
 ### 4. Access the Application
-Open your browser and navigate to `will be add soon `. Sign in via Clerk to access your Dashboard, upload your first document, and start learning!
+Open your browser and navigate to `Will be add soon `. Sign in via Clerk to access your Dashboard, upload your first document, and start learning!
 
 ---
 *Built with modern AI tools to transform passive reading into active, competitive, and interactive learning.*
