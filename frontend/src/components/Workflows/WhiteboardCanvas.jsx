@@ -79,7 +79,7 @@ export default function WhiteboardCanvas() {
   };
 
   return (
-    <div className="animate-fade-in" style={{ position: 'relative', width: '100%', height: 'calc(100vh - 150px)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+    <div className="animate-fade-in" style={{ position: 'relative', width: '100%', height: '100%', paddingBottom: '80px', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
       <Tldraw onMount={setEditor} />
       
       <div style={{ position: 'absolute', top: '16px', left: '50%', transform: 'translateX(-50%)', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem' }}>

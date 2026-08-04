@@ -57,7 +57,7 @@ export default function MindMapCanvas({ notebookId, onGenerate, mindmapData, isG
     const nodeWidth = 200;
     const nodeHeight = 60;
 
-    dagreGraph.setGraph({ rankdir: direction, nodesep: 100, edgesep: 50, ranksep: 100 });
+    dagreGraph.setGraph({ rankdir: direction, nodesep: 150, edgesep: 50, ranksep: 250 });
 
     const newNodes = rawNodes.map((n, idx) => ({
       id: String(n.id ?? `node-${idx}`),

@@ -4,7 +4,7 @@ Used by: services/summary_gen.py → generate_summary()
 """
 
 
-def build_summary_prompt(complexity: str, chunks: list[dict]) -> str:
+def build_summary_prompt(complexity: str, chunks: list[dict], user_requirements: str = None) -> str:
     context_text = ""
     for chunk in chunks:
         context_text += f"\n{chunk.get('content', '')}\n"
@@ -19,9 +19,13 @@ def build_summary_prompt(complexity: str, chunks: list[dict]) -> str:
     else:
         complexity_instruction = "Use clear, professional language."
 
+    requirements_instruction = ""
+    if user_requirements:
+        requirements_instruction = f"\n<USER_REQUIREMENTS>\nThe user has provided specific requirements for this summary:\n{user_requirements}\nYou MUST prioritize fulfilling these requirements above the default structure if they conflict.\n</USER_REQUIREMENTS>\n"
+
     prompt = f"""
 You are SAGE, an AI Study Assistant. Your task is to summarize the provided document excerpts to actively help the student study.
-
+{requirements_instruction}
 <rules>
 1. ONLY summarize based on the provided <context>. Do not use outside knowledge. If the context is empty, state that there is not enough information to provide a summary.
 2. {complexity_instruction} CRITICAL: Do not change the underlying facts, only adjust the reading level.
@@ -32,6 +36,8 @@ You are SAGE, an AI Study Assistant. Your task is to summarize the provided docu
    - **Core Vocabulary / Glossary:** A small list of dense or highly technical terms found in the text, paired with simple definitions.
 5. Formulas are important to add. Make sure they are added in the summary as a separate section.
 6. MATH FORMATTING: You must use LaTeX for all formulas. Wrap inline math in single dollar signs (e.g., $E=mc^2$) and block math in double dollar signs (e.g., $$x = \\frac{{-b \\pm \\sqrt{{b^2 - 4ac}}}}{{2a}}$$). DO NOT use `\\(` or `\\[`.
+7. GRAPHS & CHARTS: If the user requests a graph/diagram, or if it helps explain a system, use Mermaid syntax: ```mermaid ... ```
+8. IMAGES: If the user requests an image, or if a realistic/photographic image would help illustrate a concept, use this exact markdown format to dynamically generate one: `![alt text](https://image.pollinations.ai/prompt/{{detailed_prompt}}?width=800&height=400&nologo=true)` where `{{detailed_prompt}}` is a URL-encoded descriptive prompt for the image.
 </rules>
 
 <context>

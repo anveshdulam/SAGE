@@ -15,8 +15,8 @@ Based ONLY on the context provided above, construct a detailed mind map covering
 
 <rules>
 1. **Central Node (The Root):** The primary subject or overarching title of the notes.
-2. **Parent Branches (Main Topics / Modules):** 3 to 6 core categories radiating from the center.
-3. **Child Branches (Sub-topics):** 1 to 3 supporting concepts or formulas attached to each parent branch.
+2. **Parent Branches (Main Topics / Chapters):** Extract EVERY major topic, chapter, or module present in the document. Do not artificially limit this; if the document is huge, create many parent branches.
+3. **Child Branches (Sub-topics):** For each main topic, extract ALL important concepts, formulas, keywords, and supporting details. You can nest these as deeply as necessary. Do not omit critical themes.
 4. **Visual Cues:** Assign specific emojis to labels to maximize memory recall (e.g., "Neural Networks 🧠", "Loss Landscape 📉").
 5. **Strict JSON Output:** Return ONLY valid JSON. Do not include markdown codeblocks or conversational text.
    - The JSON object must have keys: "nodes" and "edges".

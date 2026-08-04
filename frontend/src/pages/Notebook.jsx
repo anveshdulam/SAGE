@@ -1,13 +1,12 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, Send, Sparkles, BookOpen, Brain, Mic, Settings, Lightbulb, MapPin, CheckCircle2, XCircle, ExternalLink, Edit3, PanelLeftClose, PanelLeftOpen, Trash2, FileText, ChevronLeft, ChevronRight, Copy, Download, Printer, Layers, PlayCircle, Loader2 } from 'lucide-react'
+import { ArrowLeft, Send, Sparkles, BookOpen, Brain, Mic, Settings, Lightbulb, MapPin, CheckCircle2, XCircle, ExternalLink, Edit3, PanelLeftClose, PanelLeftOpen, Trash2, FileText, ChevronLeft, ChevronRight, Copy, Download, Printer, Layers, PlayCircle, Loader2, GitGraph, Download as DownloadIcon } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 import 'katex/dist/katex.min.css'
-import { GitGraph } from 'lucide-react'
 import MindMapCanvas from '../components/MindMap/MindMapCanvas'
 import AudioRoom from '../components/Audio/AudioRoom'
 import WhiteboardCanvas from '../components/Workflows/WhiteboardCanvas'
@@ -21,6 +20,45 @@ import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
 import Skeleton from '../components/Common/Skeleton'
 import ErrorBoundary from '../components/Common/ErrorBoundary'
+import mermaid from 'mermaid'
+import html2canvas from 'html2canvas'
+import { jsPDF } from 'jspdf'
+
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'default',
+  securityLevel: 'loose',
+})
+
+const MermaidGraph = ({ chart }) => {
+  const containerRef = useRef(null)
+  const [error, setError] = useState(false)
+
+  useEffect(() => {
+    if (containerRef.current && chart) {
+      setError(false)
+      mermaid.render(`mermaid-${Math.random().toString(36).substring(7)}`, chart)
+        .then((result) => {
+          containerRef.current.innerHTML = result.svg
+        })
+        .catch((e) => {
+          console.error('Mermaid render error:', e)
+          setError(true)
+        })
+    }
+  }, [chart])
+
+  if (error) {
+    return (
+      <div className="my-4 p-4 bg-red-500/10 border border-red-500/20 rounded-lg overflow-x-auto text-sm text-red-200">
+        <p className="font-semibold mb-2">Could not render graph. Raw data:</p>
+        <pre><code>{chart}</code></pre>
+      </div>
+    )
+  }
+
+  return <div ref={containerRef} className="my-4 overflow-x-auto bg-surface p-4 rounded-lg flex justify-center" />
+}
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -34,26 +72,25 @@ export default function Notebook() {
   const [isTyping, setIsTyping] = useState(false)
   const [activeTab, setActiveTab] = useState('chat')
   const [isContextCollapsed, setIsContextCollapsed] = useState(
-    // Auto-collapse on mobile
     typeof window !== 'undefined' && window.innerWidth < 768
   )
   const messagesEndRef = useRef(null)
 
-  // Document / PDF Viewer State
   const [pdfUrl, setPdfUrl] = useState(null)
   const [pdfSources, setPdfSources] = useState([])
   const [selectedSource, setSelectedSource] = useState(null)
   const [sourceTextContent, setSourceTextContent] = useState(null)
   const [numPages, setNumPages] = useState(null)
   const [currentPage, setCurrentPage] = useState(1)
-  const [pdfLoading, setPdfLoading] = useState(true)
+  const [pdfLoading, setPdfLoading] = useState(false)
+  const [mobileTab, setMobileTab] = useState('tools')
 
-  // Summary State
   const [summary, setSummary] = useState(null)
   const [isGeneratingSummary, setIsGeneratingSummary] = useState(false)
+  const [userRequirements, setUserRequirements] = useState('')
+  const summaryRef = useRef(null)
   const [complexity, setComplexity] = useState('College')
 
-  // Quiz State
   const [quizzes, setQuizzes] = useState([])
   const [isGeneratingQuiz, setIsGeneratingQuiz] = useState(false)
   const [quizDifficulty, setQuizDifficulty] = useState('Medium')
@@ -61,10 +98,8 @@ export default function Notebook() {
   const [userAnswers, setUserAnswers] = useState({})
   const [quizResults, setQuizResults] = useState(null)
 
-  // Chat State
   const [socraticMode, setSocraticMode] = useState(false)
 
-  // MindMap State
   const [mindmapData, setMindmapData] = useState(null)
   const [isGeneratingMindmap, setIsGeneratingMindmap] = useState(false)
   
@@ -95,7 +130,6 @@ export default function Notebook() {
     }
   }
 
-  // ── Fetch sources for the context panel ──
   useEffect(() => {
     const fetchSources = async () => {
       setPdfLoading(true)
@@ -104,7 +138,6 @@ export default function Notebook() {
         const data = await res.json()
         if (data.sources && data.sources.length > 0) {
           setPdfSources(data.sources)
-          // Find the first source
           const firstSource = data.sources.find(s => s.pdf_url) || data.sources[0]
           if (firstSource) {
             await loadSourceContent(firstSource)
@@ -119,7 +152,6 @@ export default function Notebook() {
     fetchSources()
   }, [id])
 
-  // ── Server-side chat persistence: Load messages from DB ──
   useEffect(() => {
     const loadMessages = async () => {
       try {
@@ -132,7 +164,6 @@ export default function Notebook() {
             citations: m.citations || []
           })))
         } else {
-          // Fallback: try localStorage
           const saved = localStorage.getItem(`sage_chat_${id}`)
           if (saved) {
             const parsed = JSON.parse(saved)
@@ -140,7 +171,6 @@ export default function Notebook() {
           }
         }
       } catch (err) {
-        // Fallback to localStorage if server is down
         console.warn('Could not load messages from server, using localStorage:', err)
         try {
           const saved = localStorage.getItem(`sage_chat_${id}`)
@@ -154,7 +184,6 @@ export default function Notebook() {
     loadMessages()
   }, [id])
 
-  // ── Persist chat to localStorage as a cache ──
   useEffect(() => {
     if (messages.length > 0) {
       try {
@@ -165,7 +194,6 @@ export default function Notebook() {
     }
   }, [messages, id])
 
-  // ── Save messages to server after assistant finishes typing ──
   const saveMessagesToServer = async (userMsg, assistantMsg) => {
     try {
       await fetch(`/api/notebooks/${id}/messages`, {
@@ -254,7 +282,10 @@ export default function Notebook() {
       const res = await fetch(`/api/notebooks/${id}/summary`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ complexity_level: complexity })
+        body: JSON.stringify({ 
+          complexity_level: complexity,
+          user_requirements: userRequirements 
+        })
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.detail || 'Failed to generate summary')
@@ -379,7 +410,6 @@ export default function Notebook() {
       setIsTyping(false)
     }
 
-    // Save the completed exchange to the server
     setMessages(prev => {
       const lastUser = prev.filter(m => m.role === 'user').pop()
       const lastAssistant = prev.filter(m => m.role === 'assistant').pop()
@@ -408,34 +438,52 @@ export default function Notebook() {
     }
   };
 
-  const handleDownloadSummary = () => {
-    if (!summary) return;
-    const blob = new Blob([summary], { type: 'text/markdown' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `SAGE_Summary_${notebook?.title || 'Notes'}.md`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toast.success('Summary downloaded!');
+  const handleDownloadSummary = async () => {
+    if (!summary || !summaryRef.current) return;
+    try {
+      const canvas = await html2canvas(summaryRef.current, { scale: 2, useCORS: true });
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      pdf.save(`SAGE_Summary.pdf`);
+      toast.success('Summary exported as PDF!');
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to export PDF');
+    }
   };
 
   return (
     <div className="flex h-full w-full relative overflow-hidden bg-background font-sans">
       
-      {/* Collapsible Document Context Panel */}
+      <div className="md:hidden absolute top-0 left-0 right-0 z-50 flex p-2 bg-background/80 backdrop-blur-md border-b border-border">
+        <div className="flex bg-surface p-1 rounded-lg w-full">
+          <button 
+            onClick={() => setMobileTab('document')}
+            className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${mobileTab === 'document' ? 'bg-primary text-white shadow-sm' : 'text-text-muted hover:text-text-primary'}`}
+          >
+            Document
+          </button>
+          <button 
+            onClick={() => setMobileTab('tools')}
+            className={`flex-1 py-1.5 text-xs font-semibold rounded-md transition-colors ${mobileTab === 'tools' ? 'bg-primary text-white shadow-sm' : 'text-text-muted hover:text-text-primary'}`}
+          >
+            AI Tools
+          </button>
+        </div>
+      </div>
+
       <AnimatePresence>
-        {!isContextCollapsed && (
+        {(!isContextCollapsed || mobileTab === 'document') && (
           <motion.div 
             initial={{ width: 0, opacity: 0 }}
-            animate={{ width: 380, opacity: 1 }}
+            animate={{ width: typeof window !== 'undefined' && window.innerWidth < 768 ? '100%' : 380, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="h-full border-r border-border bg-surface/50 flex-col shrink-0 overflow-hidden relative hidden md:flex"
+            className={`h-full border-r border-border bg-surface/50 flex-col shrink-0 overflow-hidden relative ${mobileTab === 'document' ? 'flex pt-14' : 'hidden'} md:flex md:pt-0`}
           >
-            {/* Context Panel Header */}
             <div className="p-4 flex justify-between items-center border-b border-border">
               <h3 className="text-sm font-semibold text-text-primary flex items-center gap-2">
                 <FileText size={16} className="text-indigo-400" /> 
@@ -454,7 +502,6 @@ export default function Notebook() {
               </button>
             </div>
 
-            {/* Document Viewer Content */}
             <div className="flex-1 overflow-y-auto bg-surface">
               {pdfLoading ? (
                 <div className="flex flex-col h-full p-4">
@@ -492,7 +539,6 @@ export default function Notebook() {
               )}
             </div>
 
-            {/* Page Navigation (only when PDF is loaded) */}
             {pdfUrl && numPages && (
               <div className="p-3 border-t border-border flex items-center justify-between bg-surface/80">
                 <button
@@ -517,7 +563,6 @@ export default function Notebook() {
               </div>
             )}
 
-            {/* Source File List */}
             {pdfSources.length > 0 && (
               <div className="p-3 border-t border-border bg-surface/60">
                 <p className="text-xs text-text-muted uppercase font-semibold mb-2">Sources</p>
@@ -541,10 +586,8 @@ export default function Notebook() {
         )}
       </AnimatePresence>
 
-      {/* Main Arena */}
-      <div className="flex-1 relative flex flex-col h-full min-w-0 bg-background">
+      <div className={`flex-1 relative flex-col h-full min-w-0 bg-background ${mobileTab === 'tools' ? 'flex pt-14' : 'hidden'} md:flex md:pt-0`}>
         
-        {/* Toggle Context Button (when collapsed) — desktop only */}
         <AnimatePresence>
           {isContextCollapsed && (
             <motion.button
@@ -560,7 +603,6 @@ export default function Notebook() {
           )}
         </AnimatePresence>
 
-        {/* Dynamic Tool Content */}
         <div className="flex-1 overflow-hidden relative pb-20 md:pb-24">
           <AnimatePresence mode="wait">
             <motion.div
@@ -657,21 +699,22 @@ export default function Notebook() {
           {activeTab === 'summary' && (
             <div className="content-scroll-area">
               <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-                <div className="tool-card">
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '1rem' }}>Generate Study Summary</h3>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.875rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>Complexity Level</label>
-                      <div className="tabs-container" style={{ width: 'fit-content' }}>
-                        {['High School', 'College', 'Post-Grad'].map(level => (
-                          <button key={level} onClick={() => setComplexity(level)} className={`tab-btn ${complexity === level ? 'active' : ''}`}>
-                            {level}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                <div className="flex flex-col items-center justify-center p-8 bg-surface border border-border rounded-xl">
+                  <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '0.5rem' }}>Generate Study Summary</h3>
+                  <p style={{ color: 'var(--text-muted)', marginBottom: '1.5rem', textAlign: 'center', maxWidth: '400px' }}>
+                    SAGE will analyze all uploaded documents and generate a comprehensive study guide tailored to your requirements.
+                  </p>
+                  
+                  <textarea
+                    value={userRequirements}
+                    onChange={(e) => setUserRequirements(e.target.value)}
+                    placeholder="Any specific requirements? (e.g. 'Focus heavily on chapter 3, include a Mermaid graph of the chemical reaction, and add dynamic images')"
+                    className="w-full max-w-lg mb-4 p-3 bg-background border border-border rounded-lg text-text-primary text-sm min-h-[100px] resize-y"
+                  />
+
+                  <div className="flex gap-4">
                     <button onClick={generateSummary} disabled={isGeneratingSummary} className="btn-primary" style={{ width: 'fit-content' }} aria-label="Generate study summary">
-                      <BookOpen size={18} />
+                      {isGeneratingSummary && <Settings size={18} className="spinner mr-2" />}
                       <span>{isGeneratingSummary ? 'Generating...' : 'Generate Summary'}</span>
                     </button>
                   </div>
@@ -685,16 +728,41 @@ export default function Notebook() {
 
                 {summary && !isGeneratingSummary && (
                   <div className="tool-card animate-fade-in mt-4 relative group">
-                    <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex justify-end gap-2 mb-4">
                       <button onClick={handleCopySummary} className="p-2 bg-surface/80 hover:bg-indigo-500/20 text-text-primary hover:text-indigo-400 rounded-lg transition-colors border border-border/50 hover:border-indigo-500/50 backdrop-blur-sm" aria-label="Copy to clipboard">
-                        <Copy size={16} />
+                        <Copy size={18} />
                       </button>
-                      <button onClick={handleDownloadSummary} className="p-2 bg-surface/80 hover:bg-emerald-500/20 text-text-primary hover:text-emerald-400 rounded-lg transition-colors border border-border/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Download as Markdown">
-                        <Download size={16} />
+                      <button onClick={handleDownloadSummary} className="p-2 bg-surface/80 hover:bg-emerald-500/20 text-text-primary hover:text-emerald-400 rounded-lg transition-colors border border-border/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Download as PDF">
+                        <DownloadIcon size={18} />
                       </button>
                     </div>
-                    <div className="prose prose-invert max-w-none">
-                      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
+                    
+                    <div ref={summaryRef} className="prose prose-invert max-w-none p-6 bg-surface/30 rounded-xl border border-border">
+                      <ReactMarkdown 
+                        remarkPlugins={[remarkGfm, remarkMath]} 
+                        rehypePlugins={[rehypeKatex]}
+                        components={{
+                          img({node, src, alt, ...props}) {
+                            // Fix unencoded URLs from the LLM
+                            let safeSrc = src || '';
+                            if (safeSrc.includes('pollinations.ai') && safeSrc.includes(' ')) {
+                              // Encode everything after /prompt/
+                              const parts = safeSrc.split('/prompt/');
+                              if (parts.length === 2) {
+                                safeSrc = parts[0] + '/prompt/' + encodeURIComponent(parts[1]);
+                              }
+                            }
+                            return <img src={safeSrc} alt={alt} className="rounded-lg max-w-full my-4 border border-border shadow-md" {...props} />
+                          },
+                          code({node, inline, className, children, ...props}) {
+                            const match = /language-(\w+)/.exec(className || '')
+                            if (!inline && match && match[1] === 'mermaid') {
+                              return <MermaidGraph chart={String(children).replace(/\n$/, '')} />
+                            }
+                            return <code className={className} {...props}>{children}</code>
+                          }
+                        }}
+                      >
                         {summary}
                       </ReactMarkdown>
                     </div>

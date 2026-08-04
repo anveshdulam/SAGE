@@ -5,7 +5,7 @@ from ..prompts.summary_prompt import build_summary_prompt
 
 from app.services.gemini_manager import gemini_manager
 
-async def generate_summary(notebook_id: str, complexity: str) -> str:
+async def generate_summary(notebook_id: str, complexity: str, user_requirements: str = None) -> str:
     client = gemini_manager.get_client()
     if not client:
         return "Gemini API key is missing. Cannot generate summary."
@@ -16,7 +16,7 @@ async def generate_summary(notebook_id: str, complexity: str) -> str:
     if not chunks:
         return "No notes found in this notebook to summarize. Please upload a document first."
 
-    prompt = build_summary_prompt(complexity, chunks)
+    prompt = build_summary_prompt(complexity, chunks, user_requirements)
     
     max_retries = 2
     for attempt in range(max_retries):
