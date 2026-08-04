@@ -1,419 +1,396 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
-  Brain, MessageSquare, Layers, PlayCircle, Star, 
-  PenTool, ArrowRight, BookOpen, Target, ShieldCheck, 
-  Zap, Sparkles, Swords, CheckCircle2, Volume2, Pause, Play
+  Brain, MessageSquare, Layers, ArrowRight, ShieldCheck, 
+  Sparkles, Swords, Volume2, Zap, Play, CheckCircle2, ChevronRight
 } from 'lucide-react';
 import { useAuth } from '@clerk/clerk-react';
-import { motion, AnimatePresence, useScroll, useTransform, useInView, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 
-// --- ANIMATION VARIANTS (Premium & Smooth) ---
+// --- ANIMATION VARIANTS ---
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
+};
+
 const staggerContainer = {
   hidden: { opacity: 0 },
-  show: {
+  visible: {
     opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.1 }
+    transition: { staggerChildren: 0.15 }
   }
 };
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
-};
-
-const fadeUpSlow = {
-  hidden: { opacity: 0, y: 60 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 80, damping: 25, duration: 1.2 } }
-};
-
-// --- HERO ANIMATED CHAT ---
-const HeroAnimatedChat = () => {
-  const [isTyping, setIsTyping] = useState(true);
-  const [botText, setBotText] = useState("");
-  const [showCitation, setShowCitation] = useState(false);
-  const fullBotText = "Imagine a neuron is like a tiny battery inside a salty soup. 🔋 When it wants to send a message, it suddenly opens little gates, letting the salt rush in. This causes a quick spark!";
-
-  useEffect(() => {
-    const typingTimeout = setTimeout(() => {
-      setIsTyping(false);
-      let i = 0;
-      const interval = setInterval(() => {
-        setBotText(fullBotText.slice(0, i + 1));
-        i++;
-        if (i === fullBotText.length) {
-          clearInterval(interval);
-          setTimeout(() => setShowCitation(true), 500);
-        }
-      }, 25);
-      return () => clearInterval(interval);
-    }, 1200);
-    return () => clearTimeout(typingTimeout);
-  }, []);
-
+// --- HERO COMPONENT ---
+const Hero = ({ isSignedIn, navigate }) => {
   return (
-    <div className="flex-1 p-6 md:p-8 flex flex-col gap-6 bg-[#0a0a0a] rounded-b-2xl overflow-hidden relative border-t border-white/5">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/10 blur-[120px] pointer-events-none rounded-full"></div>
+    <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
+      {/* Animated Mesh Gradient Background (Superb Design) */}
+      <div className="absolute inset-0 pointer-events-none z-0">
+        <motion.div 
+          animate={{ scale: [1, 1.1, 1], rotate: [0, 5, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute -top-[10%] -left-[10%] w-[60vw] h-[60vw] bg-primary/20 blur-[120px] rounded-full mix-blend-screen opacity-50" 
+        />
+        <motion.div 
+          animate={{ scale: [1, 1.2, 1], rotate: [0, -5, 0] }}
+          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] bg-indigo-500/20 blur-[120px] rounded-full mix-blend-screen opacity-40" 
+        />
+        <div className="absolute inset-0 bg-[#030303]/80 backdrop-blur-[50px] mask-image-radial-gradient"></div>
+        {/* Subtle Grid overlay */}
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4wMyIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMCAwaDYwdjYwSDBWMHptMzAgMGgwdjYwaDBWMHoiLz48cGF0aCBkPSJNMCAzMGg2MHYwSDB6Ii8+PC9nPjwvc3ZnPg==')] [mask-image:linear-gradient(to_bottom,white,transparent)] z-0" />
+      </div>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }} className="flex justify-end z-10">
-        <div className="bg-[#1a1a1a] text-white/90 p-4 rounded-2xl rounded-tr-sm max-w-[85%] text-base shadow-xl border border-white/5">
-          Explain the action potential of a neuron like I'm 5, based on lecture 4.
-        </div>
+      <motion.div 
+        variants={staggerContainer} initial="hidden" animate="visible"
+        className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center"
+      >
+        <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm mb-8 backdrop-blur-md">
+          <Sparkles size={16} className="text-primary" />
+          <span>SAGE Engine 4.0 is now live</span>
+          <ArrowRight size={14} className="ml-1 opacity-50" />
+        </motion.div>
+
+        <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter text-white leading-[1.1] mb-6">
+          Master your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-400 to-cyan-400">coursework.</span><br/>
+          Zero chaos.
+        </motion.h1>
+
+        <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 font-light max-w-2xl leading-relaxed mb-10">
+          Upload your syllabus and textbooks. SAGE transforms them into an interactive knowledge engine with precise RAG, audio podcasts, and PvP arenas.
+        </motion.p>
+
+        <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center gap-4">
+          <button onClick={() => navigate(isSignedIn ? '/dashboard' : '/sign-up')} className="group relative px-8 py-4 bg-white text-black rounded-full font-medium text-base hover:scale-105 transition-all shadow-[0_0_40px_rgba(255,255,255,0.2)] flex items-center gap-2">
+            Start Studying Free
+            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+          <a href="#features" className="px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full font-medium text-base hover:bg-white/10 transition-colors">
+            Explore Features
+          </a>
+        </motion.div>
       </motion.div>
 
-      <AnimatePresence>
-        {(isTyping || botText.length > 0) && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }} className="flex justify-start gap-3 md:gap-4 z-10">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-primary/20">
-              <Brain size={20} className="text-white" />
+      {/* Floating Mockup / Dashboard Preview */}
+      <motion.div 
+        initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 w-full max-w-6xl mt-20"
+        style={{ perspective: 1200 }}
+      >
+        <div className="relative rounded-2xl md:rounded-[2rem] overflow-hidden border border-white/10 bg-[#0a0a0a]/80 shadow-[0_0_80px_rgba(0,0,0,0.8)] backdrop-blur-xl transform rotate-x-[15deg] scale-105 hover:rotate-x-[0deg] transition-all duration-700 ease-out group">
+          
+          {/* Faux Browser Chrome */}
+          <div className="h-12 border-b border-white/10 bg-[#111]/50 flex items-center px-4 gap-2 backdrop-blur-md">
+            <div className="flex gap-2">
+              <div className="w-3 h-3 rounded-full bg-white/20"></div>
+              <div className="w-3 h-3 rounded-full bg-white/20"></div>
+              <div className="w-3 h-3 rounded-full bg-white/20"></div>
             </div>
-            <div className="bg-transparent text-white/90 p-2 md:p-4 max-w-[90%] relative font-sans">
-              {isTyping ? (
-                <div className="flex gap-2 items-center h-6">
-                  <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 1.5 }} className="w-2 h-2 rounded-full bg-white/30"></motion.div>
-                  <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.2 }} className="w-2 h-2 rounded-full bg-white/30"></motion.div>
-                  <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.4 }} className="w-2 h-2 rounded-full bg-white/30"></motion.div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  <p className="text-base text-white/90 leading-relaxed m-0 font-light">{botText}</p>
-                  <AnimatePresence>
-                    {showCitation && (
-                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="inline-flex self-start items-center gap-2 bg-emerald-500/10 text-emerald-400 px-3 py-1.5 rounded-full text-xs font-mono border border-emerald-500/20">
-                        <ShieldCheck size={14} /> Source: Bio_101_Lecture_4.pdf (Page 12)
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              )}
+            <div className="mx-auto px-24 py-1.5 rounded-md bg-white/5 border border-white/5 text-[10px] font-mono text-white/30 hidden sm:block">sage.ai / dashboard</div>
+          </div>
+
+          <div className="p-8 grid grid-cols-1 md:grid-cols-3 gap-6 h-[400px]">
+            {/* Sidebar Mock */}
+            <div className="col-span-1 border-r border-white/5 pr-6 hidden md:flex flex-col gap-4">
+              <div className="h-8 w-24 bg-white/10 rounded-md"></div>
+              <div className="h-4 w-3/4 bg-white/5 rounded-sm mt-4"></div>
+              <div className="h-4 w-1/2 bg-white/5 rounded-sm"></div>
+              <div className="h-4 w-2/3 bg-white/5 rounded-sm"></div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {/* Main Content Mock */}
+            <div className="col-span-2 flex flex-col gap-6">
+              <div className="h-32 w-full bg-gradient-to-br from-primary/10 to-transparent border border-primary/10 rounded-xl"></div>
+              <div className="flex gap-4">
+                <div className="h-24 w-1/2 bg-white/5 rounded-xl border border-white/5"></div>
+                <div className="h-24 w-1/2 bg-white/5 rounded-xl border border-white/5"></div>
+              </div>
+            </div>
+          </div>
+          
+          {/* Glow effect on hover */}
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+// --- MARQUEE COMPONENT ---
+const Marquee = () => {
+  const items = [
+    "Powered by Gemini 1.5 Pro",
+    "Strict Retrieval-Augmented Generation",
+    "Real-time WebSockets",
+    "Zero Hallucinations",
+    "Instant Syllabus Parsing",
+    "Multi-Agent AI Tutors"
+  ];
+
+  return (
+    <div className="w-full border-y border-white/5 bg-[#050505] py-4 overflow-hidden relative flex">
+      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#030303] to-transparent z-10"></div>
+      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#030303] to-transparent z-10"></div>
+      
+      <motion.div 
+        animate={{ x: [0, -1035] }} // Approximated width for infinite loop
+        transition={{ ease: "linear", duration: 20, repeat: Infinity }}
+        className="flex gap-12 items-center whitespace-nowrap pl-12"
+      >
+        {[...items, ...items].map((text, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <CheckCircle2 size={16} className="text-primary/50" />
+            <span className="text-sm font-mono text-white/50 uppercase tracking-widest">{text}</span>
+          </div>
+        ))}
+      </motion.div>
     </div>
   );
 };
 
-// --- STICKY CURSOR-FOLLOWING INTERACTIVE BOX ---
-const StickyInteractiveBox = ({ activeStep, setActiveStep }) => {
-  const containerRef = useRef(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springX = useSpring(mouseX, { stiffness: 150, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 150, damping: 20 });
-
-  const rotateX = useTransform(springY, [-300, 300], [5, -5]);
-  const rotateY = useTransform(springX, [-300, 300], [-5, 5]);
-
-  const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50 });
-  const [isPlayingAudio, setIsPlayingAudio] = useState(true);
-
-  const handleMouseMove = (e) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    mouseX.set(e.clientX - (rect.left + rect.width / 2));
-    mouseY.set(e.clientY - (rect.top + rect.height / 2));
-    setSpotlightPos({ x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 });
-  };
-
+// --- BENTO BOX GRID COMPONENT ---
+const BentoGrid = () => {
   return (
-    <motion.div
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => { mouseX.set(0); mouseY.set(0); setSpotlightPos({ x: 50, y: 50 }); }}
-      style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-      className="w-full h-full bg-[#0a0a0a]/80 backdrop-blur-3xl rounded-[2.5rem] border border-white/5 p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden transition-shadow hover:shadow-primary/10"
-    >
-      <div 
-        className="absolute inset-0 pointer-events-none transition-opacity duration-700 opacity-40"
-        style={{ background: `radial-gradient(800px circle at ${spotlightPos.x}% ${spotlightPos.y}%, rgba(255,255,255,0.03), transparent 60%)` }}
-      />
+    <section id="features" className="py-32 px-6 max-w-7xl mx-auto">
+      <div className="text-center mb-20">
+        <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-white mb-6">Designed for mastery.</h2>
+        <p className="text-white/40 text-lg max-w-2xl mx-auto font-light">Every feature is meticulously engineered to transform passive reading into active, high-retention learning.</p>
+      </div>
 
-      <div className="flex items-center justify-between border-b border-white/5 pb-6 relative z-10">
-        <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-          <span className="text-xs font-mono text-white/40 ml-4 tracking-widest uppercase">Engine 4.0</span>
-        </div>
-        <div className="flex gap-1.5 bg-white/5 p-1 rounded-xl border border-white/5">
-          {[0, 1, 2, 3].map((stepIdx) => (
-            <button
-              key={stepIdx}
-              onClick={() => setActiveStep(stepIdx)}
-              className={`w-7 h-7 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                activeStep === stepIdx ? 'bg-white text-black shadow-lg' : 'text-white/40 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              {stepIdx + 1}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px]">
+        
+        {/* Bento Item 1: RAG Engine (Large) */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
+          className="md:col-span-2 md:row-span-2 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col relative overflow-hidden group hover:border-white/20 transition-colors"
+        >
+          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 blur-[100px] rounded-full pointer-events-none group-hover:bg-primary/20 transition-colors duration-700"></div>
+          
+          <div className="relative z-10 mb-8">
+            <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-6">
+              <Brain size={24} className="text-primary" />
+            </div>
+            <h3 className="text-3xl font-medium text-white mb-3">Contextual RAG Engine</h3>
+            <p className="text-white/50 text-lg leading-relaxed max-w-md font-light">
+              Stop relying on generic AI. SAGE reads your specific uploaded textbooks and restricts its answers exclusively to your syllabus, citing exact pages.
+            </p>
+          </div>
+
+          <div className="mt-auto relative z-10 flex flex-col gap-4">
+            <div className="self-end bg-[#1a1a1a] p-4 rounded-2xl rounded-br-sm border border-white/5 text-white/80 max-w-[80%] text-sm">
+              Summarize chapter 4 on cellular respiration.
+            </div>
+            <div className="self-start flex gap-3 max-w-[90%]">
+              <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
+                <Sparkles size={14} className="text-primary" />
+              </div>
+              <div className="bg-transparent text-white/90 p-4 border border-white/10 rounded-2xl rounded-tl-sm bg-[#111] text-sm leading-relaxed">
+                <span className="block mb-3">Based on your textbook (Page 112), cellular respiration involves three main stages: Glycolysis, the Krebs Cycle, and the Electron Transport Chain.</span>
+                <span className="inline-flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded text-xs font-mono">
+                  <ShieldCheck size={12} /> Verified from Syllabus
+                </span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Bento Item 2: Audio Podcasts */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}
+          className="md:col-span-1 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col relative overflow-hidden group hover:border-white/20 transition-colors"
+        >
+          <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-amber-500/10 to-transparent pointer-events-none group-hover:from-amber-500/20 transition-colors duration-700"></div>
+          
+          <div className="relative z-10">
+            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-5">
+              <Volume2 size={20} className="text-amber-400" />
+            </div>
+            <h3 className="text-xl font-medium text-white mb-2">Audio Podcasts</h3>
+            <p className="text-white/50 text-sm font-light">Turn dry research papers into engaging, two-host audio discussions.</p>
+          </div>
+
+          <div className="mt-auto relative z-10 bg-[#111] border border-white/5 p-4 rounded-xl flex items-center justify-between">
+            <div className="flex gap-1 items-end h-8">
+              {[40, 80, 60, 100, 50, 90, 70].map((h, i) => (
+                <motion.div 
+                  key={i} 
+                  animate={{ height: [`${h * 0.4}%`, `${h}%`, `${h * 0.4}%`] }} 
+                  transition={{ repeat: Infinity, duration: 0.8 + (i % 3) * 0.2, ease: "easeInOut" }} 
+                  className="w-1.5 rounded-full bg-amber-400/80" 
+                />
+              ))}
+            </div>
+            <button className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform">
+              <Play size={14} className="ml-0.5" />
             </button>
-          ))}
-        </div>
-      </div>
+          </div>
+        </motion.div>
 
-      <div className="my-auto py-8 relative z-10 h-full flex flex-col justify-center">
-        <AnimatePresence mode="wait">
-          {activeStep === 0 && (
-            <motion.div key="step0" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }} className="flex flex-col gap-6">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-mono w-fit">
-                <MessageSquare size={14} /> Contextual Engine
-              </div>
-              <div className="p-5 rounded-2xl bg-[#111] border border-white/5 flex flex-col gap-3 shadow-inner">
-                <div className="text-xs font-mono text-white/40 uppercase tracking-wider">Query</div>
-                <div className="text-sm text-white/90 font-light">"What is the time complexity of Dijkstra’s Algorithm?"</div>
-              </div>
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 flex flex-col gap-4">
-                <div className="text-xs font-mono text-primary flex items-center gap-2 tracking-wider uppercase">
-                  <Sparkles size={14} /> Answer
-                </div>
-                <p className="text-sm text-white/80 leading-relaxed font-light">O((V + E) log V) with a Binary Heap.</p>
-              </div>
-            </motion.div>
-          )}
+        {/* Bento Item 3: PvP Arena */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
+          className="md:col-span-1 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col relative overflow-hidden group hover:border-white/20 transition-colors"
+        >
+          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-500/10 via-transparent to-transparent pointer-events-none group-hover:from-rose-500/20 transition-colors duration-700"></div>
+          
+          <div className="relative z-10">
+            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-5">
+              <Swords size={20} className="text-rose-400" />
+            </div>
+            <h3 className="text-xl font-medium text-white mb-2">Combat Arena</h3>
+            <p className="text-white/50 text-sm font-light">Test your active recall under real-time pressure in 1v1 PvP duels.</p>
+          </div>
 
-          {activeStep === 1 && (
-            <motion.div key="step1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }} className="flex flex-col items-center gap-8">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono">
-                <Layers size={14} /> Knowledge Graph
-              </div>
-              <div className="w-full relative flex flex-col items-center justify-center">
-                <div className="px-6 py-3 rounded-full bg-white text-black font-medium text-sm shadow-2xl z-10">Neural Action Potential</div>
-                <div className="grid grid-cols-3 gap-3 w-full mt-8 z-10">
-                  <div className="p-3 rounded-2xl bg-[#111] border border-white/5 text-center text-xs text-white/70">1. Resting</div>
-                  <div className="p-3 rounded-2xl bg-[#111] border border-white/5 text-center text-xs text-white/70">2. Na⁺ Inflow</div>
-                  <div className="p-3 rounded-2xl bg-[#111] border border-white/5 text-center text-xs text-white/70">3. K⁺ Repolarization</div>
-                </div>
-              </div>
-            </motion.div>
-          )}
+          <div className="mt-auto relative z-10 flex justify-between items-center bg-[#111] p-4 rounded-xl border border-white/5">
+             <div className="flex flex-col items-center gap-1">
+                <img src={`https://api.dicebear.com/7.x/bottts/svg?seed=user1`} alt="Player 1" className="w-10 h-10 rounded bg-white/10" />
+                <span className="text-[10px] text-white/50 font-mono">1420 XP</span>
+             </div>
+             <div className="text-rose-500 font-bold italic text-xl">VS</div>
+             <div className="flex flex-col items-center gap-1">
+                <img src={`https://api.dicebear.com/7.x/bottts/svg?seed=user2`} alt="Player 2" className="w-10 h-10 rounded bg-white/10" />
+                <span className="text-[10px] text-white/50 font-mono">1380 XP</span>
+             </div>
+          </div>
+        </motion.div>
 
-          {activeStep === 2 && (
-            <motion.div key="step2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }} className="flex flex-col gap-6">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-mono w-fit">
-                <Volume2 size={14} /> Audio Synthesis
-              </div>
-              <div className="p-6 rounded-3xl bg-[#111] border border-white/5 flex flex-col gap-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h4 className="font-medium text-white/90">Ep. 4: Quantum Spin</h4>
-                    <p className="text-xs text-white/40 mt-1">SAGE & Scholar Maya</p>
-                  </div>
-                  <button onClick={() => setIsPlayingAudio(!isPlayingAudio)} className="p-4 rounded-full bg-white text-black hover:scale-105 transition-transform">
-                    {isPlayingAudio ? <Pause size={18} /> : <Play size={18} />}
-                  </button>
-                </div>
-                <div className="flex items-center justify-center gap-1.5 h-16">
-                  {[40, 75, 55, 90, 30, 85, 60, 95, 45, 70].map((h, i) => (
-                    <motion.div key={i} animate={{ height: isPlayingAudio ? [`${h * 0.4}%`, `${h}%`, `${h * 0.3}%`] : '20%' }} transition={{ repeat: Infinity, duration: 0.8 + (i % 4) * 0.2, ease: "easeInOut" }} className="w-2 rounded-full bg-white/20" />
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          )}
+        {/* Bento Item 4: Knowledge Graph */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.3 }}
+          className="md:col-span-3 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col md:flex-row items-center gap-12 relative overflow-hidden group hover:border-white/20 transition-colors"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/5 to-transparent pointer-events-none group-hover:via-cyan-500/10 transition-colors duration-700"></div>
+          
+          <div className="relative z-10 md:w-1/3">
+            <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-6">
+              <Layers size={24} className="text-cyan-400" />
+            </div>
+            <h3 className="text-2xl font-medium text-white mb-3">Knowledge Graphs</h3>
+            <p className="text-white/50 text-base leading-relaxed font-light">
+              Instantly map out complex theories. SAGE analyzes your documents and draws conceptual connections automatically.
+            </p>
+          </div>
 
-          {activeStep === 3 && (
-            <motion.div key="step3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4 }} className="flex flex-col gap-5">
-              <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-mono w-fit">
-                <Swords size={14} /> Scholar Combat
-              </div>
-              <div className="p-5 rounded-2xl bg-[#111] border border-white/5 flex flex-col gap-2">
-                <div className="text-xs font-mono text-white/40 uppercase">Target</div>
-                <div className="text-sm font-light text-white/90">Which step produces the highest yield of ATP?</div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {['Glycolysis', 'Oxidative Phosphorylation', 'Krebs Cycle', 'Fermentation'].map((opt, i) => (
-                  <div key={i} className={`p-3.5 rounded-xl border border-white/5 text-center text-xs text-white/60 bg-white/5 ${i===1 ? 'border-emerald-500/50 text-emerald-400 bg-emerald-500/10' : ''}`}>
-                    {opt}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.div>
-  );
-};
+          <div className="relative z-10 md:w-2/3 h-full min-h-[160px] flex items-center justify-center w-full">
+            {/* Mock Graph Network */}
+            <div className="relative w-full max-w-sm">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-cyan-500/20"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-cyan-500/10 border-dashed animate-[spin_20s_linear_infinite]"></div>
+              
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-2 bg-white text-black text-xs font-medium rounded-full shadow-[0_0_20px_rgba(34,211,238,0.3)] z-20">Central Concept</div>
+              
+              <div className="absolute top-0 left-1/4 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node A</div>
+              <div className="absolute bottom-4 right-1/4 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node B</div>
+              <div className="absolute top-1/2 right-0 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node C</div>
+              
+              {/* Connecting lines (SVG) */}
+              <svg className="absolute inset-0 w-full h-full -z-10" style={{ pointerEvents: 'none' }}>
+                 <line x1="50%" y1="50%" x2="30%" y2="20%" stroke="rgba(34,211,238,0.2)" strokeWidth="1" strokeDasharray="4" />
+                 <line x1="50%" y1="50%" x2="70%" y2="80%" stroke="rgba(34,211,238,0.2)" strokeWidth="1" strokeDasharray="4" />
+                 <line x1="50%" y1="50%" x2="90%" y2="50%" stroke="rgba(34,211,238,0.2)" strokeWidth="1" strokeDasharray="4" />
+              </svg>
+            </div>
+          </div>
+        </motion.div>
 
-// --- STICKY SCROLL SECTION ---
-const ScrollStep = ({ children, index, setActiveStep, isActive }) => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { margin: "-40% 0px -40% 0px" });
-
-  useEffect(() => {
-    if (inView) setActiveStep(index);
-  }, [inView, index, setActiveStep]);
-
-  return (
-    <motion.div ref={ref} animate={{ opacity: isActive ? 1 : 0.15, y: isActive ? 0 : 20 }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} className="flex flex-col justify-center min-h-[40vh]">
-      {children}
-    </motion.div>
-  );
-};
-
-const StickyScrollSection = () => {
-  const [activeStep, setActiveStep] = useState(0);
-  const steps = [
-    { id: 0, title: 'Your notes.\nYour answers.', desc: 'Stop relying on generic AI that hallucinates facts. SAGE uses strict Retrieval-Augmented Generation to restrict answers exclusively to your uploaded syllabus.' },
-    { id: 1, title: 'See the\nconnections.', desc: 'Instantly map out complex theories. SAGE automatically analyzes dense textbooks and draws conceptual connections, drastically improving cognitive retention.' },
-    { id: 2, title: 'Learn on\nthe go.', desc: 'Turn dry research papers into engaging, two-host audio discussions. Absorb your weekly readings while walking to class or commuting.' },
-    { id: 3, title: 'Scholar Combat\nArena.', desc: 'Test your active recall under real-time pressure in 1v1 PvP duels. Wager XP, unlock badges, and master challenging concepts through gamified competition.' }
-  ];
-
-  return (
-    <section className="py-24 px-6 max-w-7xl mx-auto relative border-t border-white/5">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-        <div className="flex flex-col gap-32 pb-32">
-          {steps.map((step) => (
-            <ScrollStep key={step.id} index={step.id} setActiveStep={setActiveStep} isActive={activeStep === step.id}>
-              <div onClick={() => setActiveStep(step.id)} className="cursor-pointer">
-                <h2 className="text-4xl md:text-5xl font-light text-white mb-6 leading-tight whitespace-pre-line tracking-tight">{step.title}</h2>
-                <p className="text-lg text-white/50 font-light leading-relaxed max-w-md">{step.desc}</p>
-              </div>
-            </ScrollStep>
-          ))}
-        </div>
-        <div className="hidden lg:block sticky top-32 h-[600px] w-full" style={{ perspective: 1000 }}>
-          <StickyInteractiveBox activeStep={activeStep} setActiveStep={setActiveStep} />
-        </div>
       </div>
     </section>
   );
 };
 
-// --- FEATURE CARDS (STAGGERED) ---
-const FeatureCard = ({ icon: Icon, title, description }) => (
-  <motion.div variants={fadeUp} className="bg-[#0a0a0a] p-10 rounded-[2rem] border border-white/5 group hover:bg-[#111] transition-colors flex flex-col gap-6">
-    <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center text-white/80 group-hover:scale-110 group-hover:bg-white group-hover:text-black transition-all duration-500">
-      <Icon size={24} strokeWidth={1.5} />
+// --- FOOTER COMPONENT ---
+const Footer = () => (
+  <footer className="border-t border-white/5 bg-[#030303] pt-20 pb-10">
+    <div className="max-w-7xl mx-auto px-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
+        <div className="col-span-2 lg:col-span-2">
+          <div className="flex items-center gap-2 mb-6">
+            <Brain size={24} className="text-white" />
+            <span className="text-xl font-medium tracking-tight text-white">SAGE</span>
+          </div>
+          <p className="text-white/40 text-sm leading-relaxed max-w-sm mb-6">
+            The next-generation AI companion for students. Transforming chaotic coursework into actionable mastery.
+          </p>
+          <div className="flex gap-4">
+            <a href="#" className="text-white/40 hover:text-white transition-colors">Twitter</a>
+            <a href="#" className="text-white/40 hover:text-white transition-colors">Discord</a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 className="text-white font-medium mb-4 text-sm">Product</h4>
+          <ul className="flex flex-col gap-3 text-sm text-white/40">
+            <li><a href="#" className="hover:text-white transition-colors">Features</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Pricing</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Changelog</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Documentation</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 className="text-white font-medium mb-4 text-sm">Company</h4>
+          <ul className="flex flex-col gap-3 text-sm text-white/40">
+            <li><a href="#" className="hover:text-white transition-colors">About</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 className="text-white font-medium mb-4 text-sm">Legal</h4>
+          <ul className="flex flex-col gap-3 text-sm text-white/40">
+            <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="text-white/30 text-xs">© 2026 SAGE AI. All rights reserved.</p>
+        <div className="flex items-center gap-2 text-xs text-white/30">
+          <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+          All systems operational
+        </div>
+      </div>
     </div>
-    <div>
-      <h3 className="text-2xl font-light text-white tracking-tight mb-3">{title}</h3>
-      <p className="text-white/40 leading-relaxed font-light">{description}</p>
-    </div>
-  </motion.div>
+  </footer>
 );
 
 // --- MAIN LANDING PAGE COMPONENT ---
 export default function Landing() {
   const { isSignedIn } = useAuth();
   const navigate = useNavigate();
-  
-  // Parallax elements
-  const { scrollYProgress } = useScroll();
-  const yHero = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
-  useEffect(() => { document.documentElement.setAttribute('data-theme', 'dark'); }, []);
-
-  const handleStartStudying = () => { navigate(isSignedIn ? '/dashboard' : '/sign-up'); };
+  useEffect(() => { 
+    document.documentElement.setAttribute('data-theme', 'dark'); 
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#030303] text-white overflow-x-hidden font-sans selection:bg-white selection:text-black relative">
+    <div className="min-h-screen bg-[#030303] text-white overflow-x-hidden font-sans selection:bg-white selection:text-black">
       
-      {/* Subtle Parallax Background */}
-      <motion.div 
-        className="absolute inset-0 pointer-events-none z-0 opacity-20"
-        style={{ y: bgY }}
-      >
-        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-primary/20 blur-[150px] rounded-full mix-blend-screen" />
-        <div className="absolute top-[30%] right-1/4 w-[600px] h-[600px] bg-indigo-500/10 blur-[120px] rounded-full mix-blend-screen" />
-        <div className="absolute bottom-[20%] left-1/3 w-[900px] h-[900px] bg-cyan-500/10 blur-[150px] rounded-full mix-blend-screen" />
-      </motion.div>
-
       {/* Navbar (Premium Minimal) */}
-      <motion.nav initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 py-6 bg-[#030303]/80 backdrop-blur-2xl border-b border-white/5">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-            <Brain size={16} className="text-black" />
-          </div>
-          <span className="text-xl font-medium tracking-wide">SAGE</span>
+      <motion.nav initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }} className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-8 py-5 bg-[#030303]/80 backdrop-blur-2xl border-b border-white/5">
+        <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
+          <Brain size={24} className="text-white" />
+          <span className="text-xl font-medium tracking-tight">SAGE</span>
         </div>
-        <div className="flex items-center gap-6">
-          {isSignedIn ? (
-            <button onClick={() => navigate('/dashboard')} className="bg-white text-black px-6 py-2.5 rounded-full text-sm font-medium hover:scale-105 transition-transform">Dashboard</button>
-          ) : (
-            <>
-              <Link to="/login" className="text-white/50 hover:text-white text-sm transition-colors hidden sm:block">Log in</Link>
-              <button onClick={() => navigate('/sign-up')} className="bg-white text-black px-6 py-2.5 rounded-full text-sm font-medium hover:scale-105 transition-transform">Sign Up</button>
-            </>
-          )}
+        <div className="flex items-center gap-4">
+          <Link to="/sign-in" className="text-sm text-white/60 hover:text-white transition-colors hidden sm:block">Log in</Link>
+          <button 
+            onClick={() => navigate(isSignedIn ? '/dashboard' : '/sign-up')}
+            className="px-5 py-2 bg-white text-black rounded-full text-sm font-medium hover:scale-105 transition-transform"
+          >
+            {isSignedIn ? 'Dashboard' : 'Sign Up'}
+          </button>
         </div>
       </motion.nav>
 
-      {/* Hero Section */}
-      <section className="pt-48 pb-32 px-6 flex flex-col items-center text-center max-w-5xl mx-auto relative z-10">
-        <motion.div style={{ y: yHero }} className="w-full flex flex-col items-center">
-          <motion.div variants={staggerContainer} initial="hidden" animate="show" className="flex flex-col items-center">
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-mono uppercase tracking-widest mb-12">
-              <Sparkles size={14} /> Next-Gen AI Companion
-            </motion.div>
+      <Hero isSignedIn={isSignedIn} navigate={navigate} />
+      <Marquee />
+      <BentoGrid />
+      <Footer />
 
-            <motion.h1 variants={fadeUp} className="text-6xl md:text-8xl font-light tracking-tighter text-white mb-8 leading-[1.05]">
-              Master your coursework.<br />
-              <span className="text-white/40">Zero chaos.</span>
-            </motion.h1>
-
-            <motion.p variants={fadeUp} className="text-xl text-white/50 mb-12 max-w-2xl leading-relaxed font-light">
-              Turn dense textbooks and lecture notes into interactive study guides, live PvP battle arenas, mind maps, and audio podcasts.
-            </motion.p>
-
-            <motion.button variants={fadeUp} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleStartStudying} className="bg-white text-black text-lg font-medium px-10 py-5 rounded-full flex items-center gap-3 transition-transform cursor-pointer group">
-              Get Started <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </motion.button>
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Social Proof */}
-      <motion.section initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }} className="py-16 border-y border-white/5 bg-white/[0.02]">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-center gap-4 text-center">
-          <h3 className="text-lg md:text-xl font-light text-white/60 tracking-wide">
-            Join <span className="text-white font-medium">90% of scholars</span> who report higher exam grades with SAGE.
-          </h3>
-        </div>
-      </motion.section>
-
-      {/* Sticky Scroll Feature Flow */}
-      <StickyScrollSection />
-
-      {/* Feature Grid */}
-      <section className="py-32 px-6 max-w-7xl mx-auto border-t border-white/5">
-        <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} className="text-center mb-24">
-          <motion.h2 variants={fadeUp} className="text-4xl md:text-6xl font-light tracking-tighter mb-6">Everything you need.</motion.h2>
-          <motion.p variants={fadeUp} className="text-xl text-white/40 font-light max-w-2xl mx-auto">A comprehensive suite of active recall and retrieval tools.</motion.p>
-        </motion.div>
-
-        <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <FeatureCard icon={Target} title="Spaced Repetition" description="Isolates your weakest knowledge spots and generates targeted SM-2 flashcard intervals for rapid retention." />
-          <FeatureCard icon={PenTool} title="OCR Transcription" description="Snap a photo of messy chalkboard or spiral notebook sketches and let SAGE transcribe and index them instantly." />
-          <FeatureCard icon={BookOpen} title="Executive Briefs" description="Ingest dense 100-page academic readings and get precise, citation-backed summaries tailored to your goals." />
-        </motion.div>
-      </section>
-
-      {/* Footer CTA */}
-      <footer className="pt-32 pb-12 px-6 border-t border-white/5 relative overflow-hidden flex flex-col items-center text-center">
-        <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerContainer} className="max-w-3xl flex flex-col items-center">
-          <motion.div variants={fadeUpSlow} className="w-20 h-20 rounded-3xl bg-white mb-10 flex items-center justify-center shadow-[0_0_100px_rgba(255,255,255,0.2)]">
-            <Brain size={32} className="text-black" />
-          </motion.div>
-          <motion.h2 variants={fadeUpSlow} className="text-5xl md:text-7xl font-light tracking-tighter mb-6">Elevate your learning.</motion.h2>
-          <motion.p variants={fadeUpSlow} className="text-xl text-white/40 font-light mb-12">Setup takes 30 seconds.</motion.p>
-          <motion.button variants={fadeUpSlow} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleStartStudying} className="bg-white text-black text-lg font-medium px-12 py-5 rounded-full flex items-center gap-3 transition-transform mb-32">
-            Start Your Free Trial
-          </motion.button>
-        </motion.div>
-
-        <div className="w-full max-w-7xl mx-auto border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-white/30 text-sm font-light">
-          <p>© 2026 SAGE Education.</p>
-          <div className="flex gap-8">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-            <a href="#" className="hover:text-white transition-colors">Contact</a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
