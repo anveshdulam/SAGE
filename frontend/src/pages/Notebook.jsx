@@ -28,22 +28,28 @@ mermaid.initialize({
   startOnLoad: false,
   theme: 'default',
   securityLevel: 'loose',
+  suppressErrorRendering: true,
 })
 
 const MermaidGraph = ({ chart }) => {
   const containerRef = useRef(null)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState(null)
+  const [attemptedChart, setAttemptedChart] = useState(chart)
 
   useEffect(() => {
     if (containerRef.current && chart) {
-      setError(false)
-      mermaid.render(`mermaid-${Math.random().toString(36).substring(7)}`, chart)
+      setError(null)
+      // Fix common LLM unicode arrow hallucinations and non-breaking spaces that break Mermaid
+      const safeChart = chart.replace(/⟶/g, '-->').replace(/→/g, '-->').replace(/—>/g, '-->').replace(/\u00A0/g, ' ')
+      setAttemptedChart(safeChart)
+      
+      mermaid.render(`mermaid-${Math.random().toString(36).substring(7)}`, safeChart)
         .then((result) => {
           containerRef.current.innerHTML = result.svg
         })
         .catch((e) => {
           console.error('Mermaid render error:', e)
-          setError(true)
+          setError(e.message || String(e))
         })
     }
   }, [chart])
@@ -51,8 +57,8 @@ const MermaidGraph = ({ chart }) => {
   if (error) {
     return (
       <div className="my-4 p-4 bg-red-500/10 border border-red-500/20 rounded-lg overflow-x-auto text-sm text-red-200">
-        <p className="font-semibold mb-2">Could not render graph. Raw data:</p>
-        <pre><code>{chart}</code></pre>
+        <p className="font-semibold mb-2">Could not render graph. Error: {error}</p>
+        <pre><code>{attemptedChart}</code></pre>
       </div>
     )
   }
@@ -739,6 +745,29 @@ export default function Notebook() {
                     
                     <div ref={summaryRef} className="prose prose-invert max-w-none p-6 bg-surface/30 rounded-xl border border-border">
                       <ReactMarkdown 
+                        children={(() => {
+                          if (!summary) return summary;
+                          let processed = summary;
+                          
+                          // 1. Fix unencoded pollinations.ai URLs before markdown parsing breaks them on spaces
+                          // Matches ![alt](https://image.pollinations.ai/prompt/some prompt?...)
+                          processed = processed.replace(/!\[([^\]]*)\]\((https:\/\/image\.pollinations\.ai\/prompt\/[^)]+)\)/g, (match, alt, url) => {
+                            const parts = url.split('/prompt/');
+                            if (parts.length === 2) {
+                              return `![${alt}](${parts[0]}/prompt/${encodeURIComponent(parts[1])})`;
+                            }
+                            return match;
+                          });
+
+                          // 2. Fix common LLM unicode arrow hallucinations that break Mermaid
+                          // Replaces ⟶, →, —, and − arrows with standard -->
+                          processed = processed.replace(/⟶/g, '-->')
+                                               .replace(/→/g, '-->')
+                                               .replace(/—>/g, '-->')
+                                               .replace(/−>/g, '-->');
+                                               
+                          return processed;
+                        })()}
                         remarkPlugins={[remarkGfm, remarkMath]} 
                         rehypePlugins={[rehypeKatex]}
                         components={{
@@ -762,9 +791,7 @@ export default function Notebook() {
                             return <code className={className} {...props}>{children}</code>
                           }
                         }}
-                      >
-                        {summary}
-                      </ReactMarkdown>
+                      />
                     </div>
                   </div>
                 )}
