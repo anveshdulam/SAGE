@@ -90,20 +90,66 @@ const Hero = ({ isSignedIn, navigate }) => {
             <div className="mx-auto px-24 py-1.5 rounded-md bg-white/5 border border-white/5 text-[10px] font-mono text-white/30 hidden sm:block">sage.ai / dashboard</div>
           </div>
 
-          <div className="p-8 grid grid-cols-1 md:grid-cols-3 gap-6 h-[400px]">
+          <div className="p-8 grid grid-cols-1 md:grid-cols-4 gap-6 h-[400px]">
             {/* Sidebar Mock */}
-            <div className="col-span-1 border-r border-white/5 pr-6 hidden md:flex flex-col gap-4">
-              <div className="h-8 w-24 bg-white/10 rounded-md"></div>
-              <div className="h-4 w-3/4 bg-white/5 rounded-sm mt-4"></div>
-              <div className="h-4 w-1/2 bg-white/5 rounded-sm"></div>
-              <div className="h-4 w-2/3 bg-white/5 rounded-sm"></div>
+            <div className="col-span-1 border-r border-white/5 pr-6 hidden md:flex flex-col gap-6">
+              <div className="flex items-center gap-2 mb-4">
+                 <Brain size={18} className="text-primary" />
+                 <span className="font-semibold text-white/90 tracking-wide text-sm">SAGE</span>
+              </div>
+              <div className="flex flex-col gap-3">
+                 <div className="flex items-center gap-3 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white/90 text-xs">
+                    <MessageSquare size={14} className="text-white/50" /> Chat
+                 </div>
+                 <div className="flex items-center gap-3 px-3 py-2 text-white/40 text-xs hover:text-white/80 transition-colors">
+                    <Layers size={14} /> Knowledge Graph
+                 </div>
+                 <div className="flex items-center gap-3 px-3 py-2 text-white/40 text-xs hover:text-white/80 transition-colors">
+                    <Swords size={14} /> Combat Arena
+                 </div>
+              </div>
             </div>
+            
             {/* Main Content Mock */}
-            <div className="col-span-2 flex flex-col gap-6">
-              <div className="h-32 w-full bg-gradient-to-br from-primary/10 to-transparent border border-primary/10 rounded-xl"></div>
-              <div className="flex gap-4">
-                <div className="h-24 w-1/2 bg-white/5 rounded-xl border border-white/5"></div>
-                <div className="h-24 w-1/2 bg-white/5 rounded-xl border border-white/5"></div>
+            <div className="col-span-3 flex flex-col gap-6">
+              {/* Top Banner mock */}
+              <div className="h-32 w-full bg-gradient-to-br from-primary/10 to-transparent border border-primary/20 rounded-xl p-5 flex flex-col justify-between relative overflow-hidden">
+                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[40px] rounded-full"></div>
+                 <div className="flex items-center gap-2">
+                    <Sparkles size={16} className="text-primary" />
+                    <span className="text-primary font-medium text-sm">Active Session</span>
+                 </div>
+                 <div>
+                    <div className="h-4 w-1/3 bg-white/20 rounded-sm mb-2"></div>
+                    <div className="h-3 w-1/4 bg-white/10 rounded-sm"></div>
+                 </div>
+              </div>
+              
+              {/* Bottom Split mock */}
+              <div className="flex gap-4 h-32">
+                <div className="flex-1 bg-[#111] rounded-xl border border-white/5 p-4 flex flex-col justify-center gap-3">
+                   <div className="flex items-center justify-between">
+                      <div className="h-3 w-16 bg-white/20 rounded-sm"></div>
+                      <Volume2 size={14} className="text-amber-400/50" />
+                   </div>
+                   <div className="flex items-end gap-1 h-12">
+                     {[30,50,40,70,50,90,40,60].map((h, i) => (
+                        <div key={i} className="w-1.5 bg-amber-400/30 rounded-full" style={{ height: `${h}%` }}></div>
+                     ))}
+                   </div>
+                </div>
+                <div className="flex-1 bg-[#111] rounded-xl border border-white/5 p-4 flex flex-col justify-between">
+                   <div className="flex items-center justify-between">
+                      <div className="h-3 w-20 bg-white/20 rounded-sm"></div>
+                      <ShieldCheck size={14} className="text-emerald-400/50" />
+                   </div>
+                   <div className="flex flex-col gap-2">
+                     <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div className="h-full w-[75%] bg-emerald-400/50 rounded-full"></div>
+                     </div>
+                     <div className="text-[10px] text-white/30 font-mono text-right">75% MASTERY</div>
+                   </div>
+                </div>
               </div>
             </div>
           </div>
