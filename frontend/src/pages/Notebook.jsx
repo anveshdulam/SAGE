@@ -20,6 +20,7 @@ import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
 import Skeleton from '../components/Common/Skeleton'
+import ErrorBoundary from '../components/Common/ErrorBoundary'
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   'pdfjs-dist/build/pdf.worker.min.mjs',
@@ -315,7 +316,11 @@ export default function Notebook() {
       const response = await fetch(`/api/notebooks/${id}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: input, socratic_mode: socraticMode })
+        body: JSON.stringify({ 
+          message: input, 
+          socratic_mode: socraticMode,
+          history: messages.slice(-6).map(m => ({ role: m.role, content: m.content }))
+        })
       })
 
       if (!response.body) throw new Error("No response body")
@@ -871,13 +876,15 @@ export default function Notebook() {
 
           {activeTab === 'mindmap' && (
             <div className="relative w-full h-full">
-              <MindMapCanvas 
-                notebookId={id}
-                mindmapData={mindmapData}
-                isGenerating={isGeneratingMindmap}
-                onGenerate={generateMindmap}
-                theme={theme}
-              />
+              <ErrorBoundary>
+                <MindMapCanvas 
+                  notebookId={id}
+                  mindmapData={mindmapData}
+                  isGenerating={isGeneratingMindmap}
+                  onGenerate={generateMindmap}
+                  theme={theme}
+                />
+              </ErrorBoundary>
               {isGeneratingMindmap && (
                 <div className="absolute inset-0 z-10 flex items-center justify-center bg-surface/50 backdrop-blur-sm">
                   <div className="w-[400px] h-[300px]">

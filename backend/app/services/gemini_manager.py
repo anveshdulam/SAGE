@@ -5,7 +5,7 @@ from google import genai
 from dotenv import load_dotenv
 
 # Ensure env vars are loaded
-load_dotenv()
+load_dotenv(override=True)
 
 class GeminiClientManager:
     _instance = None
@@ -40,6 +40,9 @@ class GeminiClientManager:
         self.active_index = 0
         self._clients = {} # Cache clients by version configuration
         print(f"Gemini Manager Initialized. Found {len(self.keys)} API keys.")
+        if self.keys:
+            for i, k in enumerate(self.keys):
+                print(f"Loaded Key {i}: {k[:10]}...{k[-5:]}")
 
     def get_client(self, api_version: Optional[str] = None) -> Optional[genai.Client]:
         if not self.keys:

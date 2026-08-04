@@ -2,15 +2,14 @@ from google import genai
 import os
 from dotenv import load_dotenv
 from ..prompts.chat_prompt import build_chat_prompt
-
-load_dotenv()
+load_dotenv(override=True)
 
 from app.services.gemini_manager import gemini_manager
 
 # Re-export build_chat_prompt as build_prompt for backward compatibility
 build_prompt = build_chat_prompt
 
-async def generate_chat_response_stream(query: str, retrieved_chunks: list[dict], socratic_mode: bool = False):
+async def generate_chat_response_stream(query: str, retrieved_chunks: list[dict], socratic_mode: bool = False, history: list[dict] = None):
     """
     Calls Gemini API with the context and streams the response.
     Yields text chunks.
@@ -20,7 +19,7 @@ async def generate_chat_response_stream(query: str, retrieved_chunks: list[dict]
         yield "Gemini API key is missing. Cannot generate response."
         return
 
-    prompt = build_chat_prompt(query, retrieved_chunks, socratic_mode)
+    prompt = build_chat_prompt(query, retrieved_chunks, socratic_mode, history)
     
     max_retries = 2
     for attempt in range(max_retries):

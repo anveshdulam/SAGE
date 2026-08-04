@@ -9,7 +9,7 @@ from ..services.parser import extract_text_from_pdf
 from ..services.chunker import process_pages
 from ..services.embedder import get_embeddings
 
-load_dotenv()
+load_dotenv(override=True)
 
 router = APIRouter()
 supabase_url = os.environ.get("SUPABASE_URL")

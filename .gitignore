@@ -7,3 +7,6 @@ __pycache__/
 dist/
 build/
 .tempmediaStorage/
+
+scratch/
+mindmap_output.json

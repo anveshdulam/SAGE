@@ -6,7 +6,7 @@ from collections import defaultdict
 from supabase import create_client, Client
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 router = APIRouter()
 supabase_url = os.environ.get("SUPABASE_URL")

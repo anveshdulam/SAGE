@@ -2,7 +2,7 @@ from google import genai
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 from app.services.gemini_manager import gemini_manager
 

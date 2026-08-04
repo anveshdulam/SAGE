@@ -9,7 +9,7 @@ from app.prompts.audio_prompt import build_audio_tutor_prompt, build_audio_quiz_
 from google import genai
 from google.genai import types
 
-load_dotenv()
+load_dotenv(override=True)
 
 router = APIRouter()
 deepgram_api_key = os.environ.get("DEEPGRAM_API_KEY")

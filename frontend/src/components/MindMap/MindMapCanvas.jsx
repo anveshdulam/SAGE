@@ -19,7 +19,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { X, Download, Loader2 } from 'lucide-react';
 import { toPng } from 'html-to-image';
-import dagre from 'dagre';
+import * as dagre from 'dagre';
 import toast from 'react-hot-toast';
 
 // Custom Node for Premium Styling
@@ -44,6 +44,7 @@ export default function MindMapCanvas({ notebookId, onGenerate, mindmapData, isG
   const [selectedNodeDetails, setSelectedNodeDetails] = useState(null);
   const [loadingDetails, setLoadingDetails] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
 
   const nodeTypes = useMemo(() => ({
     custom: CustomNode,
@@ -58,10 +59,10 @@ export default function MindMapCanvas({ notebookId, onGenerate, mindmapData, isG
 
     dagreGraph.setGraph({ rankdir: direction, nodesep: 100, edgesep: 50, ranksep: 100 });
 
-    const newNodes = rawNodes.map((n) => ({
-      id: n.id,
+    const newNodes = rawNodes.map((n, idx) => ({
+      id: String(n.id ?? `node-${idx}`),
       type: 'custom',
-      data: { label: n.label, type: n.type },
+      data: { label: String(n.label ?? ''), type: String(n.type ?? '') },
       position: { x: 0, y: 0 } // default, will be overwritten by dagre
     }));
 
@@ -91,22 +92,35 @@ export default function MindMapCanvas({ notebookId, onGenerate, mindmapData, isG
   useEffect(() => {
     if (mindmapData && mindmapData.nodes && mindmapData.edges) {
       const mappedEdges = mindmapData.edges.map(e => ({
-          id: e.id || `e-${e.source}-${e.target}`,
-          source: e.source,
-          target: e.target,
-          label: e.label,
+          id: String(e.id ?? `e-${e.source}-${e.target}`),
+          source: String(e.source),
+          target: String(e.target),
+          label: e.label ? String(e.label) : undefined,
           type: 'smoothstep',
           animated: true,
           style: { stroke: 'var(--primary)', strokeWidth: 2 }
       }));
 
-      const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedElements(
-        mindmapData.nodes,
-        mappedEdges
-      );
+      try {
+        const { nodes: layoutedNodes, edges: layoutedEdges } = getLayoutedElements(
+          mindmapData.nodes,
+          mappedEdges
+        );
 
-      setNodes(layoutedNodes);
-      setEdges(layoutedEdges);
+        setNodes(layoutedNodes);
+        setEdges(layoutedEdges);
+      } catch (err) {
+        console.error("Dagre Layout Error:", err);
+        toast.error("Failed to layout the mind map. The AI may have generated invalid connections.");
+        // Set unlayouted nodes as fallback
+        setNodes(mindmapData.nodes.map((n, i) => ({
+          id: String(n.id || i),
+          type: 'custom',
+          data: { label: n.label, type: n.type },
+          position: { x: i * 10, y: i * 10 }
+        })));
+        setEdges(mappedEdges);
+      }
     }
   }, [mindmapData, setNodes, setEdges]);
 
@@ -166,8 +180,6 @@ export default function MindMapCanvas({ notebookId, onGenerate, mindmapData, isG
       </div>
     );
   }
-
-  const [isExporting, setIsExporting] = useState(false);
 
   const handleExportPNG = async () => {
     if (!nodes || nodes.length === 0) {

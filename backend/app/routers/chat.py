@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 from ..services.retriever import retrieve_context
 from ..services.generator import generate_chat_response_stream
 
-load_dotenv()
+load_dotenv(override=True)
 
 router = APIRouter()
 
@@ -22,6 +22,7 @@ if supabase_url and supabase_key:
 class ChatRequest(BaseModel):
     message: str
     socratic_mode: bool = False
+    history: list[dict] = []
 
 class MessageSave(BaseModel):
     role: str
@@ -98,7 +99,7 @@ async def chat_with_notebook(notebook_id: str, request: ChatRequest):
                 yield f"data: {json.dumps({'type': 'citations', 'citations': citations})}\n\n"
             
             # Stream the LLM text
-            async for chunk_text in generate_chat_response_stream(request.message, chunks, socratic_mode=request.socratic_mode):
+            async for chunk_text in generate_chat_response_stream(request.message, chunks, socratic_mode=request.socratic_mode, history=request.history):
                 # Escape newlines for SSE
                 text = chunk_text.replace('\n', '\\n')
                 yield f"data: {json.dumps({'type': 'text', 'content': text})}\n\n"

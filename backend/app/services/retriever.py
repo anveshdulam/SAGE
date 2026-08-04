@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from .embedder import get_embeddings
 
-load_dotenv()
+load_dotenv(override=True)
 
 supabase_url = os.environ.get("SUPABASE_URL")
 supabase_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_KEY")
