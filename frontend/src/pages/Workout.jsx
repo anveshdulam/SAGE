@@ -117,22 +117,6 @@ export default function Workout() {
       toast('🎉 You finished all active flashcards for this session! +50 XP', { icon: '🔥' })
       setCurrentCardIndex(0)
     }
-  }`)
-
-    // Reward XP & sync
-    try {
-      const clerkId = user?.id || 'current_user'
-      await fetch(`/api/progress/pomodoro-reward/${clerkId}`, { method: 'POST' })
-    } catch (e) {
-      console.warn("Could not save SRS progress", e)
-    }
-    
-    if (currentCardIndex + 1 < flashcards.length) {
-      setCurrentCardIndex(prev => prev + 1)
-    } else {
-      toast('🎉 You finished all active flashcards for this session! +50 XP', { icon: '🔥' })
-      setCurrentCardIndex(0)
-    }
   }
 
   const handleEvaluateFeynman = () => {
