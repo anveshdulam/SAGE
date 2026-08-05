@@ -36,20 +36,35 @@ export default function Workout() {
   const [drillAnswer, setDrillAnswer] = useState('')
   const [drillFeedback, setDrillFeedback] = useState(null)
 
-  const fetchWorkoutData = async () => {
+    const fetchWorkoutData = async () => {
     setLoading(true)
     try {
       const clerkId = user?.id || 'current_user'
-      const res = await fetch(`/api/progress/workout-items/${clerkId}`)
+      
+      const [res, statsRes, srsRes] = await Promise.all([
+        fetch(`/api/progress/workout-items/${clerkId}`),
+        fetch(`/api/progress/stats/${clerkId}`),
+        fetch(`/api/progress/srs/${clerkId}`)
+      ])
+      
+      let finalFlashcards = []
+      
       if (res.ok) {
         const data = await res.json()
-        setFlashcards(data.flashcards || [])
         setWeakSpots(data.weakSpots || [])
         setHasNotebooks(data.hasNotebooks ?? false)
+        finalFlashcards = data.flashcards || []
       }
+      
+      if (srsRes.ok) {
+        const srsData = await srsRes.json()
+        if (srsData.flashcards && srsData.flashcards.length > 0) {
+           finalFlashcards = srsData.flashcards
+        }
+      }
+      
+      setFlashcards(finalFlashcards)
 
-      // Also fetch streak
-      const statsRes = await fetch(`/api/progress/stats/${clerkId}`)
       if (statsRes.ok) {
         const stats = await statsRes.json()
         setStreak(stats.current_streak || 0)
@@ -67,10 +82,42 @@ export default function Workout() {
 
   const currentCard = flashcards[currentCardIndex]
 
-  const handleSRSResponse = async (rating) => {
+    const handleSRSResponse = async (rating) => {
     setIsFlipped(false)
     setCompletedCount(prev => prev + 1)
     toast.success(`Scheduled for review in ${rating}`)
+
+    try {
+      const clerkId = user?.id || 'current_user'
+      
+      // Calculate numeric grade for SM-2
+      let grade = 0
+      if (rating === '10 min') grade = 1
+      else if (rating === '1 day') grade = 3
+      else if (rating === '3 days') grade = 4
+      else if (rating === '7 days') grade = 5
+
+      // Submit SM-2 Review
+      if (currentCard?.id && currentCard.id.toString().length > 10) {
+        await fetch(`/api/progress/srs/review/${clerkId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify([{ review_id: currentCard.id, grade }])
+        })
+      }
+
+      await fetch(`/api/progress/pomodoro-reward/${clerkId}`, { method: 'POST' })
+    } catch (e) {
+      console.warn("Could not save SRS progress", e)
+    }
+    
+    if (currentCardIndex + 1 < flashcards.length) {
+      setCurrentCardIndex(prev => prev + 1)
+    } else {
+      toast('🎉 You finished all active flashcards for this session! +50 XP', { icon: '🔥' })
+      setCurrentCardIndex(0)
+    }
+  }`)
 
     // Reward XP & sync
     try {

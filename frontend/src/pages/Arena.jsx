@@ -191,7 +191,8 @@ export default function Arena() {
   const [questions, setQuestions] = useState(FALLBACK_QUESTIONS)
   const [currentIndex, setCurrentIndex] = useState(0)
   const [matchId, setMatchId] = useState(null)
-  const [timer, setTimer] = useState(15)
+  const [selectedDomain, setSelectedDomain] = useState('Data Structures & Algorithms')
+  const [timer, setTimer] = useState(30)
   
   // Health System
   const MAX_HP = 5
@@ -247,7 +248,7 @@ export default function Arena() {
   // Timer Countdown during play
   useEffect(() => {
     if (matchState === 'playing') {
-      setTimer(15)
+      setTimer(30)
       timerRef.current = setInterval(() => {
         setTimer(prev => {
           if (prev <= 1) {
@@ -353,7 +354,7 @@ export default function Arena() {
       wsRef.current = new WebSocket(wsUrl)
 
       wsRef.current.onopen = () => {
-        wsRef.current.send(JSON.stringify({ type: 'join_queue' }))
+        wsRef.current.send(JSON.stringify({ type: 'join_queue', domain: selectedDomain }))
       }
 
       wsRef.current.onmessage = (event) => {
@@ -389,13 +390,7 @@ export default function Arena() {
         startAiDuel(generateAdaptiveBotForLevel(userLevel))
       }
 
-      // Auto AI fallback after 5s if queue is empty
-      setTimeout(() => {
-        if (matchState === 'matchmaking') {
-          toast.success("Level-Matched AI Challenger matched!")
-          startAiDuel(generateAdaptiveBotForLevel(userLevel))
-        }
-      }, 5000)
+      
 
     } catch (err) {
       console.error(err)
@@ -412,7 +407,7 @@ export default function Arena() {
 
     wsRef.current = new WebSocket(wsUrl)
     wsRef.current.onopen = () => {
-      wsRef.current.send(JSON.stringify({ type: 'create_room' }))
+      wsRef.current.send(JSON.stringify({ type: 'create_room', domain: selectedDomain }))
     }
 
     wsRef.current.onmessage = (event) => {
@@ -446,7 +441,7 @@ export default function Arena() {
 
     wsRef.current = new WebSocket(wsUrl)
     wsRef.current.onopen = () => {
-      wsRef.current.send(JSON.stringify({ type: 'join_room', room_code: roomCodeInput.trim() }))
+      wsRef.current.send(JSON.stringify({ type: 'join_room', room_code: roomCodeInput.trim(), domain: selectedDomain }))
     }
 
     wsRef.current.onmessage = (event) => {
@@ -848,7 +843,22 @@ export default function Arena() {
               <p className="text-sm text-text-muted max-w-md mb-8">
                 Queue into the global pool to face an active online scholar. If no opponent matches within 5 seconds, an adaptive Level {userLevel} AI will enter the ring.
               </p>
-              <button
+              
+              <div className="w-full max-w-sm text-left mb-6">
+                <label className="block text-[11px] font-mono text-text-muted mb-2 uppercase tracking-widest">Select Domain / Subject</label>
+                <select 
+                  value={selectedDomain} 
+                  onChange={(e) => setSelectedDomain(e.target.value)}
+                  className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-primary appearance-none cursor-pointer"
+                >
+                  <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                  <option value="Object-Oriented Programming (C++)">Object-Oriented Programming (C++)</option>
+                  <option value="Database Management Systems">Database Management Systems</option>
+                  <option value="Calculus & Mathematics">Calculus & Mathematics</option>
+                  <option value="Engineering Physics">Engineering Physics</option>
+                </select>
+              </div>
+<button
                 onClick={startPvpMatchmaking}
                 className="px-8 py-3.5 rounded-2xl bg-primary hover:bg-primary-hover text-white font-black text-sm shadow-xl shadow-primary/30 transition-all flex items-center gap-3 cursor-pointer"
               >
@@ -872,7 +882,22 @@ export default function Arena() {
                     Create a private duel room and share your 6-character room code with a classmate or friend.
                   </p>
                 </div>
-                <button
+                
+              <div className="w-full max-w-sm text-left mb-6 mt-4">
+                <label className="block text-[11px] font-mono text-text-muted mb-2 uppercase tracking-widest">Select Domain / Subject</label>
+                <select 
+                  value={selectedDomain} 
+                  onChange={(e) => setSelectedDomain(e.target.value)}
+                  className="w-full bg-surface border border-border rounded-xl px-4 py-3 text-sm text-text-primary focus:outline-none focus:border-primary appearance-none cursor-pointer"
+                >
+                  <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                  <option value="Object-Oriented Programming (C++)">Object-Oriented Programming (C++)</option>
+                  <option value="Database Management Systems">Database Management Systems</option>
+                  <option value="Calculus & Mathematics">Calculus & Mathematics</option>
+                  <option value="Engineering Physics">Engineering Physics</option>
+                </select>
+              </div>
+<button
                   onClick={createCustomRoom}
                   className="w-full py-3.5 rounded-xl bg-accent hover:bg-accent/90 text-white font-bold text-xs shadow-lg shadow-accent/20 transition-all cursor-pointer flex items-center justify-center gap-2"
                 >

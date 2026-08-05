@@ -476,3 +476,102 @@ async def get_analytics_dashboard(clerk_id: str):
     except Exception as e:
         print(f"Error fetching analytics: {e}")
         raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/srs/{clerk_id}")
+async def get_srs_flashcards(clerk_id: str):
+    if not supabase:
+        raise HTTPException(status_code=500, detail="Database connection failed")
+        
+    try:
+        user_id = get_db_user_id(clerk_id)
+        if not user_id:
+            return {"flashcards": []}
+
+        # Fetch due reviews
+        res = supabase.table("srs_reviews").select("*").eq("user_id", user_id).lte("next_review_date", "now()").execute()
+        reviews = res.data or []
+        
+        if not reviews:
+            return {"flashcards": []}
+            
+        chunk_ids = [r["chunk_id"] for r in reviews if r.get("chunk_id")]
+        chunks_map = {}
+        if chunk_ids:
+            chunks_res = supabase.table("chunks").select("id, content, source_id, sources(filename)").in_("id", chunk_ids).execute()
+            for c in (chunks_res.data or []):
+                chunks_map[c["id"]] = c
+                
+        flashcards = []
+        for r in reviews:
+            chunk = chunks_map.get(r.get("chunk_id"))
+            if not chunk: continue
+            
+            content = chunk.get("content", "").strip()
+            if not content: continue
+            
+            lines = [l.strip() for l in content.split("\n") if len(l.strip()) > 15]
+            
+            # handle sources structure robustly
+            title = "Concept Review"
+            sources = chunk.get("sources")
+            if isinstance(sources, dict):
+                title = sources.get("filename", "Concept Review")
+            elif isinstance(sources, list) and len(sources) > 0:
+                title = sources[0].get("filename", "Concept Review")
+            
+            front = lines[0] if lines else f"Key concept from {title}"
+            back = "\n".join(lines[1:4]) if len(lines) > 1 else content[:200] + "..."
+            
+            flashcards.append({
+                "id": r["id"],
+                "topic": title.replace(".pdf", "").replace("_", " "),
+                "front": front,
+                "back": back,
+                "interval": r.get("interval_days", 1)
+            })
+            
+        return {"flashcards": flashcards}
+    except Exception as e:
+        print(f"Error fetching SRS flashcards: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+class SM2Review(BaseModel):
+    review_id: str
+    grade: int # 0-5
+
+@router.post("/srs/review/{clerk_id}")
+async def submit_sm2_review(clerk_id: str, reviews: list[SM2Review]):
+    if not supabase:
+        raise HTTPException(status_code=500, detail="Database connection failed")
+        
+    try:
+        for rev in reviews:
+            # fetch current state
+            res = supabase.table("srs_reviews").select("*").eq("id", rev.review_id).execute()
+            if not res.data: continue
+            
+            row = res.data[0]
+            
+            # Simplified SM-2 logic adapting to current schema (interval_days)
+            current_interval = row.get("interval_days", 1)
+            if rev.grade < 3:
+                new_interval = 1
+            elif rev.grade == 3:
+                new_interval = max(1, int(current_interval * 1.5))
+            else:
+                new_interval = max(1, int(current_interval * 2.5))
+                
+            next_date = (datetime.datetime.now() + datetime.timedelta(days=new_interval)).isoformat()
+            
+            update_payload = {
+                "interval_days": new_interval,
+                "next_review_date": next_date
+            }
+            supabase.table("srs_reviews").update(update_payload).eq("id", rev.review_id).execute()
+            
+        return {"message": "SM-2 Reviews updated"}
+    except Exception as e:
+        print(f"Error updating SM-2: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
