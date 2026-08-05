@@ -125,8 +125,9 @@ flowchart TD
 - **Weak Spot Diagnostic**: Identifies recurring conceptual errors from quiz attempts (< 70% accuracy) and surfaces targeted remediation cards.
 
 ### 4.6 Scholar Battle Arena & Real-Time Multiplayer PvP
-- **Fast Matchmaking**: Connects two scholars in real time or pairs against an AI Challenger.
-- **Synchronized Combat Timers**: 15-second rapid-fire rounds testing speed and conceptual accuracy.
+- **Domain-Specific Matchmaking**: Select your preferred academic domain (e.g., Data Structures, Engineering Physics) tailored to the VIT Bhopal curriculum before queuing.
+- **Fast Matchmaking**: Connects two scholars in real time or pairs against an Adaptive Level-Matched AI Challenger if no match is found within 30 seconds.
+- **Synchronized Combat Timers**: 30-second rapid-fire rounds testing speed and conceptual accuracy.
 - **Dynamic Arena HP & Combat Animations**: Real-time damage calculations based on answer speed and streak multipliers.
 - **Global Scholar Leaderboard**: 100% real database rankings querying live XP points, win rates, and consecutive streaks.
 
@@ -290,6 +291,7 @@ CREATE TABLE gamification_stats (
 - `GET /api/progress/stats`: Fetches 100% real user study statistics (XP, level, streak, win rate, dynamic badges).
 - `GET /api/progress/heatmap`: Returns the real 168-day activity heatmap grid.
 - `GET /api/progress/srs`: Retrieves due spaced repetition cards and weak-spot diagnostics.
+- `POST /api/progress/srs/review`: Submits SM-2 grades (0-5) to dynamically recalculate intervals and next review dates.
 - `GET /api/arena/leaderboard`: Returns real global scholar rankings sorted by XP, win rate, and streak.
 - `WS /api/arena/ws/battle/{match_id}`: Real-time bidirectional WebSocket duel arena.
 
