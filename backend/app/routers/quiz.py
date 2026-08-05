@@ -9,6 +9,8 @@ from .progress import get_db_user_id
 
 router = APIRouter()
 
+IN_MEMORY_QUIZZES = {}
+
 class QuizGenerateRequest(BaseModel):
     num_questions: int = 5
     difficulty: str = "Medium"
@@ -81,10 +83,6 @@ async def generate_quiz(notebook_id: str, req: QuizGenerateRequest):
                     "topic": safe_options["_topic_tag"]
                 }
                 # We need to save this to a global memory dict so submit_quiz can read it
-                global IN_MEMORY_QUIZZES
-                if 'IN_MEMORY_QUIZZES' not in globals():
-                    global IN_MEMORY_QUIZZES
-                    IN_MEMORY_QUIZZES = {}
                 IN_MEMORY_QUIZZES[mock_quiz["id"]] = mock_quiz
                 inserted_quizzes.append(mock_quiz)
                 print(f"Fallback to memory for quiz insertion due to: {inner_e}")
@@ -125,7 +123,7 @@ async def submit_quiz(notebook_id: str, req: QuizSubmitRequest):
         for ans in req.answers:
             # Fetch the actual quiz question
             q_data = None
-            if 'IN_MEMORY_QUIZZES' in globals() and ans.quiz_id in IN_MEMORY_QUIZZES:
+            if ans.quiz_id in IN_MEMORY_QUIZZES:
                 q_data = IN_MEMORY_QUIZZES[ans.quiz_id]
             else:
                 q_res = supabase.table("quizzes").select("*").eq("id", ans.quiz_id).execute()
