@@ -15,6 +15,7 @@ import ChapterMasteryHeatmap from '../components/Syllabus/ChapterMasteryHeatmap'
 import { useTheme } from '../context/ThemeContext'
 import QuizResults from '../components/Quiz/QuizResults'
 import toast from 'react-hot-toast'
+import { useUser } from '@clerk/clerk-react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
@@ -73,6 +74,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 
 export default function Notebook() {
   const { id } = useParams()
+  const { user } = useUser()
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
@@ -269,7 +271,7 @@ export default function Notebook() {
       const res = await fetch(`/api/notebooks/${id}/quiz/submit`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers: answersArray })
+        body: JSON.stringify({ answers: answersArray, clerk_id: user?.id })
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.detail || 'Failed to submit quiz')

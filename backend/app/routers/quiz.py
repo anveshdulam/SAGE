@@ -5,6 +5,7 @@ import datetime
 import uuid
 from ..services.quiz_gen import generate_quiz_questions
 from ..services.retriever import supabase, retrieve_context
+from .progress import get_db_user_id
 
 router = APIRouter()
 
@@ -19,6 +20,7 @@ class AnswerSubmit(BaseModel):
 
 class QuizSubmitRequest(BaseModel):
     answers: List[AnswerSubmit]
+    clerk_id: str = None
 
 @router.post("/{notebook_id}/quiz/generate")
 async def generate_quiz(notebook_id: str, req: QuizGenerateRequest):
@@ -108,8 +110,13 @@ async def submit_quiz(notebook_id: str, req: QuizSubmitRequest):
         
     try:
         # Fetch current user
-        user_res = supabase.table("users").select("id").limit(1).execute()
-        user_id = user_res.data[0]["id"] if user_res.data else None
+        user_id = None
+        if req.clerk_id:
+            user_id = get_db_user_id(req.clerk_id)
+            
+        if not user_id:
+            user_res = supabase.table("users").select("id").limit(1).execute()
+            user_id = user_res.data[0]["id"] if user_res.data else None
         
         results = []
         score = 0
