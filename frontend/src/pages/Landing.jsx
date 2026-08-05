@@ -422,7 +422,7 @@ export default function Landing() {
           <span className="text-xl font-medium tracking-tight">SAGE</span>
         </div>
         <div className="flex items-center gap-4">
-          <Link to="/sign-in" className="text-sm text-white/60 hover:text-white transition-colors hidden sm:block">Log in</Link>
+          <Link to="/login" className="text-sm text-white/60 hover:text-white transition-colors hidden sm:block">Log in</Link>
           <button 
             onClick={() => navigate(isSignedIn ? '/dashboard' : '/sign-up')}
             className="px-5 py-2 bg-white text-black rounded-full text-sm font-medium hover:scale-105 transition-transform"
