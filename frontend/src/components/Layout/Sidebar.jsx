@@ -83,15 +83,15 @@ export default function Sidebar({ isMobileOpen, onMobileClose }) {
               title={isCollapsed && !isMobileOpen ? item.name : undefined}
             >
               {({ isActive }) => (
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={springConfig}
-                  className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-colors duration-200 group ${isActive
-                      ? 'bg-primary/10 text-primary border border-primary/20 hairline-elevation font-semibold'
-                      : 'text-text-muted hover:bg-surface hover:text-text-primary border border-transparent'
-                    }`}
-                >
+                  <motion.div
+                    whileHover={{ scale: 1.02, backgroundColor: isActive ? '' : 'var(--surface)' }}
+                    whileTap={{ scale: 0.97 }}
+                    transition={springConfig}
+                    className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-all duration-300 group ${isActive
+                        ? 'bg-primary/10 text-primary border border-primary/30 hairline-elevation font-semibold shadow-[0_0_15px_var(--primary-glow)]'
+                        : 'text-text-muted hover:text-text-primary border border-transparent'
+                      }`}
+                  >
                   <item.icon size={22} className="shrink-0" />
                   {(!isCollapsed || isMobileOpen) && (
                     <span className="font-medium whitespace-nowrap font-sans">{item.name}</span>
