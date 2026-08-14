@@ -80,10 +80,10 @@ export default function FlashcardMode({ questions, onClose, onComplete }) {
         >
           {/* Front */}
           <div 
-            className="absolute inset-0 w-full h-full glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-xl border border-slate-700/50 hover:border-indigo-500/50 transition-colors"
+            className="absolute inset-0 w-full h-full glass-panel rounded-2xl p-8 flex flex-col items-center justify-center text-center shadow-xl border border-slate-700/50 hover:border-emerald-500/50 transition-colors"
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
           >
-            <span className="absolute top-4 left-4 text-xs font-bold text-indigo-400 uppercase tracking-wider bg-indigo-500/10 px-3 py-1 rounded-full">
+            <span className="absolute top-4 left-4 text-xs font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-3 py-1 rounded-full">
               Question
             </span>
             <div className="prose prose-invert max-w-none text-lg">
@@ -98,7 +98,7 @@ export default function FlashcardMode({ questions, onClose, onComplete }) {
 
           {/* Back */}
           <div 
-            className="absolute inset-0 w-full h-full glass-panel rounded-2xl p-8 flex flex-col items-center justify-center shadow-xl border border-indigo-500/30 overflow-y-auto custom-scrollbar"
+            className="absolute inset-0 w-full h-full glass-panel rounded-2xl p-8 flex flex-col items-center justify-center shadow-xl border border-emerald-500/30 overflow-y-auto custom-scrollbar"
             style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
           >
             <span className="absolute top-4 left-4 text-xs font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-3 py-1 rounded-full">

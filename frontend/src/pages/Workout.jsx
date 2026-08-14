@@ -332,7 +332,7 @@ export default function Workout() {
 
                   <button 
                     onClick={() => handleSRSResponse('3 days')}
-                    className="p-3.5 rounded-2xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 text-xs font-bold transition-all cursor-pointer"
+                    className="p-3.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-bold transition-all cursor-pointer"
                   >
                     <div className="font-extrabold text-sm">Good</div>
                     <div className="text-[10px] opacity-75 font-mono">3 days</div>

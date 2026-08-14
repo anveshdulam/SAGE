@@ -42,19 +42,19 @@ export default function Settings() {
         <div className="w-full md:w-64 flex flex-col gap-2">
           <button 
             onClick={() => setActiveTab('account')}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'account' ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'account' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
           >
             <User size={18} /> Account
           </button>
           <button 
             onClick={() => setActiveTab('preferences')}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'preferences' ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'preferences' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
           >
             <Palette size={18} /> Preferences
           </button>
           <button 
             onClick={() => setActiveTab('data')}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'data' ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'data' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
           >
             <Database size={18} /> Data Management
           </button>
@@ -64,9 +64,9 @@ export default function Settings() {
         <div className="flex-1">
           {activeTab === 'account' && (
             <div className="bg-surface border border-border rounded-2xl p-6 shadow-xl">
-              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2"><User className="text-indigo-400" /> Account Details</h2>
+              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2"><User className="text-emerald-400" /> Account Details</h2>
               <div className="flex items-center gap-4 mb-6">
-                <img src={user?.imageUrl} alt="Profile" className="w-16 h-16 rounded-full border-2 border-indigo-500/30" />
+                <img src={user?.imageUrl} alt="Profile" className="w-16 h-16 rounded-full border-2 border-emerald-500/30" />
                 <div>
                   <p className="text-lg font-semibold text-white">{user?.fullName}</p>
                   <p className="text-text-muted">{user?.primaryEmailAddress?.emailAddress}</p>
@@ -82,16 +82,16 @@ export default function Settings() {
 
           {activeTab === 'preferences' && (
             <div className="bg-surface border border-border rounded-2xl p-6 shadow-xl">
-              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2"><Palette className="text-indigo-400" /> App Preferences</h2>
+              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2"><Palette className="text-emerald-400" /> App Preferences</h2>
               
               <div className="flex items-center justify-between p-4 bg-surface/50 rounded-xl border border-border">
                 <div>
-                  <h3 className="font-semibold text-white flex items-center gap-2"><Brain size={16} className="text-indigo-400" /> Default Socratic Tutor</h3>
+                  <h3 className="font-semibold text-white flex items-center gap-2"><Brain size={16} className="text-emerald-400" /> Default Socratic Tutor</h3>
                   <p className="text-sm text-text-muted mt-1">If enabled, SAGE will always default to asking guiding questions instead of giving direct answers.</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" checked={socraticDefault} onChange={toggleSocratic} className="sr-only peer" />
-                  <div className="w-11 h-6 bg-surface peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div>
+                  <div className="w-11 h-6 bg-surface peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                 </label>
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function Settings() {
 
           {activeTab === 'data' && (
             <div className="bg-surface border border-border rounded-2xl p-6 shadow-xl">
-              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2"><Database className="text-indigo-400" /> Data Management</h2>
+              <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2"><Database className="text-emerald-400" /> Data Management</h2>
               
               <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl">
                 <h3 className="font-semibold text-rose-400 flex items-center gap-2 mb-2"><Trash2 size={16} /> Danger Zone</h3>

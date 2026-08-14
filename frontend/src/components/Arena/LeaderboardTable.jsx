@@ -33,8 +33,8 @@ export default function LeaderboardTable() {
   const getTierColor = (tier) => {
     switch (tier) {
       case 'Sage': return 'text-amber-400 bg-amber-500/10 border-amber-500/30'
-      case 'Grandmaster': return 'text-purple-400 bg-purple-500/10 border-purple-500/30'
-      case 'Master': return 'text-blue-400 bg-blue-500/10 border-blue-500/30'
+      case 'Grandmaster': return 'text-teal-400 bg-teal-500/10 border-teal-500/30'
+      case 'Master': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
       case 'Scholar': return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
       default: return 'text-text-muted bg-surface border-border'
     }

@@ -252,7 +252,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }) {
             <div className="py-10 flex flex-col items-center text-center">
               <div className="relative mb-4">
                 <Loader2 size={48} className="animate-spin text-primary" />
-                <Sparkles size={18} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-cyan-400" />
+                <Sparkles size={18} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-teal-400" />
               </div>
               <h3 className="text-lg font-bold text-text-primary mb-1">Vectorizing Knowledge Base...</h3>
               <p className="text-xs text-text-muted max-w-sm">

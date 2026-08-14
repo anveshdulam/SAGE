@@ -132,7 +132,7 @@ export default function QuizResults({ quizzes, userAnswers, quizResults, onRetak
         {incorrectQuizzes.length > 0 && (
           <button 
             onClick={() => setShowFlashcards(true)} 
-            className="btn-secondary text-indigo-400 border-indigo-500/30 hover:bg-indigo-500/10" 
+            className="btn-secondary text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10" 
             style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
           >
             <Layers size={18} /> Practice Weaknesses

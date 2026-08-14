@@ -35,7 +35,7 @@ const Hero = ({ isSignedIn, navigate }) => {
         <motion.div 
           animate={{ scale: [1, 1.2, 1], rotate: [0, -5, 0] }}
           transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] bg-indigo-500/20 blur-[120px] rounded-full mix-blend-screen opacity-40" 
+          className="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] bg-emerald-500/20 blur-[120px] rounded-full mix-blend-screen opacity-40" 
         />
         <div className="absolute inset-0 bg-[#030303]/80 backdrop-blur-[50px] mask-image-radial-gradient"></div>
         {/* Subtle Grid overlay */}
@@ -53,7 +53,7 @@ const Hero = ({ isSignedIn, navigate }) => {
         </motion.div>
 
         <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter text-white leading-[1.1] mb-6">
-          Master your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-400 to-cyan-400">coursework.</span><br/>
+          Master your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-teal-400">coursework.</span><br/>
           Zero chaos.
         </motion.h1>
 
@@ -305,11 +305,11 @@ const BentoGrid = () => {
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.3 }}
           className="md:col-span-3 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col md:flex-row items-center gap-12 relative overflow-hidden group hover:border-white/20 transition-colors"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/5 to-transparent pointer-events-none group-hover:via-cyan-500/10 transition-colors duration-700"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-teal-500/5 to-transparent pointer-events-none group-hover:via-teal-500/10 transition-colors duration-700"></div>
           
           <div className="relative z-10 md:w-1/3">
             <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-6">
-              <Layers size={24} className="text-cyan-400" />
+              <Layers size={24} className="text-teal-400" />
             </div>
             <h3 className="text-2xl font-medium text-white mb-3">Knowledge Graphs</h3>
             <p className="text-white/50 text-base leading-relaxed font-light">
@@ -320,14 +320,14 @@ const BentoGrid = () => {
           <div className="relative z-10 md:w-2/3 h-full min-h-[160px] flex items-center justify-center w-full">
             {/* Mock Graph Network */}
             <div className="relative w-full max-w-sm">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-cyan-500/20"></div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-cyan-500/10 border-dashed animate-[spin_20s_linear_infinite]"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-teal-500/20"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-teal-500/10 border-dashed animate-[spin_20s_linear_infinite]"></div>
               
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-2 bg-white text-black text-xs font-medium rounded-full shadow-[0_0_20px_rgba(34,211,238,0.3)] z-20">Central Concept</div>
               
-              <div className="absolute top-0 left-1/4 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node A</div>
-              <div className="absolute bottom-4 right-1/4 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node B</div>
-              <div className="absolute top-1/2 right-0 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node C</div>
+              <div className="absolute top-0 left-1/4 px-3 py-1.5 bg-[#111] text-teal-400 text-[10px] font-mono border border-teal-500/30 rounded-full z-10">Node A</div>
+              <div className="absolute bottom-4 right-1/4 px-3 py-1.5 bg-[#111] text-teal-400 text-[10px] font-mono border border-teal-500/30 rounded-full z-10">Node B</div>
+              <div className="absolute top-1/2 right-0 px-3 py-1.5 bg-[#111] text-teal-400 text-[10px] font-mono border border-teal-500/30 rounded-full z-10">Node C</div>
               
               {/* Connecting lines (SVG) */}
               <svg className="absolute inset-0 w-full h-full -z-10" style={{ pointerEvents: 'none' }}>
