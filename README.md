@@ -45,8 +45,8 @@ flowchart TD
     end
 
     subgraph AIEngines ["AI & LLM Orchestration Layer"]
-        Gemini["Google Gemini 1.5 Pro / Flash"]
-        EmbeddingEngine["Google Text Embeddings (768-dim / 1536-dim)"]
+        Gemini["Google Gemini 3.1 Flash Lite"]
+        EmbeddingEngine["Gemini Embedding 2 (Dense Vectors)"]
         Deepgram["Deepgram Speech-to-Text & Neural Audio Synthesis"]
     end
 
@@ -76,7 +76,7 @@ flowchart TD
 - **Identity & Auth**: Clerk (JWT & Multi-Tenancy)
 - **Backend Core**: Python 3.11, FastAPI, WebSockets
 - **Database & Vector Store**: Supabase (PostgreSQL + `pgvector`)
-- **LLM & Inference**: Google Gemini 1.5 Flash / Pro, Google Text Embeddings
+- **LLM & Inference**: Google Gemini 3.1 Flash Lite, Gemini Embedding 2
 - **Voice AI**: Deepgram Aura / Nova-2
 
 ## 💻 How to Run Locally
