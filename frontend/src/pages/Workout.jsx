@@ -408,68 +408,69 @@ export default function Workout() {
       {/* 3. Feynman Active Recall */}
       {activeMode === 'feynman' && (
         <AnimatePresence>
-        <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--sage-border)] pb-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold mb-2">
-                <Brain size={14} /> ELI5 INTUITION CHALLENGE
+          <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col gap-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--sage-border)] pb-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold mb-2">
+                  <Brain size={14} /> ELI5 INTUITION CHALLENGE
+                </div>
+                <h3 className="text-xl font-bold font-display text-text-primary">
+                  The Feynman Technique
+                </h3>
+                <p className="text-xs text-text-muted mt-1">
+                  Explain a complex topic in plain, simple terms. SAGE checks for jargon, logical gaps, and intuitive clarity.
+                </p>
               </div>
-              <h3 className="text-xl font-bold font-display text-text-primary">
-                The Feynman Technique
-              </h3>
-              <p className="text-xs text-text-muted mt-1">
-                Explain a complex topic in plain, simple terms. SAGE checks for jargon, logical gaps, and intuitive clarity.
-              </p>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono text-text-muted">Topic:</span>
+                <input
+                  type="text"
+                  value={feynmanTopic}
+                  onChange={(e) => setFeynmanTopic(e.target.value)}
+                  className="px-3 py-1.5 rounded-xl bg-surface border border-border text-xs font-bold text-text-primary focus:outline-none focus:border-primary"
+                />
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-text-muted">Topic:</span>
-              <input
-                type="text"
-                value={feynmanTopic}
-                onChange={(e) => setFeynmanTopic(e.target.value)}
-                className="px-3 py-1.5 rounded-xl bg-surface border border-border text-xs font-bold text-text-primary focus:outline-none focus:border-primary"
-              />
+            <textarea
+              rows={6}
+              value={feynmanText}
+              onChange={(e) => setFeynmanText(e.target.value)}
+              placeholder={`Explain ${feynmanTopic} as if you were teaching an intelligent 12-year-old...`}
+              className="w-full p-4 rounded-2xl bg-surface/80 border border-border text-sm text-text-primary focus:outline-none focus:border-primary transition-colors resize-none leading-relaxed"
+            />
+
+            <div className="flex justify-end">
+              <button
+                onClick={handleEvaluateFeynman}
+                disabled={isEvaluating}
+                className="px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              >
+                {isEvaluating ? <RefreshCw className="animate-spin" size={16} /> : <Sparkles size={16} />}
+                <span>{isEvaluating ? 'Evaluating Intuition...' : 'Submit to SAGE Feynman Evaluator'}</span>
+              </button>
             </div>
+
+            {feynmanFeedback && (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-6 rounded-2xl bg-primary/10 border border-primary/30 flex flex-col gap-3"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
+                    <CheckCircle2 size={14} /> Evaluation Complete
+                  </span>
+                  <span className="text-sm font-mono font-black text-emerald-400">Score: {feynmanFeedback.score}/100</span>
+                </div>
+                <p className="text-xs text-text-primary"><strong>Strengths:</strong> {feynmanFeedback.strengths}</p>
+                <p className="text-xs text-text-muted"><strong>Areas to Polish:</strong> {feynmanFeedback.gaps}</p>
+                <div className="text-xs font-mono font-bold text-accent mt-1">{feynmanFeedback.suggestion}</div>
+              </motion.div>
+            )}
           </div>
-
-          <textarea
-            rows={6}
-            value={feynmanText}
-            onChange={(e) => setFeynmanText(e.target.value)}
-            placeholder={`Explain ${feynmanTopic} as if you were teaching an intelligent 12-year-old...`}
-            className="w-full p-4 rounded-2xl bg-surface/80 border border-border text-sm text-text-primary focus:outline-none focus:border-primary transition-colors resize-none leading-relaxed"
-          />
-
-          <div className="flex justify-end">
-            <button
-              onClick={handleEvaluateFeynman}
-              disabled={isEvaluating}
-              className="px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
-            >
-              {isEvaluating ? <RefreshCw className="animate-spin" size={16} /> : <Sparkles size={16} />}
-              <span>{isEvaluating ? 'Evaluating Intuition...' : 'Submit to SAGE Feynman Evaluator'}</span>
-            </button>
-          </div>
-
-          {feynmanFeedback && (
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="p-6 rounded-2xl bg-primary/10 border border-primary/30 flex flex-col gap-3"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> Evaluation Complete
-                </span>
-                <span className="text-sm font-mono font-black text-emerald-400">Score: {feynmanFeedback.score}/100</span>
-              </div>
-              <p className="text-xs text-text-primary"><strong>Strengths:</strong> {feynmanFeedback.strengths}</p>
-              <p className="text-xs text-text-muted"><strong>Areas to Polish:</strong> {feynmanFeedback.gaps}</p>
-              <div className="text-xs font-mono font-bold text-accent mt-1">{feynmanFeedback.suggestion}</div>
-            </motion.div>
-          )}
-        </div>
+        </AnimatePresence>
       )}
 
     </div>
