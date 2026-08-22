@@ -595,7 +595,7 @@ export default function Notebook() {
                       key={src.id}
                       onClick={() => loadSourceContent(src)}
                       className={`flex items-center gap-2 text-xs py-1 px-2 rounded-lg transition-colors text-left w-full cursor-pointer ${
-                        selectedSource?.id === src.id ? 'bg-emerald-500/20 text-emerald-300 font-medium' : 'text-text-muted hover:text-slate-200 hover:bg-surface/50'
+                        selectedSource?.id === src.id ? 'bg-[var(--sage-surface-hover)] text-[var(--sage-primary)] font-medium border border-[var(--sage-border)]' : 'text-[var(--sage-text-muted)] hover:text-white hover:bg-[var(--sage-surface)]'
                       }`}
                     >
                       <FileText size={12} className="text-emerald-400 shrink-0" />
@@ -666,11 +666,11 @@ export default function Notebook() {
                               {msg.statuses.map((status, idx) => (
                                 <li key={idx} className="flex items-center gap-2">
                                   {idx === msg.statuses.length - 1 && isTyping && msg.content === '' ? (
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--sage-primary)] animate-pulse" />
                                   ) : (
                                     <span className="w-1 h-1 rounded-full bg-border" />
                                   )}
-                                  <span className={idx === msg.statuses.length - 1 && isTyping && msg.content === '' ? "text-emerald-400 font-medium" : ""}>
+                                  <span className={idx === msg.statuses.length - 1 && isTyping && msg.content === '' ? "text-[var(--sage-primary)] font-medium" : ""}>
                                     {status}
                                   </span>
                                 </li>
@@ -774,10 +774,10 @@ export default function Notebook() {
                 {summary && !isGeneratingSummary && (
                   <div className="tool-card animate-fade-in mt-4 relative group">
                     <div className="flex justify-end gap-2 mb-4">
-                      <button onClick={handleCopySummary} className="p-2 bg-surface/80 hover:bg-emerald-500/20 text-text-primary hover:text-emerald-400 rounded-lg transition-colors border border-border/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Copy to clipboard">
+                      <button onClick={handleCopySummary} className="p-2 bg-[var(--sage-surface)] hover:bg-[var(--sage-surface-hover)] text-[var(--sage-text-primary)] hover:text-[var(--sage-primary)] rounded-lg transition-colors border border-[var(--sage-border)]" aria-label="Copy to clipboard">
                         <Copy size={18} />
                       </button>
-                      <button onClick={handleDownloadSummary} className="p-2 bg-surface/80 hover:bg-emerald-500/20 text-text-primary hover:text-emerald-400 rounded-lg transition-colors border border-border/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Download as PDF">
+                      <button onClick={handleDownloadSummary} className="p-2 bg-[var(--sage-surface)] hover:bg-[var(--sage-surface-hover)] text-[var(--sage-text-primary)] hover:text-[var(--sage-primary)] rounded-lg transition-colors border border-[var(--sage-border)]" aria-label="Download as PDF">
                         <DownloadIcon size={18} />
                       </button>
                     </div>

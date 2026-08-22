@@ -3,106 +3,99 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-:root, :root[data-theme='dark'] {
-  /* SAGE Dark Architectural Theme - Sage Green Aesthetic */
-  --bg: 160 10% 6%;
-  --surface: 160 10% 9%;
-  --surface-hover: 160 10% 13%;
+@theme {
+  --color-sage-bg: #070B09;
+  --color-sage-bg-secondary: #0A100D;
+  --color-sage-sidebar: #080D0B;
+  --color-sage-topnav: #080C0A;
   
-  --text-primary: 160 20% 96%;
-  --text-muted: 160 8% 56%;
+  --color-sage-surface: #0E1512;
+  --color-sage-surface-elevated: #121B17;
+  --color-sage-surface-hover: #16211C;
+  --color-sage-surface-active: #18251F;
   
-  --arcane: 160 84% 45%;
-  --citation: 190 85% 58%;
-  --ember: 38 92% 58%;
+  --color-sage-border: #1B2923;
+  --color-sage-border-subtle: #15211C;
+  --color-sage-border-hover: #2A4036;
+  --color-sage-border-active: #3A5A4B;
   
-  --hp-full: 142 71% 45%;
-  --hp-mid: 38 92% 58%;
-  --hp-low: 0 84% 60%;
+  --color-sage-primary: #18C98B;
+  --color-sage-primary-hover: #20D99A;
+  --color-sage-primary-pressed: #12B87D;
+  --color-sage-primary-dark: #0E7657;
+  --color-sage-primary-soft: #123C2F;
+  --color-sage-primary-very-soft: #0D2820;
   
-  --border: rgba(255, 255, 255, 0.05);
-  --border-glow: rgba(255, 255, 255, 0.10);
+  --color-sage-text-primary: #F1F5F3;
+  --color-sage-text-secondary: #B2BDB8;
+  --color-sage-text-muted: #7D8984;
+  --color-sage-text-disabled: #505B56;
+  --color-sage-text-placeholder: #66736D;
   
-  --frosted-bg: rgba(10, 15, 12, 0.75);
-  --frosted-border: rgba(255, 255, 255, 0.05);
-  --frosted-card: rgba(18, 24, 20, 0.65);
-  --frosted-card-hover: rgba(26, 34, 28, 0.85);
-  --hairline-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
-  
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 32px;
-
-  --bg-base: hsl(var(--bg));
-  --bg-surface: hsl(var(--surface));
-  --bg-glass: rgba(10, 15, 12, 0.7);
-  
-  --primary: #10B981;
-  --primary-glow: rgba(16, 185, 129, 0.2);
-  --primary-hover: #059669;
-  
-  --accent: #F59E0B;
-  --accent-glow: rgba(245, 158, 11, 0.2);
-  
-  --text-main: hsl(var(--text-primary));
-  
-  --error: #EF4444;
-  --error-glow: rgba(239, 68, 68, 0.2);
-  --success: #10B981;
-  --success-glow: rgba(16, 185, 129, 0.2);
+  --color-sage-success: #18C98B;
+  --color-sage-success-soft: #10382B;
+  --color-sage-warning: #E7B84B;
+  --color-sage-warning-soft: #3A3017;
+  --color-sage-error: #E05D68;
+  --color-sage-error-soft: #351B20;
+  --color-sage-info: #6EA8FF;
+  --color-sage-info-soft: #182A42;
 }
 
-:root[data-theme='light'] {
-  /* SAGE Light Architectural Theme - Sage Green Aesthetic */
-  --bg: 160 15% 98%;            /* Warm off-white */
-  --surface: 0 0% 100%;         /* Pure white card surface */
-  --surface-hover: 160 15% 95%; /* Subtle card hover */
+:root, :root[data-theme='dark'], :root[data-theme='light'] {
+  --sage-bg: #070B09;
+  --sage-bg-secondary: #0A100D;
+  --sage-sidebar: #080D0B;
+  --sage-topnav: #080C0A;
   
-  --text-primary: 160 45% 12%;   /* Deep slate-green */
-  --text-muted: 160 12% 46%;     /* Secondary slate */
+  --sage-surface: #0E1512;
+  --sage-surface-elevated: #121B17;
+  --sage-surface-hover: #16211C;
+  --sage-surface-active: #18251F;
   
-  --arcane: 160 84% 35%;         
-  --citation: 195 90% 40%;       
-  --ember: 35 92% 48%;           
+  --sage-border: #1B2923;
+  --sage-border-subtle: #15211C;
+  --sage-border-hover: #2A4036;
+  --sage-border-active: #3A5A4B;
   
-  --hp-full: 152 76% 36%;
-  --hp-mid: 35 92% 48%;
-  --hp-low: 0 80% 55%;
+  --sage-primary: #18C98B;
+  --sage-primary-hover: #20D99A;
+  --sage-primary-pressed: #12B87D;
+  --sage-primary-dark: #0E7657;
+  --sage-primary-soft: #123C2F;
+  --sage-primary-very-soft: #0D2820;
   
-  --border: rgba(0, 0, 0, 0.05);
-  --border-glow: rgba(0, 0, 0, 0.08);
+  --sage-text-primary: #F1F5F3;
+  --sage-text-secondary: #B2BDB8;
+  --sage-text-muted: #7D8984;
+  --sage-text-disabled: #505B56;
+  --sage-text-placeholder: #66736D;
   
-  --frosted-bg: rgba(255, 255, 255, 0.85);
-  --frosted-border: rgba(0, 0, 0, 0.05);
-  --frosted-card: rgba(255, 255, 255, 0.8);
-  --frosted-card-hover: rgba(255, 255, 255, 0.98);
-  --hairline-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+  --sage-success: #18C98B;
+  --sage-success-soft: #10382B;
+  --sage-warning: #E7B84B;
+  --sage-warning-soft: #3A3017;
+  --sage-error: #E05D68;
+  --sage-error-soft: #351B20;
+  --sage-info: #6EA8FF;
+  --sage-info-soft: #182A42;
 
-  --bg-base: hsl(var(--bg));
-  --bg-surface: hsl(var(--surface));
-  --bg-glass: rgba(255, 255, 255, 0.85);
-  
-  --primary: #059669;
-  --primary-glow: rgba(5, 150, 105, 0.15);
-  --primary-hover: #047857;
-  
-  --accent: #D97706;
-  --accent-glow: rgba(217, 119, 6, 0.15);
-  
-  --text-main: hsl(var(--text-primary));
-  
-  --error: #DC2626;
-  --error-glow: rgba(220, 38, 38, 0.15);
-  --success: #059669;
-  --success-glow: rgba(5, 150, 105, 0.15);
+  /* Fallback aliases for legacy components until they are fully migrated */
+  --bg-surface: var(--sage-surface);
+  --border: var(--sage-border);
+  --primary: var(--sage-primary);
+  --primary-hover: var(--sage-primary-hover);
+  --text-main: var(--sage-text-primary);
+  --text-muted: var(--sage-text-muted);
+  --primary-glow: transparent;
+  --border-glow: var(--sage-border-hover);
 }
 
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  background-color: hsl(var(--bg));
-  color: hsl(var(--text-primary));
+  background-color: var(--sage-bg);
+  color: var(--sage-text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
@@ -111,7 +104,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Space Grotesk', sans-serif;
   margin: 0;
-  color: hsl(var(--text-primary));
+  color: var(--sage-text-primary);
 }
 
 .font-mono {
@@ -212,18 +205,18 @@ h1, h2, h3, h4, h5, h6 {
   padding: 2rem;
 }
 
-/* Button System */
+/* Button System (Linear Style Premium) */
 .btn-primary {
-  background: var(--primary);
-  color: white;
+  background: var(--sage-primary);
+  color: #06110C;
   border: none;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-md);
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px var(--primary-glow);
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -231,29 +224,51 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  background: var(--primary-hover);
-  box-shadow: 0 4px 12px var(--primary-glow);
+  background: var(--sage-primary-hover);
+}
+
+.btn-primary:active {
+  background: var(--sage-primary-pressed);
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-main);
-  border: 1px solid var(--border);
+  background: transparent;
+  color: #D8E0DC;
+  border: 1px solid #26352F;
   padding: 0.75rem 1.5rem;
   border-radius: var(--radius-md);
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--border-glow);
+  background: var(--sage-surface-elevated);
+  border-color: var(--sage-border-active);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #9DAAA4;
+  border: 1px solid transparent;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-ghost:hover {
+  background: var(--sage-surface-elevated);
+  color: var(--sage-text-primary);
 }
 
 .btn-icon {
@@ -669,19 +684,6 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--frosted-border);
 }
 
-.frosted-card {
-  background: var(--frosted-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--frosted-border);
-  box-shadow: var(--hairline-shadow);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.frosted-card:hover {
-  background: var(--frosted-card-hover);
-  border-color: var(--border-glow);
-}
 
 /* Mind Map Specific Styles */
 .mindmap-node {

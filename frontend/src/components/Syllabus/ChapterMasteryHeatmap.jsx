@@ -44,13 +44,13 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
   const getDifficultyBadge = (diff) => {
     switch (diff?.toLowerCase()) {
       case 'fundamental':
-        return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">🟢 Fundamental</span>
+        return <span className="text-xs font-semibold text-[var(--sage-text-muted)]">🟢 Fundamental</span>
       case 'intermediate':
         return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">🟡 Intermediate</span>
       case 'advanced':
         return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">🔴 Advanced</span>
       default:
-        return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">📘 Core Module</span>
+        return <span className="text-xs font-semibold text-[var(--sage-text-muted)]">📘 Core Module</span>
     }
   }
 
@@ -138,7 +138,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
                 className="p-4 flex items-center justify-between cursor-pointer select-none"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--sage-surface-hover)] border border-[var(--sage-border)] text-[var(--sage-primary)] flex items-center justify-center font-bold text-xs shrink-0">
                     {idx + 1}
                   </div>
                   <div className="min-w-0">
@@ -222,7 +222,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
                             if (onStartQuiz) onStartQuiz(mod)
                             toast.success(`Loaded active recall drill for ${mod.title}`)
                           }}
-                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold rounded-lg btn-primary flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                         >
                           <Brain size={14} /> Drill Module Flashcards
                         </button>

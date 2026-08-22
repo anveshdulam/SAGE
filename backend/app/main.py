@@ -46,18 +46,19 @@ def create_app() -> FastAPI:
     # Serve static audio files
     app.mount("/static", StaticFiles(directory="static"), name="static")
     
-    # Register isolated routers
-    app.include_router(auth.router, prefix="/api/v1/auth", tags=["Auth"])
-    app.include_router(upload.router, prefix="/api/v1/notebooks", tags=["Ingestion"])
-    app.include_router(notebooks.router, prefix="/api/v1/notebooks", tags=["Notebooks"])
-    app.include_router(chat.router, prefix="/api/v1/chat", tags=["Generation"])
-    app.include_router(summary.router, prefix="/api/v1/notebooks", tags=["Summary"])
-    app.include_router(quiz.router, prefix="/api/v1/notebooks", tags=["Quiz"])
-    app.include_router(mindmap.router, prefix="/api/v1/notebooks", tags=["MindMap"])
-    app.include_router(syllabus.router, prefix="/api/v1/notebooks", tags=["Syllabus"])
-    app.include_router(audio.router, prefix="/api/v1/audio", tags=["Audio"])
-    app.include_router(progress.router, prefix="/api/v1/progress", tags=["Progress"])
-    app.include_router(arena.router, prefix="/api/v1/arena", tags=["Arena"])
+    # Register isolated routers with versioning fallback (/api/v1 and legacy /api)
+    for prefix in ["/api/v1", "/api"]:
+        app.include_router(auth.router, prefix=f"{prefix}/auth", tags=["Auth"])
+        app.include_router(upload.router, prefix=f"{prefix}/notebooks", tags=["Ingestion"])
+        app.include_router(notebooks.router, prefix=f"{prefix}/notebooks", tags=["Notebooks"])
+        app.include_router(chat.router, prefix=f"{prefix}/chat", tags=["Generation"])
+        app.include_router(summary.router, prefix=f"{prefix}/notebooks", tags=["Summary"])
+        app.include_router(quiz.router, prefix=f"{prefix}/notebooks", tags=["Quiz"])
+        app.include_router(mindmap.router, prefix=f"{prefix}/notebooks", tags=["MindMap"])
+        app.include_router(syllabus.router, prefix=f"{prefix}/notebooks", tags=["Syllabus"])
+        app.include_router(audio.router, prefix=f"{prefix}/audio", tags=["Audio"])
+        app.include_router(progress.router, prefix=f"{prefix}/progress", tags=["Progress"])
+        app.include_router(arena.router, prefix=f"{prefix}/arena", tags=["Arena"])
     
     @app.get("/")
     async def root():

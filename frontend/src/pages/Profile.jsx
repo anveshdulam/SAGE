@@ -94,7 +94,10 @@ export default function Profile() {
     <div className="flex flex-col gap-8 max-w-6xl mx-auto pb-16 font-sans">
       
       {/* 1. Profile Hero Card */}
-      <div className="frosted-card p-8 rounded-3xl border border-primary/30 relative overflow-hidden bg-gradient-to-br from-surface via-surface to-primary/10 shadow-2xl">
+      <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] relative overflow-hidden shadow-sm">
+        <div className="absolute -right-10 -bottom-10 opacity-[0.03] pointer-events-none">
+          <Award size={280} />
+        </div>
         <div className="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
           
           {/* Avatar */}
@@ -179,7 +182,7 @@ export default function Profile() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
-              className="frosted-card p-5 rounded-2xl border border-border flex flex-col gap-3"
+              className="bg-[var(--sage-surface)] p-5 rounded-2xl border border-[var(--sage-border)] flex flex-col gap-3"
             >
               <div className="flex items-center justify-between">
                 <div className={`p-2.5 rounded-xl ${stat.color} w-fit`}>
@@ -200,7 +203,7 @@ export default function Profile() {
       </div>
 
       {/* 3. Real Academic Engagement Heatmap */}
-      <div className="frosted-card p-6 md:p-8 rounded-3xl border border-border flex flex-col gap-4">
+      <div className="bg-[var(--sage-surface)] p-6 md:p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <Calendar size={20} className="text-primary" />
@@ -266,10 +269,10 @@ export default function Profile() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: idx * 0.05 }}
-              className={`p-6 rounded-2xl border transition-all flex flex-col justify-between gap-4 ${
+              className={`p-5 rounded-2xl border flex flex-col justify-between transition-all relative overflow-hidden group ${
                 badge.unlocked 
-                  ? 'frosted-card border-primary/30 bg-surface/90 hover:border-primary/60' 
-                  : 'bg-surface/30 border-border/40 opacity-60'
+                  ? 'bg-[var(--sage-surface)] border-[var(--sage-border)]' 
+                  : 'bg-[var(--sage-surface)]/50 border-[var(--sage-border)]/50 opacity-60 grayscale'
               }`}
             >
               <div className="flex items-start justify-between">

@@ -132,7 +132,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }) {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="frosted-card w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-border shadow-2xl relative overflow-hidden"
+        className="bg-[var(--sage-surface)] w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-[var(--sage-border)] shadow-xl relative overflow-hidden"
       >
         {/* Ambient Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-primary/20 blur-[60px] pointer-events-none rounded-full" />

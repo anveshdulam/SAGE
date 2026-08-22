@@ -145,8 +145,11 @@ export default function Workout() {
   return (
     <div className="flex flex-col gap-6 max-w-6xl mx-auto pb-16 font-sans">
       
-      {/* Header Card */}
-      <div className="frosted-card p-8 rounded-3xl border border-primary/30 relative overflow-hidden bg-gradient-to-br from-surface via-surface to-accent/10 shadow-xl">
+      {/* Hero Header */}
+      <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] relative overflow-hidden">
+        <div className="absolute -right-10 -bottom-10 opacity-[0.03] pointer-events-none">
+          <Dumbbell size={280} />
+        </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-mono font-bold mb-3 border border-accent/20">
@@ -216,12 +219,12 @@ export default function Workout() {
       {activeMode === 'srs' && (
         <div className="flex flex-col gap-6">
           {loading ? (
-            <div className="frosted-card p-12 text-center text-sm font-mono text-text-muted">
+            <div className="bg-[var(--sage-surface)] p-12 text-center text-sm font-mono text-text-muted border border-[var(--sage-border)] rounded-3xl">
               <RefreshCw className="animate-spin inline-block mr-2" size={16} />
               Loading real course flashcards from database...
             </div>
           ) : !hasNotebooks || flashcards.length === 0 ? (
-            <div className="frosted-card p-12 rounded-3xl border border-dashed border-primary/40 text-center flex flex-col items-center gap-4">
+            <div className="bg-[var(--sage-surface)] p-12 rounded-3xl border border-dashed border-[var(--sage-primary)]/40 text-center flex flex-col items-center gap-4">
               <div className="p-4 rounded-2xl bg-primary/10 text-primary border border-primary/20">
                 <BookOpen size={36} />
               </div>
@@ -257,7 +260,7 @@ export default function Workout() {
                 >
                   {/* Front Side */}
                   <div 
-                    className="absolute inset-0 flex flex-col justify-between h-full w-full frosted-card rounded-3xl border border-primary/30 p-8 shadow-2xl hover:border-primary/60 transition-colors"
+                    className="absolute inset-0 flex flex-col justify-between h-full w-full bg-[var(--sage-surface)] rounded-3xl border border-[var(--sage-border)] p-8 shadow-xl"
                     style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                   >
                     <div className="flex items-center justify-between">
@@ -280,7 +283,7 @@ export default function Workout() {
 
                   {/* Back Side */}
                   <div 
-                    className="absolute inset-0 flex flex-col justify-between h-full w-full bg-surface rounded-3xl border border-primary/40 p-8 shadow-2xl"
+                    className="absolute inset-0 flex flex-col justify-between h-full w-full bg-[var(--sage-surface)] rounded-3xl border border-[var(--sage-border)] p-8 shadow-2xl"
                     style={{ 
                       backfaceVisibility: 'hidden', 
                       WebkitBackfaceVisibility: 'hidden',
@@ -355,7 +358,7 @@ export default function Workout() {
       {/* 2. Weakness Diagnostic Drills */}
       {activeMode === 'weakness' && (
         <div className="flex flex-col gap-6">
-          <div className="frosted-card p-6 rounded-2xl border border-border">
+          <div className="bg-[var(--sage-surface)] p-6 rounded-2xl border border-[var(--sage-border)]">
             <h3 className="text-lg font-bold font-display text-text-primary mb-1">
               Active Neural Weak Spot Diagnostics
             </h3>
@@ -365,7 +368,7 @@ export default function Workout() {
           </div>
 
           {weakSpots.length === 0 ? (
-            <div className="frosted-card p-12 text-center flex flex-col items-center gap-3 rounded-2xl border border-border">
+            <div className="bg-[var(--sage-surface)] p-12 text-center flex flex-col items-center gap-3 rounded-2xl border border-[var(--sage-border)]">
               <CheckCircle2 size={36} className="text-emerald-400" />
               <h4 className="text-lg font-bold text-text-primary">No Weak Spots Detected</h4>
               <p className="text-xs text-text-muted max-w-sm">
@@ -374,10 +377,10 @@ export default function Workout() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {weakSpots.map((spot) => (
+              {weakSpots.map((spot, idx) => (
                 <div 
-                  key={spot.id}
-                  className="frosted-card p-6 rounded-2xl border border-border flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors"
+                  key={idx}
+                  className="bg-[var(--sage-surface)] p-6 rounded-2xl border border-[var(--sage-border)] flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -404,8 +407,9 @@ export default function Workout() {
 
       {/* 3. Feynman Active Recall */}
       {activeMode === 'feynman' && (
-        <div className="frosted-card p-8 rounded-3xl border border-border flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <AnimatePresence>
+        <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col gap-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--sage-border)] pb-4">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold mb-2">
                 <Brain size={14} /> ELI5 INTUITION CHALLENGE

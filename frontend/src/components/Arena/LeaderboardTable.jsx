@@ -41,9 +41,8 @@ export default function LeaderboardTable() {
   }
 
   return (
-    <div className="flex flex-col gap-6 font-sans">
-      {/* Season Banner */}
-      <div className="frosted-card p-6 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-surface to-accent/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+    <div className="flex flex-col gap-6 animate-fade-in font-sans">
+      <div className="bg-[var(--sage-surface)] p-6 rounded-2xl border border-[var(--sage-border)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div className="flex items-center gap-4">
           <div className="p-3 rounded-xl bg-primary/20 text-primary border border-primary/30">
             <Trophy size={28} />
@@ -75,7 +74,7 @@ export default function LeaderboardTable() {
       </div>
 
       {/* Leaderboard Table */}
-      <div className="frosted-card rounded-2xl border border-border overflow-hidden">
+      <div className="bg-[var(--sage-surface)] rounded-2xl border border-[var(--sage-border)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-surface/80 border-b border-border text-xs font-mono uppercase tracking-wider text-text-muted">

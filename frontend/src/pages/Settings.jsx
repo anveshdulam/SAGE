@@ -42,19 +42,19 @@ export default function Settings() {
         <div className="w-full md:w-64 flex flex-col gap-2">
           <button 
             onClick={() => setActiveTab('account')}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'account' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'account' ? 'bg-[var(--sage-surface)] text-[var(--sage-primary)] border border-[var(--sage-border)]' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
           >
             <User size={18} /> Account
           </button>
           <button 
             onClick={() => setActiveTab('preferences')}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'preferences' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'preferences' ? 'bg-[var(--sage-surface)] text-[var(--sage-primary)] border border-[var(--sage-border)]' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
           >
             <Palette size={18} /> Preferences
           </button>
           <button 
             onClick={() => setActiveTab('data')}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'data' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
+            className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${activeTab === 'data' ? 'bg-[var(--sage-surface)] text-[var(--sage-primary)] border border-[var(--sage-border)]' : 'text-text-muted hover:bg-surface hover:text-white border border-transparent'}`}
           >
             <Database size={18} /> Data Management
           </button>
