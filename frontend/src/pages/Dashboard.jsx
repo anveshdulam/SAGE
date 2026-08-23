@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pencil, Trash2, Check, X, Plus, Search, BookOpen, Sparkles, Dumbbell, Clock } from 'lucide-react'
+import { Pencil, Trash2, Check, X, Plus, Search, BookOpen, Sparkles, Dumbbell, Clock, ChevronRight } from 'lucide-react'
 import UploadModal from '../components/Upload/UploadModal'
 import GamificationBanner from '../components/Gamification/GamificationBanner'
 import WeaknessWorkoutModal from '../components/Gamification/WeaknessWorkoutModal'
