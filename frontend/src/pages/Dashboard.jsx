@@ -324,10 +324,11 @@ export default function Dashboard() {
           >
             <Link 
               to={`/notebooks/${nb.id}`} 
-              className="block h-full bg-[var(--sage-surface)] rounded-2xl border border-[var(--sage-border)] overflow-hidden flex flex-col group transition-all duration-300 hover:border-[var(--sage-border-hover)] hover:bg-[var(--sage-surface-hover)]"
+              className="block h-full sage-card rounded-2xl overflow-hidden flex flex-col group"
             >
               {/* PDF Preview Top Banner */}
               <div className="h-44 w-full bg-[var(--sage-surface-elevated)] border-b border-[var(--sage-border)] relative overflow-hidden flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--sage-bg-secondary)] to-transparent opacity-80 z-10 pointer-events-none"></div>
                 {nb.pdf_url ? (
                   <div className="absolute -top-10 scale-90 pointer-events-none opacity-50 group-hover:opacity-75 transition-opacity duration-300">
                     <Document file={nb.pdf_url} loading={<Skeleton type="block" className="w-[300px] h-[350px]" />}>
@@ -342,7 +343,7 @@ export default function Dashboard() {
                 )}
                 
                 {/* Floating Tag */}
-                <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-[var(--sage-surface)] border border-[var(--sage-border)] text-[11px] font-mono text-[var(--sage-text-muted)]">
+                <div className="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-lg bg-[var(--sage-primary-soft)]/50 border border-[var(--sage-primary-soft)] text-[10px] font-mono font-semibold text-[var(--sage-primary)] uppercase tracking-wider backdrop-blur-md shadow-sm">
                   PDF Active
                 </div>
               </div>
@@ -367,7 +368,7 @@ export default function Dashboard() {
                   </div>
                 ) : (
                   <div className="flex justify-between items-start z-10">
-                    <h3 className="text-base font-bold font-display text-text-primary truncate flex-1 group-hover:text-primary transition-colors" title={nb.title}>
+                    <h3 className="text-lg font-semibold font-display text-white truncate flex-1 group-hover:text-[var(--sage-primary)] transition-colors" title={nb.title}>
                       {nb.title}
                     </h3>
                     <div className="ml-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -389,13 +390,13 @@ export default function Dashboard() {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-xs text-text-muted mt-4 pt-3 border-t border-border/50 font-mono">
-                  <span className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-[var(--sage-border)] font-mono">
+                  <span className="flex items-center gap-1.5 text-[11px] text-[var(--sage-text-muted)] uppercase tracking-wider font-semibold">
                     <Clock size={12} />
                     {new Date(nb.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                   </span>
-                  <span className="text-primary font-sans font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                    Open AI Chat →
+                  <span className="text-[var(--sage-primary)] font-sans font-medium text-sm inline-flex items-center gap-1.5 transition-all group-hover:gap-2">
+                    Open AI Chat <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0" />
                   </span>
                 </div>
               </div>
