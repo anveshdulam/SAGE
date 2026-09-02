@@ -18,7 +18,7 @@ export default function Progress() {
     
     const fetchAnalytics = async () => {
       try {
-        const response = await fetch(`http://localhost:8000/api/progress/analytics/${user.id}`);
+        const response = await fetch(`/api/progress/analytics/${user.id}`);
         if (!response.ok) throw new Error("Failed to fetch analytics");
         const json = await response.json();
         setData(json);

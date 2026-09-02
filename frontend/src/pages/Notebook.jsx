@@ -352,7 +352,7 @@ export default function Notebook() {
     setMessages(prev => [...prev, assistantMessage])
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/chat/', {
+      const response = await fetch('/api/chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
