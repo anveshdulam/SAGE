@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Pencil, Trash2, Check, X, Plus, Search, BookOpen, Sparkles, Dumbbell, Clock } from 'lucide-react'
+import { Pencil, Trash2, Check, X, Plus, Search, BookOpen, Sparkles, Dumbbell, Clock, ChevronRight } from 'lucide-react'
 import UploadModal from '../components/Upload/UploadModal'
 import GamificationBanner from '../components/Gamification/GamificationBanner'
 import WeaknessWorkoutModal from '../components/Gamification/WeaknessWorkoutModal'
@@ -265,15 +265,13 @@ export default function Dashboard() {
             </motion.button>
           )}
 
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+          <button
             onClick={() => setShowUploadModal(true)}
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-lg shadow-primary/25 transition-all cursor-pointer"
+            className="btn-primary flex-1 sm:flex-initial"
           >
             <Plus size={18} />
             <span>New Notebook</span>
-          </motion.button>
+          </button>
         </div>
       </div>
 
@@ -326,26 +324,26 @@ export default function Dashboard() {
           >
             <Link 
               to={`/notebooks/${nb.id}`} 
-              className="block h-full frosted-card rounded-2xl border border-border overflow-hidden flex flex-col group transition-all duration-300 hover:border-primary/40 hover:shadow-xl"
+              className="block h-full sage-card rounded-2xl overflow-hidden flex flex-col group"
             >
               {/* PDF Preview Top Banner */}
-              <div className="h-44 w-full bg-surface/50 border-b border-border relative overflow-hidden flex items-center justify-center">
+              <div className="h-44 w-full bg-[var(--sage-surface-elevated)] border-b border-[var(--sage-border)] relative overflow-hidden flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--sage-bg-secondary)] to-transparent opacity-80 z-10 pointer-events-none"></div>
                 {nb.pdf_url ? (
-                  <div className="absolute -top-10 scale-90 pointer-events-none opacity-75 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute -top-10 scale-90 pointer-events-none opacity-50 group-hover:opacity-75 transition-opacity duration-300">
                     <Document file={nb.pdf_url} loading={<Skeleton type="block" className="w-[300px] h-[350px]" />}>
                       <Page pageNumber={1} width={320} renderTextLayer={false} renderAnnotationLayer={false} />
                     </Document>
                   </div>
                 ) : (
-                  <div className="text-text-muted flex flex-col items-center gap-2">
+                  <div className="text-[var(--sage-text-muted)] flex flex-col items-center gap-2">
                     <BookOpen size={36} className="opacity-30" />
                     <span className="text-xs font-mono opacity-50">Empty Notebook</span>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent opacity-80 pointer-events-none" />
                 
                 {/* Floating Tag */}
-                <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-surface/90 backdrop-blur-sm border border-border text-[11px] font-mono text-text-muted">
+                <div className="absolute top-3 right-3 z-20 px-2.5 py-1.5 rounded-lg bg-[var(--sage-primary-soft)]/50 border border-[var(--sage-primary-soft)] text-[10px] font-mono font-semibold text-[var(--sage-primary)] uppercase tracking-wider backdrop-blur-md shadow-sm">
                   PDF Active
                 </div>
               </div>
@@ -370,7 +368,7 @@ export default function Dashboard() {
                   </div>
                 ) : (
                   <div className="flex justify-between items-start z-10">
-                    <h3 className="text-base font-bold font-display text-text-primary truncate flex-1 group-hover:text-primary transition-colors" title={nb.title}>
+                    <h3 className="text-lg font-semibold font-display text-white truncate flex-1 group-hover:text-[var(--sage-primary)] transition-colors" title={nb.title}>
                       {nb.title}
                     </h3>
                     <div className="ml-2 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -392,13 +390,13 @@ export default function Dashboard() {
                   </div>
                 )}
 
-                <div className="flex items-center justify-between text-xs text-text-muted mt-4 pt-3 border-t border-border/50 font-mono">
-                  <span className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between mt-4 pt-4 border-t border-[var(--sage-border)] font-mono">
+                  <span className="flex items-center gap-1.5 text-[11px] text-[var(--sage-text-muted)] uppercase tracking-wider font-semibold">
                     <Clock size={12} />
                     {new Date(nb.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                   </span>
-                  <span className="text-primary font-sans font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                    Open AI Chat →
+                  <span className="text-[var(--sage-primary)] font-sans font-medium text-sm inline-flex items-center gap-1.5 transition-all group-hover:gap-2">
+                    Open AI Chat <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-10px] group-hover:translate-x-0" />
                   </span>
                 </div>
               </div>
@@ -408,23 +406,21 @@ export default function Dashboard() {
 
         {/* Empty State */}
         {notebooks.length === 0 && !loading && (
-          <div className="col-span-full py-16 px-6 frosted-card rounded-3xl border border-dashed border-border flex flex-col items-center justify-center text-center">
-            <div className="p-4 rounded-2xl bg-primary/10 text-primary mb-4 border border-primary/20">
-              <Sparkles size={36} />
+          <div className="col-span-full py-20 px-6 bg-[var(--sage-surface)] rounded-3xl border border-[var(--sage-border)] flex flex-col items-center justify-center text-center">
+            <div className="mb-6">
+              <BookOpen size={48} className="text-[var(--sage-text-muted)] opacity-50" />
             </div>
-            <h3 className="text-xl font-bold font-display text-text-primary mb-2">No Notebooks Created Yet</h3>
-            <p className="text-sm text-text-muted max-w-md mb-6">
-              Transform your textbooks, PDF notes, or lecture transcripts into your personal AI tutor in seconds.
+            <h3 className="text-2xl font-semibold text-[var(--sage-text-primary)] mb-3">No notebooks yet</h3>
+            <p className="text-base text-[var(--sage-text-secondary)] max-w-md mb-8">
+              Upload your syllabus or textbook to create your first intelligent notebook.
             </p>
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
+            <button
               onClick={() => setShowUploadModal(true)}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-lg shadow-primary/25 transition-all cursor-pointer"
+              className="btn-primary"
             >
               <Plus size={18} />
-              <span>Upload Your First PDF</span>
-            </motion.button>
+              <span>Create Notebook</span>
+            </button>
           </div>
         )}
 

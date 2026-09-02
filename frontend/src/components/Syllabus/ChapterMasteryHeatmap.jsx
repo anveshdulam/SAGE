@@ -44,13 +44,13 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
   const getDifficultyBadge = (diff) => {
     switch (diff?.toLowerCase()) {
       case 'fundamental':
-        return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">🟢 Fundamental</span>
+        return <span className="text-xs font-semibold text-[var(--sage-text-muted)]">🟢 Fundamental</span>
       case 'intermediate':
         return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">🟡 Intermediate</span>
       case 'advanced':
         return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">🔴 Advanced</span>
       default:
-        return <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">📘 Core Module</span>
+        return <span className="text-xs font-semibold text-[var(--sage-text-muted)]">📘 Core Module</span>
     }
   }
 
@@ -63,7 +63,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-slate-400">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4" />
+        <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-sm font-medium">Decomposing document into full-syllabus mastery modules...</p>
       </div>
     )
@@ -72,7 +72,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
   if (!syllabus || !syllabus.modules || syllabus.modules.length === 0) {
     return (
       <div className="p-8 text-center text-slate-400">
-        <BookOpen className="w-12 h-12 mx-auto mb-3 opacity-40 text-indigo-400" />
+        <BookOpen className="w-12 h-12 mx-auto mb-3 opacity-40 text-emerald-400" />
         <p className="font-semibold text-slate-300">No Syllabus Modules Extracted Yet</p>
         <p className="text-xs text-slate-500 mt-1">Upload a PDF or Markdown notes to auto-generate a comprehensive chapter breakdown.</p>
       </div>
@@ -87,16 +87,16 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
     <div className="w-full max-w-5xl mx-auto p-4 md:p-6 space-y-6">
       
       {/* Header Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-950/40 via-purple-950/30 to-slate-900/60 border border-indigo-500/20 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-teal-950/30 to-slate-900/60 border border-emerald-500/20 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-indigo-400 text-xs font-bold uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1">
             <Sparkles size={14} /> Full-Knowledge Mastery Engine
           </div>
           <h2 className="text-xl font-bold text-white flex items-center gap-2">
             {syllabus.title || 'Document Syllabus'}
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Total Pages: <span className="text-indigo-300 font-semibold">{syllabus.total_pages || 1}</span> • Modules: <span className="text-indigo-300 font-semibold">{syllabus.modules.length}</span> • Complete Academic Coverage
+            Total Pages: <span className="text-emerald-300 font-semibold">{syllabus.total_pages || 1}</span> • Modules: <span className="text-emerald-300 font-semibold">{syllabus.modules.length}</span> • Complete Academic Coverage
           </p>
         </div>
 
@@ -104,12 +104,12 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
         <div className="flex items-center gap-4 bg-slate-900/80 px-4 py-3 rounded-xl border border-slate-800">
           <div className="text-right">
             <p className="text-[11px] uppercase font-bold text-slate-400">Exam Readiness</p>
-            <p className="text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-300">
+            <p className="text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
               {avgMastery}% Mastered
             </p>
           </div>
-          <div className="w-12 h-12 rounded-full border-4 border-indigo-500/30 flex items-center justify-center relative">
-            <Award className="w-6 h-6 text-indigo-400" />
+          <div className="w-12 h-12 rounded-full border-4 border-emerald-500/30 flex items-center justify-center relative">
+            <Award className="w-6 h-6 text-emerald-400" />
           </div>
         </div>
       </div>
@@ -128,7 +128,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
               transition={{ delay: idx * 0.05 }}
               className={`rounded-xl border transition-all duration-200 overflow-hidden ${
                 isExpanded 
-                  ? 'bg-slate-900/90 border-indigo-500/40 shadow-lg shadow-indigo-950/30' 
+                  ? 'bg-slate-900/90 border-emerald-500/40 shadow-lg shadow-emerald-950/30' 
                   : 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
               }`}
             >
@@ -138,7 +138,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
                 className="p-4 flex items-center justify-between cursor-pointer select-none"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--sage-surface-hover)] border border-[var(--sage-border)] text-[var(--sage-primary)] flex items-center justify-center font-bold text-xs shrink-0">
                     {idx + 1}
                   </div>
                   <div className="min-w-0">
@@ -184,7 +184,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
                       
                       {/* Key Concepts */}
                       <div className="p-3.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                        <p className="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                        <p className="text-xs font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5 mb-2">
                           <Target size={13} /> Key Concepts & Formulas
                         </p>
                         <div className="flex flex-wrap gap-1.5">
@@ -198,7 +198,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
 
                       {/* Learning Objectives */}
                       <div className="p-3.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                        <p className="text-xs font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                        <p className="text-xs font-bold text-teal-300 uppercase tracking-wider flex items-center gap-1.5 mb-2">
                           <CheckCircle2 size={13} /> Learning Objectives
                         </p>
                         <ul className="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
@@ -222,7 +222,7 @@ export default function ChapterMasteryHeatmap({ notebookId, onSelectModule, onSt
                             if (onStartQuiz) onStartQuiz(mod)
                             toast.success(`Loaded active recall drill for ${mod.title}`)
                           }}
-                          className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                          className="px-3 py-1.5 text-xs font-semibold rounded-lg btn-primary flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                         >
                           <Brain size={14} /> Drill Module Flashcards
                         </button>

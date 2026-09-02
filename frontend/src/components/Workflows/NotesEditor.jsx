@@ -12,7 +12,9 @@ export default function NotesEditor({ notebookId }) {
     // Fetch initial notes
     const fetchNotes = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/notebooks/${notebookId}`);
+        const res = await fetch(`/api/notebooks/${notebookId}`, {
+          cache: 'no-store'
+        });
         if (res.ok) {
           const data = await res.json();
           setNotes(data.notebook.notes || "");
@@ -30,7 +32,7 @@ export default function NotesEditor({ notebookId }) {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await fetch(`http://localhost:8000/api/notebooks/${notebookId}/notes`, {
+      const res = await fetch(`/api/notebooks/${notebookId}/notes`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'

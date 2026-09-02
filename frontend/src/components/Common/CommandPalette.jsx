@@ -96,13 +96,13 @@ export default function CommandPalette() {
                 onClick={() => handleExecute(cmd.path)}
                 onMouseEnter={() => setSelectedIndex(i)}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-colors ${
-                  i === selectedIndex ? 'bg-indigo-600/20 text-indigo-400' : 'text-slate-300 hover:bg-slate-800'
+                  i === selectedIndex ? 'bg-emerald-600/20 text-emerald-400' : 'text-slate-300 hover:bg-slate-800'
                 }`}
               >
-                <cmd.icon size={18} className={i === selectedIndex ? 'text-indigo-400' : 'text-slate-500'} />
+                <cmd.icon size={18} className={i === selectedIndex ? 'text-emerald-400' : 'text-slate-500'} />
                 <span className="font-medium">{cmd.name}</span>
                 {i === selectedIndex && (
-                  <span className="ml-auto text-xs text-indigo-500/70">Press Enter</span>
+                  <span className="ml-auto text-xs text-emerald-500/70">Press Enter</span>
                 )}
               </div>
             ))

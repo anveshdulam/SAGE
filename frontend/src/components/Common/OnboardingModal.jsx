@@ -9,8 +9,8 @@ export default function OnboardingModal({ onClose }) {
     {
       title: "Welcome to SAGE",
       desc: "Your intelligent study assistant. Let's take a quick tour of what you can do.",
-      icon: <Sparkles className="w-12 h-12 text-indigo-400 mb-4" />,
-      color: "from-indigo-500/20 to-purple-500/20"
+      icon: <Sparkles className="w-12 h-12 text-emerald-400 mb-4" />,
+      color: "from-emerald-500/20 to-teal-500/20"
     },
     {
       title: "Interactive Chat & Notes",
@@ -72,7 +72,7 @@ export default function OnboardingModal({ onClose }) {
             {steps.map((_, i) => (
               <div 
                 key={i} 
-                className={`w-2 h-2 rounded-full transition-colors duration-300 ${i === step ? 'bg-indigo-500' : 'bg-slate-700'}`}
+                className={`w-2 h-2 rounded-full transition-colors duration-300 ${i === step ? 'bg-emerald-500' : 'bg-slate-700'}`}
               ></div>
             ))}
           </div>

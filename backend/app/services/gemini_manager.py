@@ -1,3 +1,4 @@
+from app.core.config import settings
 import os
 import threading
 from typing import Optional
@@ -23,7 +24,7 @@ class GeminiClientManager:
         self.keys = []
         
         # Load primary key
-        primary = os.environ.get("gemini_api_key") or os.environ.get("GEMINI_API_KEY")
+        primary = os.environ.get("gemini_api_key") or settings.GEMINI_API_KEY
         if primary:
             self.keys.append(primary)
             

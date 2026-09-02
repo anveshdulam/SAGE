@@ -352,11 +352,12 @@ export default function Notebook() {
     setMessages(prev => [...prev, assistantMessage])
 
     try {
-      const response = await fetch(`/api/notebooks/${id}/chat`, {
+      const response = await fetch('/api/chat/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           message: input, 
+          notebook_id: id,
           socratic_mode: socraticMode,
           history: messages.slice(-6).map(m => ({ role: m.role, content: m.content }))
         })
@@ -367,6 +368,13 @@ export default function Notebook() {
       const reader = response.body.getReader()
       const decoder = new TextDecoder('utf-8')
       let buffer = ''
+      
+      setMessages(prev => {
+        const newMsgs = [...prev]
+        const lastIndex = newMsgs.length - 1
+        newMsgs[lastIndex] = { ...newMsgs[lastIndex], statuses: ["Connecting..."] }
+        return newMsgs
+      })
 
       while (true) {
         const { value, done } = await reader.read()
@@ -386,24 +394,31 @@ export default function Notebook() {
             
             try {
               const data = JSON.parse(dataStr)
-              if (data.type === 'citations') {
+              if (data.type === 'status') {
                 setMessages(prev => {
                   const newMsgs = [...prev]
                   const lastIndex = newMsgs.length - 1
-                  newMsgs[lastIndex] = { ...newMsgs[lastIndex], citations: data.citations }
+                  const currentStatuses = newMsgs[lastIndex].statuses || []
+                  newMsgs[lastIndex] = { ...newMsgs[lastIndex], statuses: [...currentStatuses, data.content] }
+                  return newMsgs
+                })
+              } else if (data.type === 'citations') {
+                setMessages(prev => {
+                  const newMsgs = [...prev]
+                  const lastIndex = newMsgs.length - 1
+                  newMsgs[newMsgs.length - 1].citations = data.citations
                   return newMsgs
                 })
               } else if (data.type === 'text') {
                 const textChunk = data.content.replace(/\\n/g, '\n')
                 setMessages(prev => {
                   const newMsgs = [...prev]
-                  const lastIndex = newMsgs.length - 1
-                  newMsgs[lastIndex] = { ...newMsgs[lastIndex], content: newMsgs[lastIndex].content + textChunk }
+                  newMsgs[newMsgs.length - 1].content += textChunk
                   return newMsgs
                 })
               } else if (data.type === 'error') {
                 console.error("Server Error:", data.content)
-                toast.error('Server error while generating response.')
+                toast.error('Server error: ' + data.content)
                 setIsTyping(false)
               }
             } catch (err) {
@@ -494,7 +509,7 @@ export default function Notebook() {
           >
             <div className="p-4 flex justify-between items-center border-b border-border">
               <h3 className="text-sm font-semibold text-text-primary flex items-center gap-2">
-                <FileText size={16} className="text-indigo-400" /> 
+                <FileText size={16} className="text-emerald-400" /> 
                 {selectedSource?.filename ? (
                   <span className="truncate max-w-[180px]">{selectedSource.filename}</span>
                 ) : (
@@ -580,10 +595,10 @@ export default function Notebook() {
                       key={src.id}
                       onClick={() => loadSourceContent(src)}
                       className={`flex items-center gap-2 text-xs py-1 px-2 rounded-lg transition-colors text-left w-full cursor-pointer ${
-                        selectedSource?.id === src.id ? 'bg-indigo-500/20 text-indigo-300 font-medium' : 'text-text-muted hover:text-slate-200 hover:bg-surface/50'
+                        selectedSource?.id === src.id ? 'bg-[var(--sage-surface-hover)] text-[var(--sage-primary)] font-medium border border-[var(--sage-border)]' : 'text-[var(--sage-text-muted)] hover:text-white hover:bg-[var(--sage-surface)]'
                       }`}
                     >
-                      <FileText size={12} className="text-indigo-400 shrink-0" />
+                      <FileText size={12} className="text-emerald-400 shrink-0" />
                       <span className="truncate">{src.filename}</span>
                     </button>
                   ))}
@@ -641,7 +656,29 @@ export default function Notebook() {
                         <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
                           {msg.content}
                         </ReactMarkdown>
-                        {msg.role === 'assistant' && msg.content === '' && isTyping && i === messages.length - 1 && (
+                        {msg.statuses && msg.statuses.length > 0 && (
+                          <div className="mb-4 text-xs font-mono bg-surface/50 p-3 rounded-lg border border-border/50">
+                            <div className="flex items-center gap-2 text-text-muted mb-2 font-sans font-semibold uppercase tracking-wider">
+                              <Sparkles size={12} className="text-emerald-400" />
+                              <span>Thought Process</span>
+                            </div>
+                            <ul className="flex flex-col gap-1 text-text-muted">
+                              {msg.statuses.map((status, idx) => (
+                                <li key={idx} className="flex items-center gap-2">
+                                  {idx === msg.statuses.length - 1 && isTyping && msg.content === '' ? (
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--sage-primary)] animate-pulse" />
+                                  ) : (
+                                    <span className="w-1 h-1 rounded-full bg-border" />
+                                  )}
+                                  <span className={idx === msg.statuses.length - 1 && isTyping && msg.content === '' ? "text-[var(--sage-primary)] font-medium" : ""}>
+                                    {status}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {msg.role === 'assistant' && msg.content === '' && isTyping && (!msg.statuses || msg.statuses.length === 0) && i === messages.length - 1 && (
                           <span style={{ display: 'inline-flex', gap: '0.25rem', marginTop: '0.5rem' }}>
                             <span style={{ width: 6, height: 6, background: 'var(--text-muted)', borderRadius: '50%', animation: 'pulse 1s infinite' }}></span>
                             <span style={{ width: 6, height: 6, background: 'var(--text-muted)', borderRadius: '50%', animation: 'pulse 1s infinite 0.2s' }}></span>
@@ -737,10 +774,10 @@ export default function Notebook() {
                 {summary && !isGeneratingSummary && (
                   <div className="tool-card animate-fade-in mt-4 relative group">
                     <div className="flex justify-end gap-2 mb-4">
-                      <button onClick={handleCopySummary} className="p-2 bg-surface/80 hover:bg-indigo-500/20 text-text-primary hover:text-indigo-400 rounded-lg transition-colors border border-border/50 hover:border-indigo-500/50 backdrop-blur-sm" aria-label="Copy to clipboard">
+                      <button onClick={handleCopySummary} className="p-2 bg-[var(--sage-surface)] hover:bg-[var(--sage-surface-hover)] text-[var(--sage-text-primary)] hover:text-[var(--sage-primary)] rounded-lg transition-colors border border-[var(--sage-border)]" aria-label="Copy to clipboard">
                         <Copy size={18} />
                       </button>
-                      <button onClick={handleDownloadSummary} className="p-2 bg-surface/80 hover:bg-emerald-500/20 text-text-primary hover:text-emerald-400 rounded-lg transition-colors border border-border/50 hover:border-emerald-500/50 backdrop-blur-sm" aria-label="Download as PDF">
+                      <button onClick={handleDownloadSummary} className="p-2 bg-[var(--sage-surface)] hover:bg-[var(--sage-surface-hover)] text-[var(--sage-text-primary)] hover:text-[var(--sage-primary)] rounded-lg transition-colors border border-[var(--sage-border)]" aria-label="Download as PDF">
                         <DownloadIcon size={18} />
                       </button>
                     </div>
@@ -1033,7 +1070,7 @@ export default function Notebook() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-xl transition-colors duration-200 group shrink-0 ${isActive ? 'text-indigo-400' : 'text-text-muted hover:text-slate-200 hover:bg-surface'}`}
+                className={`relative flex items-center justify-center h-10 w-10 md:h-12 md:w-12 rounded-xl transition-colors duration-200 group shrink-0 ${isActive ? 'text-emerald-400' : 'text-text-muted hover:text-slate-200 hover:bg-surface'}`}
                 role="tab"
                 aria-selected={isActive}
                 aria-label={tab.label}
@@ -1041,7 +1078,7 @@ export default function Notebook() {
                 {isActive && (
                   <motion.div 
                     layoutId="activeDockIndicator"
-                    className="absolute inset-0 bg-indigo-500/10 border border-indigo-500/20 rounded-xl"
+                    className="absolute inset-0 bg-emerald-500/10 border border-emerald-500/20 rounded-xl"
                     transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                   />
                 )}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Tldraw } from 'tldraw';
 import 'tldraw/tldraw.css';
 import Tesseract from 'tesseract.js';
-import { ScanText, Loader2, CheckCircle2 } from 'lucide-react';
+import { ScanText, Loader2, CheckCircle2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useParams } from 'react-router-dom';
 
@@ -10,16 +10,17 @@ export default function WhiteboardCanvas() {
   const { id } = useParams();
   const [editor, setEditor] = useState(null);
   const [processing, setProcessing] = useState(false);
+  const [extractedText, setExtractedText] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleProcessNotes = async () => {
     if (!editor) return;
     setProcessing(true);
-    setResult(null);
     try {
       // Get all shape IDs in the current page
       const shapeIds = Array.from(editor.getCurrentPageShapeIds());
       if (shapeIds.length === 0) {
-         setResult("Canvas is empty. Draw something first!");
+         toast.error("Canvas is empty. Draw something first!");
          setProcessing(false);
          return;
       }
@@ -27,7 +28,7 @@ export default function WhiteboardCanvas() {
       // Get SVG string
       const resultData = await editor.getSvgString(shapeIds, { padding: 10, background: true });
       if (!resultData || !resultData.svg) {
-         setResult("Error generating image.");
+         toast.error("Error generating image.");
          setProcessing(false);
          return;
       }
@@ -60,21 +61,35 @@ export default function WhiteboardCanvas() {
         return;
       }
 
-      // Send to backend to store as a chunk for this notebook
-      const res = await fetch(`/api/notebooks/${id}/ocr-chunk`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text })
-      });
-      
-      if (!res.ok) throw new Error("Failed to save OCR text to notebook");
-      
-      toast.success("Notes processed and added to the Study Notes tab!");
+      setExtractedText(text);
+      toast.success("Notes processed! Review and save them.");
     } catch (err) {
       console.error(err);
       toast.error("Error processing notes.");
     } finally {
       setProcessing(false);
+    }
+  };
+
+  const handleSaveNotes = async () => {
+    if (!extractedText.trim()) return;
+    setIsSaving(true);
+    try {
+      const res = await fetch(`/api/notebooks/${id}/ocr-chunk`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: extractedText })
+      });
+      
+      if (!res.ok) throw new Error("Failed to save OCR text to notebook");
+      
+      toast.success("Notes successfully added to your Notebook!");
+      setExtractedText(""); // close panel on success
+    } catch (err) {
+      console.error(err);
+      toast.error("Error saving notes.");
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -93,6 +108,40 @@ export default function WhiteboardCanvas() {
           {processing ? 'Processing OCR...' : 'Process Notes (OCR)'}
         </button>
       </div>
+
+      {extractedText && (
+        <div className="absolute right-4 top-16 w-80 bg-surface/95 backdrop-blur-md border border-border rounded-xl shadow-[0_4px_30px_rgba(0,0,0,0.3)] p-4 z-[1000] flex flex-col gap-3 animate-fade-in">
+          <div className="flex items-center justify-between">
+            <h3 className="font-semibold text-text-primary text-sm flex items-center gap-2">
+              <ScanText size={16} className="text-primary" /> Extracted Notes
+            </h3>
+            <button 
+              onClick={() => setExtractedText("")} 
+              className="text-text-muted hover:text-text-primary p-1 rounded-md hover:bg-bg/50 transition-colors"
+            >
+              <X size={16} />
+            </button>
+          </div>
+          
+          <p className="text-xs text-text-muted">Review and edit your extracted text before saving.</p>
+          
+          <textarea 
+            value={extractedText}
+            onChange={(e) => setExtractedText(e.target.value)}
+            className="w-full h-48 bg-bg border border-border rounded-lg p-3 text-sm text-text-primary focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 resize-none custom-scrollbar"
+            placeholder="Edit extracted notes..."
+          />
+          
+          <button 
+            onClick={handleSaveNotes}
+            disabled={isSaving}
+            className="btn-primary w-full justify-center mt-1"
+          >
+            {isSaving ? <Loader2 size={16} className="spinner" /> : <CheckCircle2 size={16} />}
+            {isSaving ? 'Saving...' : 'Save to Notebook'}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

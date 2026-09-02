@@ -132,7 +132,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }) {
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="frosted-card w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-border shadow-2xl relative overflow-hidden"
+        className="bg-[var(--sage-surface)] w-full max-w-xl p-6 sm:p-8 rounded-3xl border border-[var(--sage-border)] shadow-xl relative overflow-hidden"
       >
         {/* Ambient Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-primary/20 blur-[60px] pointer-events-none rounded-full" />
@@ -252,7 +252,7 @@ export default function UploadModal({ isOpen, onClose, onUploadSuccess }) {
             <div className="py-10 flex flex-col items-center text-center">
               <div className="relative mb-4">
                 <Loader2 size={48} className="animate-spin text-primary" />
-                <Sparkles size={18} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-cyan-400" />
+                <Sparkles size={18} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-teal-400" />
               </div>
               <h3 className="text-lg font-bold text-text-primary mb-1">Vectorizing Knowledge Base...</h3>
               <p className="text-xs text-text-muted max-w-sm">

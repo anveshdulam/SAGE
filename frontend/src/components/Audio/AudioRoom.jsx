@@ -59,7 +59,7 @@ export default function AudioRoom({ notebookId }) {
       formData.append('audio', audioBlob, 'recording.webm');
       formData.append('is_quiz', isQuizMode);
 
-      const response = await fetch(`http://127.0.0.1:8000/api/notebooks/${notebookId}/audio-tutor`, {
+      const response = await fetch(`/api/notebooks/${notebookId}/audio-tutor`, {
         method: 'POST',
         body: formData,
       });

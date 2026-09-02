@@ -25,48 +25,36 @@ const staggerContainer = {
 const Hero = ({ isSignedIn, navigate }) => {
   return (
     <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 pb-20 px-6 overflow-hidden">
-      {/* Animated Mesh Gradient Background (Superb Design) */}
+      {/* Subtle Grid overlay */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <motion.div 
-          animate={{ scale: [1, 1.1, 1], rotate: [0, 5, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          className="absolute -top-[10%] -left-[10%] w-[60vw] h-[60vw] bg-primary/20 blur-[120px] rounded-full mix-blend-screen opacity-50" 
-        />
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], rotate: [0, -5, 0] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[20%] -right-[10%] w-[50vw] h-[50vw] bg-indigo-500/20 blur-[120px] rounded-full mix-blend-screen opacity-40" 
-        />
-        <div className="absolute inset-0 bg-[#030303]/80 backdrop-blur-[50px] mask-image-radial-gradient"></div>
-        {/* Subtle Grid overlay */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4wMyIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMCAwaDYwdjYwSDBWMHptMzAgMGgwdjYwaDBWMHoiLz48cGF0aCBkPSJNMCAzMGg2MHYwSDB6Ii8+PC9nPjwvc3ZnPg==')] [mask-image:linear-gradient(to_bottom,white,transparent)] z-0" />
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4wMiIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48cGF0aCBkPSJNMCAwaDYwdjYwSDBWMHptMzAgMGgwdjYwaDBWMHoiLz48cGF0aCBkPSJNMCAzMGg2MHYwSDB6Ii8+PC9nPjwvc3ZnPg==')] [mask-image:linear-gradient(to_bottom,white,transparent)] z-0 opacity-30" />
       </div>
 
       <motion.div 
         variants={staggerContainer} initial="hidden" animate="visible"
         className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center"
       >
-        <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/80 text-sm mb-8 backdrop-blur-md">
-          <Sparkles size={16} className="text-primary" />
+        <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--sage-surface)] border border-[var(--sage-border)] text-[var(--sage-text-secondary)] text-sm mb-8">
+          <Sparkles size={16} className="text-[var(--sage-primary)]" />
           <span>SAGE Engine 4.0 is now live</span>
           <ArrowRight size={14} className="ml-1 opacity-50" />
         </motion.div>
 
-        <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter text-white leading-[1.1] mb-6">
-          Master your <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-400 to-cyan-400">coursework.</span><br/>
+        <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-tighter text-[var(--sage-text-primary)] leading-[1.1] mb-6">
+          Master your <span className="text-[var(--sage-primary)]">coursework.</span><br/>
           Zero chaos.
         </motion.h1>
 
-        <motion.p variants={fadeUp} className="text-lg md:text-xl text-white/50 font-light max-w-2xl leading-relaxed mb-10">
+        <motion.p variants={fadeUp} className="text-lg md:text-xl text-[var(--sage-text-secondary)] font-light max-w-2xl leading-relaxed mb-10">
           Upload your syllabus and textbooks. SAGE transforms them into an interactive knowledge engine with precise RAG, audio podcasts, and PvP arenas.
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center gap-4">
-          <button onClick={() => navigate(isSignedIn ? '/dashboard' : '/sign-up')} className="group relative px-8 py-4 bg-white text-black rounded-full font-medium text-base hover:scale-105 transition-all shadow-[0_0_40px_rgba(255,255,255,0.2)] flex items-center gap-2">
+          <button onClick={() => navigate(isSignedIn ? '/dashboard' : '/sign-up')} className="btn-primary text-base px-8 py-4">
             Start Studying Free
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </button>
-          <a href="#features" className="px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full font-medium text-base hover:bg-white/10 transition-colors">
+          <a href="#features" className="btn-secondary text-base px-8 py-4">
             Explore Features
           </a>
         </motion.div>
@@ -145,7 +133,7 @@ const Hero = ({ isSignedIn, navigate }) => {
                    </div>
                    <div className="flex flex-col gap-2">
                      <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
-                        <div className="h-full w-[75%] bg-emerald-400/50 rounded-full"></div>
+                        <div className="h-full w-[75%] bg-[var(--sage-primary)] rounded-full"></div>
                      </div>
                      <div className="text-[10px] text-white/30 font-mono text-right">75% MASTERY</div>
                    </div>
@@ -208,9 +196,8 @@ const BentoGrid = () => {
         {/* Bento Item 1: RAG Engine (Large) */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-          className="md:col-span-2 md:row-span-2 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col relative overflow-hidden group hover:border-white/20 transition-colors"
+          className="md:col-span-2 md:row-span-2 bg-[var(--sage-surface)] rounded-[2rem] border border-[var(--sage-border)] p-8 flex flex-col relative overflow-hidden group hover:border-[var(--sage-border-hover)] transition-colors"
         >
-          <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/10 blur-[100px] rounded-full pointer-events-none group-hover:bg-primary/20 transition-colors duration-700"></div>
           
           <div className="relative z-10 mb-8">
             <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-6">
@@ -232,8 +219,8 @@ const BentoGrid = () => {
               </div>
               <div className="bg-transparent text-white/90 p-4 border border-white/10 rounded-2xl rounded-tl-sm bg-[#111] text-sm leading-relaxed">
                 <span className="block mb-3">Based on your textbook (Page 112), cellular respiration involves three main stages: Glycolysis, the Krebs Cycle, and the Electron Transport Chain.</span>
-                <span className="inline-flex items-center gap-1.5 px-2 py-1 bg-emerald-500/10 text-emerald-400 rounded text-xs font-mono">
-                  <ShieldCheck size={12} /> Verified from Syllabus
+                <span className="inline-flex items-center gap-1.5 px-2 py-1 bg-[var(--sage-surface-hover)] text-[var(--sage-text-muted)] rounded text-xs font-mono">
+                  <ShieldCheck size={12} className="text-[var(--sage-primary)]" /> Verified from Syllabus
                 </span>
               </div>
             </div>
@@ -243,9 +230,8 @@ const BentoGrid = () => {
         {/* Bento Item 2: Audio Podcasts */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }}
-          className="md:col-span-1 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col relative overflow-hidden group hover:border-white/20 transition-colors"
+          className="md:col-span-1 md:row-span-1 bg-[var(--sage-surface)] rounded-[2rem] border border-[var(--sage-border)] p-8 flex flex-col relative overflow-hidden group hover:border-[var(--sage-border-hover)] transition-colors"
         >
-          <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-amber-500/10 to-transparent pointer-events-none group-hover:from-amber-500/20 transition-colors duration-700"></div>
           
           <div className="relative z-10">
             <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-5">
@@ -275,9 +261,8 @@ const BentoGrid = () => {
         {/* Bento Item 3: PvP Arena */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }}
-          className="md:col-span-1 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col relative overflow-hidden group hover:border-white/20 transition-colors"
+          className="md:col-span-1 md:row-span-1 bg-[var(--sage-surface)] rounded-[2rem] border border-[var(--sage-border)] p-8 flex flex-col relative overflow-hidden group hover:border-[var(--sage-border-hover)] transition-colors"
         >
-          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-rose-500/10 via-transparent to-transparent pointer-events-none group-hover:from-rose-500/20 transition-colors duration-700"></div>
           
           <div className="relative z-10">
             <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center mb-5">
@@ -303,13 +288,12 @@ const BentoGrid = () => {
         {/* Bento Item 4: Knowledge Graph */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.3 }}
-          className="md:col-span-3 md:row-span-1 bg-[#0a0a0a] rounded-[2rem] border border-white/10 p-8 flex flex-col md:flex-row items-center gap-12 relative overflow-hidden group hover:border-white/20 transition-colors"
+          className="md:col-span-3 md:row-span-1 bg-[var(--sage-surface)] rounded-[2rem] border border-[var(--sage-border)] p-8 flex flex-col md:flex-row items-center gap-12 relative overflow-hidden group hover:border-[var(--sage-border-hover)] transition-colors"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/5 to-transparent pointer-events-none group-hover:via-cyan-500/10 transition-colors duration-700"></div>
           
           <div className="relative z-10 md:w-1/3">
             <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center mb-6">
-              <Layers size={24} className="text-cyan-400" />
+              <Layers size={24} className="text-teal-400" />
             </div>
             <h3 className="text-2xl font-medium text-white mb-3">Knowledge Graphs</h3>
             <p className="text-white/50 text-base leading-relaxed font-light">
@@ -320,14 +304,14 @@ const BentoGrid = () => {
           <div className="relative z-10 md:w-2/3 h-full min-h-[160px] flex items-center justify-center w-full">
             {/* Mock Graph Network */}
             <div className="relative w-full max-w-sm">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-cyan-500/20"></div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-cyan-500/10 border-dashed animate-[spin_20s_linear_infinite]"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border border-teal-500/20"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-teal-500/10 border-dashed animate-[spin_20s_linear_infinite]"></div>
               
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-2 bg-white text-black text-xs font-medium rounded-full shadow-[0_0_20px_rgba(34,211,238,0.3)] z-20">Central Concept</div>
               
-              <div className="absolute top-0 left-1/4 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node A</div>
-              <div className="absolute bottom-4 right-1/4 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node B</div>
-              <div className="absolute top-1/2 right-0 px-3 py-1.5 bg-[#111] text-cyan-400 text-[10px] font-mono border border-cyan-500/30 rounded-full z-10">Node C</div>
+              <div className="absolute top-0 left-1/4 px-3 py-1.5 bg-[#111] text-teal-400 text-[10px] font-mono border border-teal-500/30 rounded-full z-10">Node A</div>
+              <div className="absolute bottom-4 right-1/4 px-3 py-1.5 bg-[#111] text-teal-400 text-[10px] font-mono border border-teal-500/30 rounded-full z-10">Node B</div>
+              <div className="absolute top-1/2 right-0 px-3 py-1.5 bg-[#111] text-teal-400 text-[10px] font-mono border border-teal-500/30 rounded-full z-10">Node C</div>
               
               {/* Connecting lines (SVG) */}
               <svg className="absolute inset-0 w-full h-full -z-10" style={{ pointerEvents: 'none' }}>
@@ -346,7 +330,7 @@ const BentoGrid = () => {
 
 // --- FOOTER COMPONENT ---
 const Footer = () => (
-  <footer className="border-t border-white/5 bg-[#030303] pt-20 pb-10">
+  <footer className="border-t border-[var(--sage-border)] bg-[var(--sage-bg-secondary)] pt-20 pb-10">
     <div className="max-w-7xl mx-auto px-6">
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-10 mb-16">
         <div className="col-span-2 lg:col-span-2">
@@ -395,7 +379,7 @@ const Footer = () => (
       <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-white/30 text-xs">© 2026 SAGE AI. All rights reserved.</p>
         <div className="flex items-center gap-2 text-xs text-white/30">
-          <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
+          <div className="w-2 h-2 rounded-full bg-[var(--sage-primary)]"></div>
           All systems operational
         </div>
       </div>
@@ -413,10 +397,10 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#030303] text-white overflow-x-hidden font-sans selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-[var(--sage-bg)] text-[var(--sage-text-primary)] overflow-x-hidden font-sans">
       
       {/* Navbar (Premium Minimal) */}
-      <motion.nav initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }} className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-8 py-5 bg-[#030303]/80 backdrop-blur-2xl border-b border-white/5">
+      <motion.nav initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8 }} className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-8 py-5 bg-[var(--sage-topnav)]/90 backdrop-blur-md border-b border-[var(--sage-border)]">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({top:0, behavior:'smooth'})}>
           <Brain size={24} className="text-white" />
           <span className="text-xl font-medium tracking-tight">SAGE</span>

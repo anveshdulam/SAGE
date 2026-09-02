@@ -607,8 +607,8 @@ export default function Arena() {
         <div className="flex flex-col gap-8 animate-fade-in">
           
           {/* Arena Hero Header with User Level Card */}
-          <div className="frosted-card p-8 rounded-3xl border border-primary/30 relative overflow-hidden bg-gradient-to-br from-surface via-surface to-primary/10">
-            <div className="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+          <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] relative overflow-hidden">
+            <div className="absolute -right-10 -bottom-10 opacity-[0.03] pointer-events-none">
               <Swords size={280} />
             </div>
             
@@ -682,8 +682,8 @@ export default function Arena() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
                     isActive 
-                      ? 'bg-primary text-white shadow-lg shadow-primary/25' 
-                      : 'text-text-muted hover:text-text-primary hover:bg-surface'
+                      ? 'bg-[var(--sage-primary)] text-black' 
+                      : 'text-[var(--sage-text-muted)] hover:text-[var(--sage-text-primary)] hover:bg-[var(--sage-surface)]'
                   }`}
                 >
                   <Icon size={16} />
@@ -701,7 +701,7 @@ export default function Arena() {
               {(() => {
                 const levelBot = generateAdaptiveBotForLevel(userLevel)
                 return (
-                  <div className="frosted-card p-6 rounded-3xl border-2 border-primary/40 bg-gradient-to-r from-primary/10 via-surface to-surface flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-primary/5">
+                  <div className="bg-[var(--sage-surface)] p-6 rounded-3xl border-2 border-[var(--sage-primary)]/20 flex flex-col md:flex-row items-center justify-between gap-6 hover:border-[var(--sage-primary)]/40 transition-colors">
                     <div className="flex items-center gap-5">
                       <div className="w-16 h-16 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center text-3xl shadow-inner">
                         {levelBot.avatar}
@@ -761,10 +761,10 @@ export default function Arena() {
                     <motion.div
                       key={bot.id}
                       whileHover={{ scale: 1.02, translateY: -4 }}
-                      className={`frosted-card p-6 rounded-2xl border flex flex-col justify-between transition-all group relative overflow-hidden ${
+                      className={`bg-[var(--sage-surface)] p-6 rounded-2xl flex flex-col justify-between transition-all group relative overflow-hidden border ${
                         isUnlocked 
-                          ? 'border-border hover:border-primary/50' 
-                          : 'border-border/40 opacity-80'
+                          ? 'border-[var(--sage-border)] hover:border-[var(--sage-primary)]/50' 
+                          : 'border-[var(--sage-border)] opacity-50'
                       }`}
                     >
                       {/* Top Bar */}
@@ -809,8 +809,8 @@ export default function Arena() {
                         onClick={() => startAiDuel(bot)}
                         className={`w-full py-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer ${
                           isUnlocked 
-                            ? 'bg-primary hover:bg-primary-hover text-white shadow-md shadow-primary/20' 
-                            : 'bg-surface hover:bg-surface-hover text-text-primary border border-border'
+                            ? 'bg-[var(--sage-primary)] hover:opacity-90 text-black' 
+                            : 'bg-[var(--sage-surface-elevated)] text-[var(--sage-text-muted)]'
                         }`}
                       >
                         {isUnlocked ? (
@@ -835,7 +835,7 @@ export default function Arena() {
 
           {/* TAB 2: RANKED PVP MATCHMAKING */}
           {activeTab === 'pvp_queue' && (
-            <div className="frosted-card p-10 rounded-3xl border border-border flex flex-col items-center text-center max-w-xl mx-auto w-full">
+            <div className="bg-[var(--sage-surface)] p-10 rounded-3xl border border-[var(--sage-border)] flex flex-col items-center text-center max-w-xl mx-auto w-full">
               <div className="p-5 rounded-3xl bg-primary/10 text-primary mb-5 border border-primary/20 animate-pulse">
                 <Radar size={48} />
               </div>
@@ -860,7 +860,7 @@ export default function Arena() {
               </div>
 <button
                 onClick={startPvpMatchmaking}
-                className="px-8 py-3.5 rounded-2xl bg-primary hover:bg-primary-hover text-white font-black text-sm shadow-xl shadow-primary/30 transition-all flex items-center gap-3 cursor-pointer"
+                className="btn-primary flex items-center gap-3"
               >
                 <Zap size={18} />
                 <span>Find Match Now</span>
@@ -872,7 +872,7 @@ export default function Arena() {
           {activeTab === 'custom_room' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto w-full">
               {/* Create Room */}
-              <div className="frosted-card p-8 rounded-3xl border border-border flex flex-col justify-between">
+              <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col justify-between">
                 <div>
                   <div className="p-3 rounded-2xl bg-accent/10 text-accent mb-4 inline-block border border-accent/20">
                     <KeyRound size={28} />
@@ -899,7 +899,7 @@ export default function Arena() {
               </div>
 <button
                   onClick={createCustomRoom}
-                  className="w-full py-3.5 rounded-xl bg-accent hover:bg-accent/90 text-white font-bold text-xs shadow-lg shadow-accent/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="btn-primary w-full flex items-center justify-center gap-2"
                 >
                   <Sparkles size={16} />
                   <span>Generate Room Code</span>
@@ -907,7 +907,7 @@ export default function Arena() {
               </div>
 
               {/* Join Room */}
-              <div className="frosted-card p-8 rounded-3xl border border-border flex flex-col justify-between">
+              <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col justify-between">
                 <div>
                   <div className="p-3 rounded-2xl bg-primary/10 text-primary mb-4 inline-block border border-primary/20">
                     <Users size={28} />
@@ -927,7 +927,7 @@ export default function Arena() {
                 </div>
                 <button
                   onClick={joinCustomRoom}
-                  className="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-xs shadow-lg shadow-primary/20 transition-all cursor-pointer flex items-center justify-center gap-2"
+                  className="btn-primary w-full flex items-center justify-center gap-2"
                 >
                   <Swords size={16} />
                   <span>Enter Room</span>
@@ -946,7 +946,7 @@ export default function Arena() {
 
       {/* --- 2. MATCHMAKING / WAITING SCREEN --- */}
       {matchState === 'matchmaking' && (
-        <div className="frosted-card p-12 rounded-3xl border border-primary/30 max-w-lg mx-auto w-full text-center flex flex-col items-center animate-fade-in">
+        <div className="bg-[var(--sage-surface)] p-12 rounded-3xl border border-[var(--sage-border)] max-w-lg mx-auto w-full text-center flex flex-col items-center animate-fade-in">
           <div className="p-6 rounded-full bg-primary/10 text-primary mb-6 border border-primary/30 animate-pulse">
             <Radar size={56} />
           </div>
@@ -978,7 +978,7 @@ export default function Arena() {
 
       {/* --- 3. MATCH FOUND TRANSITION --- */}
       {matchState === 'match_found' && (
-        <div className="frosted-card p-12 rounded-3xl border border-primary/50 max-w-2xl mx-auto w-full text-center animate-fade-in">
+        <div className="bg-[var(--sage-surface)] p-12 rounded-3xl border border-[var(--sage-primary)]/50 max-w-2xl mx-auto w-full text-center animate-fade-in">
           <div className="text-xs font-mono font-bold uppercase tracking-widest text-primary mb-4">
             MATCH IDENTIFIED • PREPARING ARENA
           </div>
@@ -1037,7 +1037,7 @@ export default function Arena() {
           </AnimatePresence>
 
           {/* Combat HUD Header */}
-          <div className="frosted-card p-5 rounded-2xl border border-border flex flex-col gap-4">
+          <div className="bg-[var(--sage-surface)] p-5 rounded-2xl border border-[var(--sage-border)] flex flex-col gap-4">
             
             {/* Players HP Bars */}
             <div className="grid grid-cols-2 gap-6 items-center">
@@ -1143,7 +1143,7 @@ export default function Arena() {
 
           {/* Question Card */}
           {questions[currentIndex] && (
-            <div className="frosted-card p-8 rounded-3xl border border-border flex flex-col gap-6">
+            <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col gap-6">
               <div className="text-lg font-bold font-display text-text-primary leading-relaxed">
                 {questions[currentIndex].question}
               </div>
@@ -1190,7 +1190,7 @@ export default function Arena() {
 
       {/* --- 5. RESOLVED / BATTLE SUMMARY --- */}
       {matchState === 'resolved' && finalResult && (
-        <div className="frosted-card p-10 rounded-3xl border border-primary/40 max-w-xl mx-auto w-full text-center flex flex-col items-center animate-fade-in">
+        <div className="bg-[var(--sage-surface)] p-10 rounded-3xl border border-[var(--sage-border)] max-w-xl mx-auto w-full text-center flex flex-col items-center animate-fade-in">
           
           <div className="text-6xl mb-4 animate-bounce">
             {finalResult.won ? '🏆' : '💀'}
@@ -1231,7 +1231,7 @@ export default function Arena() {
             </button>
             <button
               onClick={resetToLobby}
-              className="flex-1 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-bold text-xs shadow-lg shadow-primary/20 transition-colors cursor-pointer"
+              className="btn-primary flex-1 py-3"
             >
               Return to Lobby
             </button>

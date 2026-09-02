@@ -49,8 +49,8 @@ flowchart TD
     end
 
     subgraph AIEngines ["AI & LLM Orchestration Layer"]
-        Gemini["Google Gemini 1.5 Pro / Flash"]
-        EmbeddingEngine["Google Text Embeddings (768-dim / 1536-dim)"]
+        Gemini["Google Gemini 3.1 Flash Lite"]
+        EmbeddingEngine["Gemini Embedding 2 (Dense Vectors)"]
         Deepgram["Deepgram Speech-to-Text & Neural Audio Synthesis"]
     end
 
@@ -89,7 +89,7 @@ flowchart TD
 | **Identity, Auth & Multi-Tenancy** | **Clerk** | Multi-factor authentication, secure JWT management, and deterministic UUID5 user generation for strict multi-tenant data isolation. |
 | **Backend Core** | **Python 3.11 + FastAPI** | Native asynchronous concurrency (`async`/`await`), automatic OpenAPI/Swagger documentation, ultra-low latency response times. |
 | **Database & Vector Store** | **Supabase (PostgreSQL + `pgvector`)** | Relational data persistence combined with high-speed vector embeddings and Cosine Similarity Indexing (`ivfflat`). |
-| **LLM & Inference** | **Google Gemini 1.5 Flash / Pro** | High context window (up to 1M tokens), superior reasoning for academic synthesis, low latency generation. |
+| **LLM & Inference** | **Google Gemini 3.1 Flash Lite** | High context window, strict API key rotation support, superior reasoning for academic synthesis, low latency generation. |
 | **Voice & Speech AI** | **Deepgram Aura / Nova-2** | Sub-300ms Speech-to-Text (STT) and multi-speaker studio-grade Text-to-Speech (TTS) synthesis. |
 | **Real-Time Multiplayer** | **FastAPI WebSockets (`/ws/battle`)** | Bidirectional real-time matchmaking, duel synchronization, synchronized countdown timers, and combat arbitration. |
 
@@ -139,7 +139,7 @@ flowchart TD
 
 ---
 
-## 5. Security Architecture & Hardening
+## 5. Security & System Stability Architecture
 
 SAGE implements multi-layered enterprise defensive security to guarantee privacy, reliability, and code execution safety:
 
@@ -170,6 +170,10 @@ graph LR
 7. **Safe Clipboard & Security Headers**:
    - Frontend explicitly sanitizes copied Markdown code.
    - Backend injects `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `X-XSS-Protection: 1; mode=block`, and strict `Referrer-Policy`.
+8. **Uvicorn Multiprocessing Logger Fallback**:
+   - Implements a dual-stream custom application logger (`app.log` + unbuffered `sys.stdout`) to guarantee real-time observability and bypass Windows QuickEdit/Uvicorn child process terminal freezing during extended runtimes.
+9. **RAG Retrieval Fallback Mechanism**:
+   - If the primary Supabase `ivfflat` index RPC returns 0 matches (e.g., due to caching delays on small documents), the retriever automatically falls back to an exact cosine-similarity search executed natively in Python to guarantee context extraction.
 
 ---
 

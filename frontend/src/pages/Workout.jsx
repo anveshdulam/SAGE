@@ -145,8 +145,11 @@ export default function Workout() {
   return (
     <div className="flex flex-col gap-6 max-w-6xl mx-auto pb-16 font-sans">
       
-      {/* Header Card */}
-      <div className="frosted-card p-8 rounded-3xl border border-primary/30 relative overflow-hidden bg-gradient-to-br from-surface via-surface to-accent/10 shadow-xl">
+      {/* Hero Header */}
+      <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] relative overflow-hidden">
+        <div className="absolute -right-10 -bottom-10 opacity-[0.03] pointer-events-none">
+          <Dumbbell size={280} />
+        </div>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-mono font-bold mb-3 border border-accent/20">
@@ -216,12 +219,12 @@ export default function Workout() {
       {activeMode === 'srs' && (
         <div className="flex flex-col gap-6">
           {loading ? (
-            <div className="frosted-card p-12 text-center text-sm font-mono text-text-muted">
+            <div className="bg-[var(--sage-surface)] p-12 text-center text-sm font-mono text-text-muted border border-[var(--sage-border)] rounded-3xl">
               <RefreshCw className="animate-spin inline-block mr-2" size={16} />
               Loading real course flashcards from database...
             </div>
           ) : !hasNotebooks || flashcards.length === 0 ? (
-            <div className="frosted-card p-12 rounded-3xl border border-dashed border-primary/40 text-center flex flex-col items-center gap-4">
+            <div className="bg-[var(--sage-surface)] p-12 rounded-3xl border border-dashed border-[var(--sage-primary)]/40 text-center flex flex-col items-center gap-4">
               <div className="p-4 rounded-2xl bg-primary/10 text-primary border border-primary/20">
                 <BookOpen size={36} />
               </div>
@@ -257,7 +260,7 @@ export default function Workout() {
                 >
                   {/* Front Side */}
                   <div 
-                    className="absolute inset-0 flex flex-col justify-between h-full w-full frosted-card rounded-3xl border border-primary/30 p-8 shadow-2xl hover:border-primary/60 transition-colors"
+                    className="absolute inset-0 flex flex-col justify-between h-full w-full bg-[var(--sage-surface)] rounded-3xl border border-[var(--sage-border)] p-8 shadow-xl"
                     style={{ backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden' }}
                   >
                     <div className="flex items-center justify-between">
@@ -280,7 +283,7 @@ export default function Workout() {
 
                   {/* Back Side */}
                   <div 
-                    className="absolute inset-0 flex flex-col justify-between h-full w-full bg-surface rounded-3xl border border-primary/40 p-8 shadow-2xl"
+                    className="absolute inset-0 flex flex-col justify-between h-full w-full bg-[var(--sage-surface)] rounded-3xl border border-[var(--sage-border)] p-8 shadow-2xl"
                     style={{ 
                       backfaceVisibility: 'hidden', 
                       WebkitBackfaceVisibility: 'hidden',
@@ -332,7 +335,7 @@ export default function Workout() {
 
                   <button 
                     onClick={() => handleSRSResponse('3 days')}
-                    className="p-3.5 rounded-2xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/20 text-xs font-bold transition-all cursor-pointer"
+                    className="p-3.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-bold transition-all cursor-pointer"
                   >
                     <div className="font-extrabold text-sm">Good</div>
                     <div className="text-[10px] opacity-75 font-mono">3 days</div>
@@ -355,7 +358,7 @@ export default function Workout() {
       {/* 2. Weakness Diagnostic Drills */}
       {activeMode === 'weakness' && (
         <div className="flex flex-col gap-6">
-          <div className="frosted-card p-6 rounded-2xl border border-border">
+          <div className="bg-[var(--sage-surface)] p-6 rounded-2xl border border-[var(--sage-border)]">
             <h3 className="text-lg font-bold font-display text-text-primary mb-1">
               Active Neural Weak Spot Diagnostics
             </h3>
@@ -365,7 +368,7 @@ export default function Workout() {
           </div>
 
           {weakSpots.length === 0 ? (
-            <div className="frosted-card p-12 text-center flex flex-col items-center gap-3 rounded-2xl border border-border">
+            <div className="bg-[var(--sage-surface)] p-12 text-center flex flex-col items-center gap-3 rounded-2xl border border-[var(--sage-border)]">
               <CheckCircle2 size={36} className="text-emerald-400" />
               <h4 className="text-lg font-bold text-text-primary">No Weak Spots Detected</h4>
               <p className="text-xs text-text-muted max-w-sm">
@@ -374,10 +377,10 @@ export default function Workout() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {weakSpots.map((spot) => (
+              {weakSpots.map((spot, idx) => (
                 <div 
-                  key={spot.id}
-                  className="frosted-card p-6 rounded-2xl border border-border flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors"
+                  key={idx}
+                  className="bg-[var(--sage-surface)] p-6 rounded-2xl border border-[var(--sage-border)] flex flex-col justify-between gap-4 hover:border-primary/40 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -404,68 +407,70 @@ export default function Workout() {
 
       {/* 3. Feynman Active Recall */}
       {activeMode === 'feynman' && (
-        <div className="frosted-card p-8 rounded-3xl border border-border flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold mb-2">
-                <Brain size={14} /> ELI5 INTUITION CHALLENGE
+        <AnimatePresence>
+          <div className="bg-[var(--sage-surface)] p-8 rounded-3xl border border-[var(--sage-border)] flex flex-col gap-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[var(--sage-border)] pb-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-bold mb-2">
+                  <Brain size={14} /> ELI5 INTUITION CHALLENGE
+                </div>
+                <h3 className="text-xl font-bold font-display text-text-primary">
+                  The Feynman Technique
+                </h3>
+                <p className="text-xs text-text-muted mt-1">
+                  Explain a complex topic in plain, simple terms. SAGE checks for jargon, logical gaps, and intuitive clarity.
+                </p>
               </div>
-              <h3 className="text-xl font-bold font-display text-text-primary">
-                The Feynman Technique
-              </h3>
-              <p className="text-xs text-text-muted mt-1">
-                Explain a complex topic in plain, simple terms. SAGE checks for jargon, logical gaps, and intuitive clarity.
-              </p>
+
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-mono text-text-muted">Topic:</span>
+                <input
+                  type="text"
+                  value={feynmanTopic}
+                  onChange={(e) => setFeynmanTopic(e.target.value)}
+                  className="px-3 py-1.5 rounded-xl bg-surface border border-border text-xs font-bold text-text-primary focus:outline-none focus:border-primary"
+                />
+              </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-text-muted">Topic:</span>
-              <input
-                type="text"
-                value={feynmanTopic}
-                onChange={(e) => setFeynmanTopic(e.target.value)}
-                className="px-3 py-1.5 rounded-xl bg-surface border border-border text-xs font-bold text-text-primary focus:outline-none focus:border-primary"
-              />
+            <textarea
+              rows={6}
+              value={feynmanText}
+              onChange={(e) => setFeynmanText(e.target.value)}
+              placeholder={`Explain ${feynmanTopic} as if you were teaching an intelligent 12-year-old...`}
+              className="w-full p-4 rounded-2xl bg-surface/80 border border-border text-sm text-text-primary focus:outline-none focus:border-primary transition-colors resize-none leading-relaxed"
+            />
+
+            <div className="flex justify-end">
+              <button
+                onClick={handleEvaluateFeynman}
+                disabled={isEvaluating}
+                className="px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              >
+                {isEvaluating ? <RefreshCw className="animate-spin" size={16} /> : <Sparkles size={16} />}
+                <span>{isEvaluating ? 'Evaluating Intuition...' : 'Submit to SAGE Feynman Evaluator'}</span>
+              </button>
             </div>
+
+            {feynmanFeedback && (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="p-6 rounded-2xl bg-primary/10 border border-primary/30 flex flex-col gap-3"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
+                    <CheckCircle2 size={14} /> Evaluation Complete
+                  </span>
+                  <span className="text-sm font-mono font-black text-emerald-400">Score: {feynmanFeedback.score}/100</span>
+                </div>
+                <p className="text-xs text-text-primary"><strong>Strengths:</strong> {feynmanFeedback.strengths}</p>
+                <p className="text-xs text-text-muted"><strong>Areas to Polish:</strong> {feynmanFeedback.gaps}</p>
+                <div className="text-xs font-mono font-bold text-accent mt-1">{feynmanFeedback.suggestion}</div>
+              </motion.div>
+            )}
           </div>
-
-          <textarea
-            rows={6}
-            value={feynmanText}
-            onChange={(e) => setFeynmanText(e.target.value)}
-            placeholder={`Explain ${feynmanTopic} as if you were teaching an intelligent 12-year-old...`}
-            className="w-full p-4 rounded-2xl bg-surface/80 border border-border text-sm text-text-primary focus:outline-none focus:border-primary transition-colors resize-none leading-relaxed"
-          />
-
-          <div className="flex justify-end">
-            <button
-              onClick={handleEvaluateFeynman}
-              disabled={isEvaluating}
-              className="px-6 py-3 rounded-full bg-primary hover:bg-primary-hover text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
-            >
-              {isEvaluating ? <RefreshCw className="animate-spin" size={16} /> : <Sparkles size={16} />}
-              <span>{isEvaluating ? 'Evaluating Intuition...' : 'Submit to SAGE Feynman Evaluator'}</span>
-            </button>
-          </div>
-
-          {feynmanFeedback && (
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="p-6 rounded-2xl bg-primary/10 border border-primary/30 flex flex-col gap-3"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono font-bold text-primary flex items-center gap-1.5">
-                  <CheckCircle2 size={14} /> Evaluation Complete
-                </span>
-                <span className="text-sm font-mono font-black text-emerald-400">Score: {feynmanFeedback.score}/100</span>
-              </div>
-              <p className="text-xs text-text-primary"><strong>Strengths:</strong> {feynmanFeedback.strengths}</p>
-              <p className="text-xs text-text-muted"><strong>Areas to Polish:</strong> {feynmanFeedback.gaps}</p>
-              <div className="text-xs font-mono font-bold text-accent mt-1">{feynmanFeedback.suggestion}</div>
-            </motion.div>
-          )}
-        </div>
+        </AnimatePresence>
       )}
 
     </div>
