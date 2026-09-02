@@ -28,6 +28,9 @@ class NotesUpdate(BaseModel):
 class OCRText(BaseModel):
     text: str
 
+class WhiteboardOCRRequest(BaseModel):
+    image: str
+
 class MessageItem(BaseModel):
     role: str
     content: str

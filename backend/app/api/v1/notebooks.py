@@ -1,6 +1,6 @@
 from app.core.config import settings
 
-from app.schemas.payload import NotebookCreate, NotesUpdate, OCRText, MessageItem
+from app.schemas.payload import NotebookCreate, NotesUpdate, OCRText, MessageItem, WhiteboardOCRRequest
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from supabase import create_client, Client
@@ -264,6 +264,59 @@ async def add_ocr_chunk(notebook_id: str, payload: OCRText):
         return {"message": "OCR text appended to notes successfully"}
     except Exception as e:
         print(f"Error saving OCR chunk: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/{notebook_id}/whiteboard-ocr")
+async def process_whiteboard_ocr(notebook_id: str, payload: WhiteboardOCRRequest):
+    if not supabase:
+        raise HTTPException(status_code=500, detail="Supabase not configured")
+    try:
+        image_data = payload.image
+        if not image_data:
+             raise HTTPException(status_code=400, detail="No image provided")
+             
+        # Extract base64 part
+        if "," in image_data:
+            image_data = image_data.split(",")[1]
+            
+        import base64
+        image_bytes = base64.b64decode(image_data)
+        
+        from app.services.gemini_manager import gemini_manager
+        client = gemini_manager.get_client()
+        if not client:
+             raise HTTPException(status_code=500, detail="Gemini client not initialized")
+             
+        from google.genai import types
+        
+        try:
+            response = client.models.generate_content(
+                model='gemini-3.1-flash-lite',
+                contents=[
+                    "Extract the handwritten text, diagrams, or math from this whiteboard drawing. Output only the plain text interpretation. Do not include markdown formatting or commentary.",
+                    types.Part.from_bytes(data=image_bytes, mime_type='image/png')
+                ]
+            )
+            extracted_text = response.text if response.text else ""
+            return {"text": extracted_text}
+        except Exception as e:
+            # Fallback if key rotation is needed
+            if gemini_manager.rotate_key():
+                client = gemini_manager.get_client()
+                response = client.models.generate_content(
+                    model='gemini-3.1-flash-lite',
+                    contents=[
+                        "Extract the handwritten text, diagrams, or math from this whiteboard drawing. Output only the plain text interpretation. Do not include markdown formatting or commentary.",
+                        types.Part.from_bytes(data=image_bytes, mime_type='image/png')
+                    ]
+                )
+                extracted_text = response.text if response.text else ""
+                return {"text": extracted_text}
+            raise e
+            
+    except Exception as e:
+        print(f"Error processing whiteboard OCR: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
 from typing import List, Optional, Any
