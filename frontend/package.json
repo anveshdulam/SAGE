@@ -31,7 +31,6 @@
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",
-    "tesseract.js": "^7.0.0",
     "tldraw": "^5.2.5"
   },
   "devDependencies": {

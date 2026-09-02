@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Tldraw } from 'tldraw';
 import 'tldraw/tldraw.css';
-import Tesseract from 'tesseract.js';
 import { ScanText, Loader2, CheckCircle2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useParams } from 'react-router-dom';
@@ -46,14 +45,26 @@ export default function WhiteboardCanvas() {
       canvas.width = img.width || 800;
       canvas.height = img.height || 600;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = 'white'; // Tesseract needs contrast
+      ctx.fillStyle = 'white'; // Solid background
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
       
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      // Get base64 data URL
+      const base64Image = canvas.toDataURL('image/png');
       
-      // Perform OCR
-      const { data: { text } } = await Tesseract.recognize(blob, 'eng');
+      // Send to backend for Gemini Vision OCR
+      const response = await fetch(`/api/notebooks/${id}/whiteboard-ocr`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ image: base64Image })
+      });
+      
+      if (!response.ok) {
+        throw new Error("Failed to process image");
+      }
+      
+      const data = await response.json();
+      const text = data.text || "";
       
       if (!text.trim()) {
         toast.error("No text detected. Try writing more clearly!");
