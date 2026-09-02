@@ -12,6 +12,7 @@ By ingesting raw academic course materials—dense textbook chapters, lecture sl
 4. **Adaptive Active Recall & Spaced Repetition**: Intelligent flashcards automatically extracted from your course materials and scheduled using the SuperMemo (SM-2) algorithm.
 5. **Real-Time 1v1 Scholar Battle Arena**: Fast matchmaking, synchronized combat timers, and real-time damage calculations based on answer speed.
 6. **100% Real Database Analytics & Progress Tracking**: Dynamic XP curves, continuous study streaks, dynamic milestone badges, and an authentic 168-day academic engagement heatmap.
+7. **Gemini Vision Whiteboard OCR**: Draw math equations, diagrams, and messy cursive on the digital whiteboard, and perfectly transcribe it to plain text using Google Gemini 3.1 Flash Lite Vision.
 
 ## 🏗 High-Level System Architecture
 
@@ -143,7 +144,7 @@ Building SAGE required a highly coordinated effort across specialized technical 
 *   **Routing & Security:** Implemented React Router v6 for client-side navigation and seamlessly integrated the Clerk Authentication SDK for protected routes, user session management, and identity verification.
 *   **Core Interfaces:** Designed and built the Landing Page, the main Study Command Center (Dashboard), Settings views, and ensured the entire application maintained a premium, highly responsive, and accessible user experience across all devices.
 
-### 2. Manusmigupt & Riya — Frontend Interactive Workspace
+### 2. Manusri & Riya — Frontend Interactive Workspace
 *   **The Notebook Environment:** Spearheaded the development of the highly complex `Notebook.jsx` workspace, which acts as the core interface where students study. Designed the split-screen UI that allows simultaneous reading and AI interaction.
 *   **Document Rendering Engine:** Integrated and optimized `react-pdf` to allow users to smoothly render, view, and navigate uploaded textbooks and syllabus PDFs directly within the browser without performance degradation.
 *   **Interactive Tools & Visualizers:** Built the dynamic Markdown chat interface with KaTeX math rendering, the interactive Mind Map visualizer utilizing Mermaid.js and React Flow, and the 3D flip-card UI for active recall flashcard sessions.
@@ -156,6 +157,7 @@ Building SAGE required a highly coordinated effort across specialized technical 
 
 ### 4. Anvesh — RAG Pipeline & Document Processing
 *   **Document Ingestion Engine:** Developed the `/api/notebooks/upload` pipeline, responsible for receiving raw PDF uploads, orchestrating text extraction, and applying Optical Character Recognition (OCR) fallback mechanisms.
+*   **Gemini Vision OCR Integration:** Upgraded the interactive Whiteboard to capture Base64 snapshots and process them through Google's Gemini Vision models, entirely replacing outdated client-side Tesseract.js engines with highly accurate, server-side handwriting and math recognition.
 *   **Vector Database & Chunking:** Implemented the intelligent text chunking algorithms that break down massive textbooks into semantically meaningful pieces. Set up and configured `pgvector` inside PostgreSQL (with `ivfflat` indexing) to store and instantly query the dense mathematical vector representations of the text.
 *   **Citation Anchoring Logic:** Engineered the core retrieval system (Dense Vector Search) that fetches the most relevant textbook paragraphs when a user asks a question. Most importantly, developed the logic that maps these retrieved vector chunks back to their exact PDF page numbers, preventing AI hallucinations and allowing the frontend to generate clickable citation chips.
 
