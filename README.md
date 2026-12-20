@@ -1,8 +1,9 @@
 # SAGE: AI-Powered Academic Super-Assistant 🧠
 
-Welcome to **SAGE**! SAGE is an intelligent, multi-modal, and gamified academic super-assistant engineered to eliminate "blank page syndrome" and passive reading fatigue for high-performing students and researchers.
+Welcome to **SAGE**! SAGE is an intelligent, Cool , multi-modal, and gamified academic super-assistant engineered to eliminate "blank page syndrome" and passive reading fatigue for high-performing students and researchers.
 
 By ingesting raw academic course materials—dense textbook chapters, lecture slide decks, syllabus PDFs, and research papers—SAGE automatically synthesizes a unified, interactive learning ecosystem.
+
 
 ## 🚀 Key Features
 
